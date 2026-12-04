@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"services\":[{\"name\":\"catalog\",\"description\":\"Owns product catalog master data, including catalog items, SKUs, descriptions, pricing, inventory, and lead times. Provides catalog CRUD and lookup APIs.\"},{\"name\":\"dealer\",\"description\":\"Owns dealer master data, including dealer names, contacts, addresses, emails, and phone numbers. Provides dealer lookup and management APIs used when creating and updating quotes.\"},{\"name\":\"quote\",\"description\":\"Owns quote creation and lifecycle, including quote headers, line items, validity, pricing, discounts, customer/dealer references, and delivery location details. Exposes quote lookup APIs used by orders and deliveries.\"},{\"name\":\"order\",\"description\":\"Owns the order lifecycle after quote acceptance, including orders, order events, status transitions, and order queries by quote, dealer, or status. References quotes by ID and exposes order data to shipments.\"},{\"name\":\"shipment\",\"description\":\"Owns shipment and delivery logistics, including shipment records, shipment events, delivery addresses, contact phone details, and delivery aggregation. References orders and quotes to provide delivery views.\"}]}",
+ "prompt_tokens": 17284,
+ "completion_tokens": 5604,
+ "seconds": 34.00624829198932
+}

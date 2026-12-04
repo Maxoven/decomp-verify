@@ -1,0 +1,164 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "customers": "Manages owners, their pets, pet types, and visit records as one cohesive clinic customer domain. Keeps owner, pet, and visit data together to avoid cross-service calls for core clinic workflows.",
+      "vets": "Manages veterinarian profiles, specialties, and vet directory queries. Owns vet-related caching and reference data for specialties.",
+      "clinic-web": "Provides the user-facing web entry points, welcome and demo error endpoints, and view orchestration for clinic pages. Acts as the edge/UI service that presents owner and vet capabilities to users."
+    },
+    "p_list": 0.68,
+    "mean_fit": 0.8214492753623189,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "org.springframework.samples.petclinic.model.NamedEntity": {
+        "service": "customers",
+        "p": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.model.Person": {
+        "service": "customers",
+        "p": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.owner.PetController": {
+        "service": "customers",
+        "p": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.vet.VetController": {
+        "service": "customers",
+        "p": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.model.BaseEntity": {
+        "service": "customers",
+        "p": 0.6
+      },
+      "org.springframework.samples.petclinic.PetClinicRuntimeHints": {
+        "service": "clinic-web",
+        "p": 0.8
+      },
+      "org.springframework.samples.petclinic.owner.OwnerController": {
+        "service": "clinic-web",
+        "p": 0.81
+      },
+      "org.springframework.samples.petclinic.owner.VisitController": {
+        "service": "customers",
+        "p": 0.86
+      }
+    },
+    "ranking": {
+      "org.springframework.samples.petclinic.PetClinicApplication": {
+        "customers": 0.08,
+        "vets": 0.02,
+        "clinic-web": 0.9
+      },
+      "org.springframework.samples.petclinic.PetClinicRuntimeHints": {
+        "customers": 0.15,
+        "vets": 0.05,
+        "clinic-web": 0.8
+      },
+      "org.springframework.samples.petclinic.model.BaseEntity": {
+        "customers": 0.6,
+        "vets": 0.35,
+        "clinic-web": 0.05
+      },
+      "org.springframework.samples.petclinic.model.NamedEntity": {
+        "customers": 0.3333333333333333,
+        "vets": 0.3333333333333333,
+        "clinic-web": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.model.Person": {
+        "customers": 0.3333333333333333,
+        "vets": 0.3333333333333333,
+        "clinic-web": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.owner.Owner": {
+        "customers": 1.0,
+        "vets": 0.0,
+        "clinic-web": 0.0
+      },
+      "org.springframework.samples.petclinic.owner.OwnerController": {
+        "customers": 0.18,
+        "vets": 0.01,
+        "clinic-web": 0.81
+      },
+      "org.springframework.samples.petclinic.owner.OwnerRepository": {
+        "customers": 0.98,
+        "vets": 0.01,
+        "clinic-web": 0.01
+      },
+      "org.springframework.samples.petclinic.owner.Pet": {
+        "customers": 0.94,
+        "vets": 0.03,
+        "clinic-web": 0.03
+      },
+      "org.springframework.samples.petclinic.owner.PetController": {
+        "customers": 0.3333333333333333,
+        "vets": 0.3333333333333333,
+        "clinic-web": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.owner.PetType": {
+        "customers": 0.97,
+        "vets": 0.02,
+        "clinic-web": 0.01
+      },
+      "org.springframework.samples.petclinic.owner.PetTypeFormatter": {
+        "customers": 0.96,
+        "vets": 0.01,
+        "clinic-web": 0.03
+      },
+      "org.springframework.samples.petclinic.owner.PetValidator": {
+        "customers": 0.95,
+        "vets": 0.01,
+        "clinic-web": 0.04
+      },
+      "org.springframework.samples.petclinic.owner.Visit": {
+        "customers": 0.98,
+        "vets": 0.0,
+        "clinic-web": 0.02
+      },
+      "org.springframework.samples.petclinic.owner.VisitController": {
+        "customers": 0.86,
+        "vets": 0.01,
+        "clinic-web": 0.13
+      },
+      "org.springframework.samples.petclinic.system.CacheConfiguration": {
+        "customers": 0.02,
+        "vets": 0.92,
+        "clinic-web": 0.06
+      },
+      "org.springframework.samples.petclinic.system.CrashController": {
+        "customers": 0.01,
+        "vets": 0.01,
+        "clinic-web": 0.98
+      },
+      "org.springframework.samples.petclinic.system.WelcomeController": {
+        "customers": 0.0,
+        "vets": 0.0,
+        "clinic-web": 1.0
+      },
+      "org.springframework.samples.petclinic.vet.Specialty": {
+        "customers": 0.01,
+        "vets": 0.98,
+        "clinic-web": 0.01
+      },
+      "org.springframework.samples.petclinic.vet.Vet": {
+        "customers": 0.01,
+        "vets": 0.98,
+        "clinic-web": 0.01
+      },
+      "org.springframework.samples.petclinic.vet.VetController": {
+        "customers": 0.3333333333333333,
+        "vets": 0.3333333333333333,
+        "clinic-web": 0.3333333333333333
+      },
+      "org.springframework.samples.petclinic.vet.VetRepository": {
+        "customers": 0.01,
+        "vets": 0.98,
+        "clinic-web": 0.01
+      },
+      "org.springframework.samples.petclinic.vet.Vets": {
+        "customers": 0.01,
+        "vets": 0.97,
+        "clinic-web": 0.02
+      }
+    }
+  }
+]

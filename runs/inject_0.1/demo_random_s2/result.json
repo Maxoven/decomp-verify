@@ -1,0 +1,232 @@
+{
+  "app": "demo",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.1,
+  "injected": {
+    "com.coveros.training.authentication.RegistrationUtils": [
+      "authentication",
+      "mathematics"
+    ],
+    "com.coveros.training.authentication.domainobjects.PasswordResultEnums": [
+      "authentication",
+      "mathematics"
+    ],
+    "com.coveros.training.library.LibraryUtils": [
+      "library",
+      "persistence"
+    ],
+    "com.coveros.training.expenses.AlcoholCalculator": [
+      "mathematics",
+      "authentication"
+    ],
+    "com.coveros.training.persistence.ParameterObject": [
+      "persistence",
+      "mathematics"
+    ]
+  },
+  "seconds_total": 0.0030073329980950803,
+  "service_list_attempts": [],
+  "history": [
+    {
+      "round": 1,
+      "checked": 47,
+      "rejected": 3,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "The authentication microservice.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User",
+          "com.coveros.training.expenses.AlcoholCalculator"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "The library microservice.",
+        "classes": [
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "The mathematics microservice.",
+        "classes": [
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive",
+          "com.coveros.training.persistence.ParameterObject"
+        ]
+      },
+      {
+        "name": "persistence",
+        "description": "The persistence microservice.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "The authentication microservice.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User",
+          "com.coveros.training.expenses.AlcoholCalculator"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "The library microservice.",
+        "classes": [
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "The mathematics microservice.",
+        "classes": [
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive",
+          "com.coveros.training.persistence.ParameterObject"
+        ]
+      },
+      {
+        "name": "persistence",
+        "description": "The persistence microservice.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 12802,
+      "completion_tokens": 2839,
+      "seconds": 14.078906000009738
+    },
+    "verifier": {
+      "decisions": 50
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 88.37209302325581,
+    "mojofm_unique_only": 87.09677419354838,
+    "c2c_50": 50.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8936170212765957,
+    "assignment_macro_f1": 0.7224266278771285,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 88.37209302325581,
+    "mojofm_unique_only": 87.09677419354838,
+    "c2c_50": 50.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8936170212765957,
+    "assignment_macro_f1": 0.7224266278771285,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

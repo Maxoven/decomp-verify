@@ -1,0 +1,308 @@
+{
+  "app": "demo",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 97.1040384999942,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "authentication": "Owns user identity: registration, login, credential validation, password strength evaluation, and user account data.",
+        "library": "Owns library operations: registering and searching books and borrowers, lending books, tracking loans, and availability.",
+        "mathematics": "Provides calculation endpoints for arithmetic, Fibonacci, Ackermann, and other mathematical demo operations such as Cartesian products.",
+        "expenses": "Computes dinner expense allocations, including alcohol and food price ratios.",
+        "platform-operations": "Handles database lifecycle and administrative tooling such as schema clean/migrate and backup/restore; it is not part of the business request path."
+      },
+      "p_list": 0.42371686846861634,
+      "mean_fit": 0.3508909666187128,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "com.coveros.training.library.LibraryBookListSearchServlet": {
+          "service": "mathematics",
+          "p": 0.219353333935129
+        },
+        "com.coveros.training.library.LibraryUtils": {
+          "service": "platform-operations",
+          "p": 0.2398808134857383
+        },
+        "com.coveros.training.library.LibraryRegisterBookServlet": {
+          "service": "mathematics",
+          "p": 0.24178952435487386
+        },
+        "com.coveros.training.expenses.DinnerPrices": {
+          "service": "authentication",
+          "p": 0.26042233816869553
+        },
+        "com.coveros.training.library.LibraryLendServlet": {
+          "service": "authentication",
+          "p": 0.26934095169026756
+        },
+        "com.coveros.training.persistence.SqlData": {
+          "service": "authentication",
+          "p": 0.27402965031106763
+        },
+        "com.coveros.training.persistence.ParameterObject": {
+          "service": "authentication",
+          "p": 0.27993286601857537
+        },
+        "com.coveros.training.mathematics.MathServlet": {
+          "service": "library",
+          "p": 0.2837352078672051
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "services": {},
+      "p_list": 0.0,
+      "error": "no services returned"
+    },
+    {
+      "attempt": 3,
+      "services": {},
+      "p_list": 0.0,
+      "error": "no services returned"
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 47,
+      "rejected": 10,
+      "moved": 5,
+      "moves": {
+        "com.coveros.training.helpers.ServletUtils": [
+          "library",
+          "mathematics"
+        ],
+        "com.coveros.training.library.domainobjects.Borrower": [
+          "library",
+          "platform-operations"
+        ],
+        "com.coveros.training.library.domainobjects.Loan": [
+          "library",
+          "expenses"
+        ],
+        "com.coveros.training.persistence.PersistenceLayer": [
+          "library",
+          "expenses"
+        ],
+        "com.coveros.training.persistence.SqlData": [
+          "library",
+          "authentication"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 5,
+      "rejected": 1,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Owns user identity: registration, login, credential validation, password strength evaluation, and user account data.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Owns library operations: registering and searching books and borrowers, lending books, tracking loans, and availability.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides calculation endpoints for arithmetic, Fibonacci, Ackermann, and other mathematical demo operations such as Cartesian products.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Computes dinner expense allocations, including alcohol and food price ratios.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices"
+        ]
+      },
+      {
+        "name": "platform-operations",
+        "description": "Handles database lifecycle and administrative tooling such as schema clean/migrate and backup/restore; it is not part of the business request path.",
+        "classes": [
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Owns user identity: registration, login, credential validation, password strength evaluation, and user account data.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User",
+          "com.coveros.training.persistence.SqlData"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Owns library operations: registering and searching books and borrowers, lending books, tracking loans, and availability.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.SqlRuntimeException"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides calculation endpoints for arithmetic, Fibonacci, Ackermann, and other mathematical demo operations such as Cartesian products.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Computes dinner expense allocations, including alcohol and food price ratios.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices",
+          "com.coveros.training.library.domainobjects.Loan",
+          "com.coveros.training.persistence.PersistenceLayer"
+        ]
+      },
+      {
+        "name": "platform-operations",
+        "description": "Handles database lifecycle and administrative tooling such as schema clean/migrate and backup/restore; it is not part of the business request path.",
+        "classes": [
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 4,
+      "prompt_tokens": 51669,
+      "completion_tokens": 24749,
+      "seconds": 141.63258245796897
+    },
+    "verifier": {
+      "decisions": 111
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 93.02325581395348,
+    "mojofm_unique_only": 96.7741935483871,
+    "c2c_50": 40.0,
+    "c2c_33": 60.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8936170212765957,
+    "assignment_macro_f1": 0.6607632677400119,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 86.04651162790698,
+    "mojofm_unique_only": 90.32258064516128,
+    "c2c_50": 40.0,
+    "c2c_33": 60.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8297872340425532,
+    "assignment_macro_f1": 0.643380965855499,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

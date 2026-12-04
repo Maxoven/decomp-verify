@@ -1,0 +1,66 @@
+# Default settings. Override any value in a second file passed with --config
+# (configs/local.toml is git-ignored; API keys never go into a config file, only the name of the env variable).
+
+[pipeline]
+descriptions = ""                  # tag of the LLM-written descriptions to use (data/descriptions/<tag>/); empty = skeleton only
+n_services = 0                     # 0 = the proposer chooses the number of microservices
+# step 3: the list of microservices
+list_threshold = 0.5               # P(list is suitable) below this -> the list is proposed again
+list_max_attempts = 3              # proposals in total; the best-scoring list is kept
+list_feedback_classes = 8          # weakly placed classes named in the feedback to the proposer
+# step 4: assignments
+threshold = 0.5                    # P(class belongs) below this -> assignment goes back for repair
+max_rounds = 2                     # verify/repair rounds
+repair = "validator"               # who moves a rejected class: "validator" (it ranks the class against all services) | "proposer" (the LLM reconsiders)
+move_margin = 0.2                  # validator repair: move only if the best service beats the current one by this much
+proposer_cache = "data/llm_cache"  # proposer replies are stored here and reused, so all modes start from the same proposal per app and seed
+context = "description+members"    # what the validator sees about a service: description | members | description+members
+
+# Step 2: the LLM that describes every class and method.
+[describer]
+model = "deepseek-flash"                   # DeepSeek-V4.1-Flash
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+temperature = 0.0
+max_tokens = 16000                 # large classes need more than 4,000 tokens for all method descriptions
+json_mode = true
+
+# Steps 3 and 4: the proposing LLM.
+[proposer]
+model = "deepseek-flash"                   # DeepSeek-V4.1-Flash
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+temperature = 0.0
+max_tokens = 32000                 # large applications need a long assignment reply
+json_mode = true
+
+# The general-purpose LLM validator (RQ2 baseline). For now the same model as the proposer, i.e. a self-check.
+[llm_verifier]
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+temperature = 0.0
+max_tokens = 400
+json_mode = true
+
+# The OpenJev checkpoint, pinned to one commit of the model repository for the whole study.
+[openjev]
+repo = "AlexWortega/openjev"
+subfolder = "qwen3.5-2b-nli-v5"    # or qwen3.5-4b-nli-v5
+revision = "a20448012c213128955ca0c693e7c943865cab77"
+dtype = "bfloat16"
+batch_size = 16
+max_len = 4096
+
+# A generative model used as a validator through the probabilities of its answer tokens (no fine-tuning).
+# Qwen3.5-4B is the base model OpenJev 4B was fine-tuned from, so the two differ only by the fine-tuning.
+[logit]
+model = "Qwen/Qwen3.5-4B"
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+dtype = "bfloat16"
+max_len = 8192
+enable_thinking = false
+
+# Control validator: answers at random, rejecting this share.
+[random]
+reject_rate = 0.2

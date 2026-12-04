@@ -1,0 +1,53 @@
+{"round": 1, "fqcn": "smpl.ordering.AppInsightsFilter", "service": "sales", "p_yes": 0.5, "seconds": 3.106184291013051, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "smpl.ordering.BadRequestException", "service": "sales", "p_yes": 0.9, "seconds": 1.7126927500066813, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "smpl.ordering.ConflictingRequestException", "service": "sales", "p_yes": 0.93, "seconds": 2.0875462080002762, "raw": {"reply": "{\"probability_yes\": 0.93}"}}
+{"round": 1, "fqcn": "smpl.ordering.MongoDBProperties", "service": "sales", "p_yes": 0.5, "seconds": 3.079526999994414, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "smpl.ordering.OrderingConfiguration", "service": "sales", "p_yes": 0.98, "seconds": 1.819983959023375, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.OrderingInitializer", "service": "sales", "p_yes": 0.97, "seconds": 1.2410054589854553, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "smpl.ordering.OrderingServiceProperties", "service": "sales", "p_yes": 0.97, "seconds": 1.446004749974236, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "smpl.ordering.PostgresqlProperties", "service": "sales", "p_yes": 0.05, "seconds": 1.4746677080111112, "raw": {"reply": "{\"probability_yes\": 0.05}"}}
+{"round": 1, "fqcn": "smpl.ordering.PropertyHelper", "service": "sales", "p_yes": 0.85, "seconds": 3.085383958008606, "raw": {"reply": "{\"probability_yes\": 0.85}"}}
+{"round": 1, "fqcn": "smpl.ordering.SimpleCORSFilter", "service": "sales", "p_yes": 0.9, "seconds": 1.359255082992604, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "smpl.ordering.TestPath", "service": "sales", "p_yes": 0.85, "seconds": 2.9545657919952646, "raw": {"reply": "{\"probability_yes\": 0.85}"}}
+{"round": 1, "fqcn": "smpl.ordering.Utility", "service": "sales", "p_yes": 0.82, "seconds": 2.0945174999942537, "raw": {"reply": "{\"probability_yes\": 0.82}"}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.CatalogController", "service": "catalog", "p_yes": 0.99, "seconds": 1.4570883749984205, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.DealerController", "service": "dealer", "p_yes": 0.98, "seconds": 1.3627144590136595, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.OrderController", "service": "sales", "p_yes": 0.99, "seconds": 1.5261963329976425, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.PingController", "service": "sales", "p_yes": 0.5, "seconds": 3.3492217500170227, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.QuoteController", "service": "sales", "p_yes": 0.99, "seconds": 1.288241125002969, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.controllers.ShipmentController", "service": "fulfillment", "p_yes": 0.98, "seconds": 1.3271343339874875, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.CatalogItem", "service": "catalog", "p_yes": 0.99, "seconds": 1.0348216670099646, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.DealerInfo", "service": "dealer", "p_yes": 0.85, "seconds": 1.6226280420087278, "raw": {"reply": "{\"probability_yes\": 0.85}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.Delivery", "service": "fulfillment", "p_yes": 0.97, "seconds": 1.415225292003015, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.DeliveryAddress", "service": "fulfillment", "p_yes": 0.98, "seconds": 1.6783643340168055, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.Order", "service": "sales", "p_yes": 0.98, "seconds": 1.0908254999958444, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.OrderEventInfo", "service": "sales", "p_yes": 0.98, "seconds": 0.9795022920006886, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.OrderStatus", "service": "sales", "p_yes": 0.98, "seconds": 0.9573987920011859, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.OrderUpdateInfo", "service": "sales", "p_yes": 0.98, "seconds": 0.9504244589770678, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.PhoneInfo", "service": "fulfillment", "p_yes": 0.5, "seconds": 2.989046833012253, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "smpl.ordering.models.Quote", "service": "sales", "p_yes": 0.98, "seconds": 0.8396174170193262, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.QuoteItemInfo", "service": "sales", "p_yes": 0.98, "seconds": 1.1773990410147235, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.ShipmentEventInfo", "service": "fulfillment", "p_yes": 0.96, "seconds": 1.1295086669852026, "raw": {"reply": "{\"probability_yes\": 0.96}"}}
+{"round": 1, "fqcn": "smpl.ordering.models.ShipmentRecord", "service": "fulfillment", "p_yes": 0.99, "seconds": 1.3965996659826487, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.CatalogItemsRepository", "service": "catalog", "p_yes": 0.99, "seconds": 0.869414582994068, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.DealersRepository", "service": "dealer", "p_yes": 0.99, "seconds": 1.2411793749779463, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.OrderRepository", "service": "sales", "p_yes": 0.98, "seconds": 1.361421458015684, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.QuoteRepository", "service": "sales", "p_yes": 0.99, "seconds": 1.1931130829907488, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.RepositoryFactory", "service": "sales", "p_yes": 0.18, "seconds": 2.79825120800524, "raw": {"reply": "{\"probability_yes\": 0.18}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.ShipmentRepository", "service": "fulfillment", "p_yes": 0.99, "seconds": 1.0670954170054756, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mock.MockCatalogItemsRepository", "service": "catalog", "p_yes": 0.95, "seconds": 1.6902871670026798, "raw": {"reply": "{\"probability_yes\": 0.95}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mock.MockDealersRepository", "service": "dealer", "p_yes": 0.96, "seconds": 1.9537848329928238, "raw": {"reply": "{\"probability_yes\": 0.96}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mock.MockOrderRepository", "service": "sales", "p_yes": 0.97, "seconds": 1.2659954169939738, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mock.MockQuoteRepository", "service": "sales", "p_yes": 0.98, "seconds": 2.5046172919974197, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mock.MockShipmentRepository", "service": "fulfillment", "p_yes": 0.97, "seconds": 2.647585541999433, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository", "service": "catalog", "p_yes": 0.99, "seconds": 1.3712570829957258, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoDealersRepository", "service": "dealer", "p_yes": 0.98, "seconds": 1.3458559590217192, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry", "service": "sales", "p_yes": 0.9, "seconds": 3.476876542001264, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoOrderRepository", "service": "sales", "p_yes": 0.99, "seconds": 1.4000689999957103, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoQuoteRepository", "service": "sales", "p_yes": 0.99, "seconds": 1.248520749999443, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.MongoShipmentRepository", "service": "fulfillment", "p_yes": 0.98, "seconds": 1.2214590829971712, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.models.CatalogItem", "service": "catalog", "p_yes": 0.99, "seconds": 1.2150447920139413, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.models.Dealer", "service": "dealer", "p_yes": 0.99, "seconds": 0.9845242500014137, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.models.OrderDetails", "service": "sales", "p_yes": 0.99, "seconds": 1.4729448329890147, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.models.QuoteDetails", "service": "sales", "p_yes": 0.99, "seconds": 1.2010096669837367, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "smpl.ordering.repositories.mongodb.models.ShipmentDetails", "service": "fulfillment", "p_yes": 0.99, "seconds": 1.2899034580041189, "raw": {"reply": "{\"probability_yes\": 0.99}"}}

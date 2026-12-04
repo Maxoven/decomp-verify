@@ -1,0 +1,3 @@
+# Override: use the 4B OpenJev checkpoint instead of the 2B one.
+[openjev]
+subfolder = "qwen3.5-4b-nli-v5"

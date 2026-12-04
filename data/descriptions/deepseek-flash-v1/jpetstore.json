@@ -1,0 +1,405 @@
+{
+  "org.mybatis.jpetstore.domain.Account": {
+    "class": "Account is a serializable class that holds a username, password, email, first and last name, status, mailing address fields, phone, favourite category ID, language preference, list and banner option booleans, and banner name. It exposes getters and setters for these fields, with the first-name and last-name setters annotated as required for the newAccount and editAccount validation groups.",
+    "methods": {
+      "getAddress1(): String": "Returns the address1 field.",
+      "getAddress2(): String": "Returns the address2 field.",
+      "getBannerName(): String": "Returns the bannerName field.",
+      "getCity(): String": "Returns the city field.",
+      "getCountry(): String": "Returns the country field.",
+      "getEmail(): String": "Returns the email field.",
+      "getFavouriteCategoryId(): String": "Returns the favouriteCategoryId field.",
+      "getFirstName(): String": "Returns the firstName field.",
+      "getLanguagePreference(): String": "Returns the languagePreference field.",
+      "getLastName(): String": "Returns the lastName field.",
+      "getPassword(): String": "Returns the password field.",
+      "getPhone(): String": "Returns the phone field.",
+      "getState(): String": "Returns the state field.",
+      "getStatus(): String": "Returns the status field.",
+      "getUsername(): String": "Returns the username field.",
+      "getZip(): String": "Returns the zip field.",
+      "isBannerOption(): boolean": "Returns the bannerOption boolean field.",
+      "isListOption(): boolean": "Returns the listOption boolean field.",
+      "setAddress1(String): void": "Sets the address1 field to the given value.",
+      "setAddress2(String): void": "Sets the address2 field to the given value.",
+      "setBannerName(String): void": "Sets the bannerName field to the given value.",
+      "setBannerOption(boolean): void": "Sets the bannerOption boolean field to the given value.",
+      "setCity(String): void": "Sets the city field to the given value.",
+      "setCountry(String): void": "Sets the country field to the given value.",
+      "setEmail(String): void": "Sets the email field to the given value.",
+      "setFavouriteCategoryId(String): void": "Sets the favouriteCategoryId field to the given value.",
+      "setFirstName(String): void": "Sets the firstName field to the given value and is annotated as required for the newAccount and editAccount validation groups.",
+      "setLanguagePreference(String): void": "Sets the languagePreference field to the given value.",
+      "setLastName(String): void": "Sets the lastName field to the given value and is annotated as required for the newAccount and editAccount validation groups.",
+      "setListOption(boolean): void": "Sets the listOption boolean field to the given value.",
+      "setPassword(String): void": "Sets the password field to the given value.",
+      "setPhone(String): void": "Sets the phone field to the given value.",
+      "setState(String): void": "Sets the state field to the given value.",
+      "setStatus(String): void": "Sets the status field to the given value.",
+      "setUsername(String): void": "Sets the username field to the given value.",
+      "setZip(String): void": "Sets the zip field to the given value."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Cart": {
+    "class": "Cart is a serializable holder of cart items, keeping a synchronized map from item ID to CartItem and a list of CartItem objects. It supports adding, removing, counting, iterating, changing quantities, and computing a subtotal from the items' list prices and quantities.",
+    "methods": {
+      "addItem(Item, boolean): void": "Looks up a CartItem by the item's ID; if absent, creates one with the given Item, quantity 0, and in-stock flag, puts it in the map, and adds it to the list, then increments that CartItem's quantity.",
+      "containsItemId(String): boolean": "Returns whether the item map contains the given item ID as a key.",
+      "getAllCartItems(): Iterator<CartItem>": "Returns an iterator over the stored CartItem list.",
+      "getCartItemList(): List<CartItem>": "Returns the stored CartItem list.",
+      "getCartItems(): Iterator<CartItem>": "Returns an iterator over the stored CartItem list.",
+      "getNumberOfItems(): int": "Returns the size of the stored CartItem list.",
+      "getSubTotal(): BigDecimal": "Computes the sum over all CartItems of each item's list price multiplied by that CartItem's quantity, starting from BigDecimal.ZERO.",
+      "incrementQuantityByItemId(String): void": "Gets the CartItem for the given item ID and increments its quantity.",
+      "removeItemById(String): Item": "Removes the CartItem with the given item ID from the map; if found, also removes it from the list and returns its Item, otherwise returns null.",
+      "setQuantityByItemId(String, int): void": "Gets the CartItem for the given item ID and sets its quantity to the given value."
+    }
+  },
+  "org.mybatis.jpetstore.domain.CartItem": {
+    "class": "CartItem represents a cart line with an Item, a quantity, an in-stock flag, and a computed total BigDecimal, and it is Serializable. It recalculates the total from the item's list price and the quantity when the item, quantity, or incremented quantity changes.",
+    "methods": {
+      "calculateTotal(): void": "Sets total to the item's list price multiplied by quantity when item is non-null, otherwise sets total to null.",
+      "getItem(): Item": "Returns the stored item.",
+      "getQuantity(): int": "Returns the stored quantity.",
+      "getTotal(): BigDecimal": "Returns the stored total.",
+      "incrementQuantity(): void": "Increments quantity by one and recalculates total.",
+      "isInStock(): boolean": "Returns the stored in-stock flag.",
+      "setInStock(boolean): void": "Sets the in-stock flag to the given value.",
+      "setItem(Item): void": "Sets the item to the given Item and recalculates total.",
+      "setQuantity(int): void": "Sets the quantity to the given value and recalculates total."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Category": {
+    "class": "The Category class represents a category with three String fields: categoryId, name, and description. It is serializable, provides getters and setters for those fields, trims the categoryId when set, and returns the categoryId from toString().",
+    "methods": {
+      "getCategoryId(): String": "Returns the value of the categoryId field.",
+      "getDescription(): String": "Returns the value of the description field.",
+      "getName(): String": "Returns the value of the name field.",
+      "setCategoryId(String): void": "Sets the categoryId field to the passed value after calling trim() on it.",
+      "setDescription(String): void": "Sets the description field to the passed value.",
+      "setName(String): void": "Sets the name field to the passed value.",
+      "toString(): String": "Returns the result of getCategoryId(), which is the categoryId field value."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Item": {
+    "class": "The Item class represents an item with an item ID, product, list price, unit cost, supplier ID, status, five attributes, and quantity; it implements Serializable and provides getters and setters for these fields. It also has a toString method that formats the item ID and the product's product ID.",
+    "methods": {
+      "getAttribute1(): String": "Returns the value of attribute1.",
+      "getAttribute2(): String": "Returns the value of attribute2.",
+      "getAttribute3(): String": "Returns the value of attribute3.",
+      "getAttribute4(): String": "Returns the value of attribute4.",
+      "getAttribute5(): String": "Returns the value of attribute5.",
+      "getItemId(): String": "Returns the itemId field.",
+      "getListPrice(): BigDecimal": "Returns the listPrice field.",
+      "getProduct(): Product": "Returns the product field.",
+      "getQuantity(): int": "Returns the quantity field.",
+      "getStatus(): String": "Returns the status field.",
+      "getSupplierId(): int": "Returns the supplierId field.",
+      "getUnitCost(): BigDecimal": "Returns the unitCost field.",
+      "setAttribute1(String): void": "Sets attribute1 to the given value.",
+      "setAttribute2(String): void": "Sets attribute2 to the given value.",
+      "setAttribute3(String): void": "Sets attribute3 to the given value.",
+      "setAttribute4(String): void": "Sets attribute4 to the given value.",
+      "setAttribute5(String): void": "Sets attribute5 to the given value.",
+      "setItemId(String): void": "Sets itemId to the trimmed value of the given string.",
+      "setListPrice(BigDecimal): void": "Sets listPrice to the given value.",
+      "setProduct(Product): void": "Sets product to the given value.",
+      "setQuantity(int): void": "Sets quantity to the given value.",
+      "setStatus(String): void": "Sets status to the given value.",
+      "setSupplierId(int): void": "Sets supplierId to the given value.",
+      "setUnitCost(BigDecimal): void": "Sets unitCost to the given value.",
+      "toString(): String": "Returns a string containing the item ID and the product's product ID in the form \"(itemId-productId)\"."
+    }
+  },
+  "org.mybatis.jpetstore.domain.LineItem": {
+    "class": "LineItem represents an order line with an order ID, line number, quantity, item ID, unit price, Item, and total; it can be serialized. It stores these fields and recalculates the total from the Item's list price and quantity when the item or quantity is set or when constructed from a CartItem.",
+    "methods": {
+      "calculateTotal(): void": "Sets total to the item's list price multiplied by quantity as a BigDecimal if item is non-null, otherwise sets total to null.",
+      "getItem(): Item": "Returns the stored Item object.",
+      "getItemId(): String": "Returns the stored item ID string.",
+      "getLineNumber(): int": "Returns the stored line number.",
+      "getOrderId(): int": "Returns the stored order ID.",
+      "getQuantity(): int": "Returns the stored quantity.",
+      "getTotal(): BigDecimal": "Returns the stored total BigDecimal value.",
+      "getUnitPrice(): BigDecimal": "Returns the stored unit price BigDecimal value.",
+      "setItem(Item): void": "Stores the given Item and calls calculateTotal().",
+      "setItemId(String): void": "Stores the given item ID string.",
+      "setLineNumber(int): void": "Stores the given line number.",
+      "setOrderId(int): void": "Stores the given order ID.",
+      "setQuantity(int): void": "Stores the given quantity and calls calculateTotal().",
+      "setUnitPrice(BigDecimal): void": "Stores the given unit price BigDecimal value."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Order": {
+    "class": "Order is a serializable order record that stores order identity, username, order date, shipping and billing names/addresses, courier, total price, payment card details, locale, status, and a list of LineItem objects.",
+    "methods": {
+      "addLineItem(CartItem): void": "Creates a new LineItem numbered as the current line item count plus one from the given CartItem, then adds it to the line items.",
+      "addLineItem(LineItem): void": "Appends the given LineItem to the order's lineItems list.",
+      "getBillAddress1(): String": "Returns the billing address line 1.",
+      "getBillAddress2(): String": "Returns the billing address line 2.",
+      "getBillCity(): String": "Returns the billing city.",
+      "getBillCountry(): String": "Returns the billing country.",
+      "getBillState(): String": "Returns the billing state.",
+      "getBillToFirstName(): String": "Returns the billing first name.",
+      "getBillToLastName(): String": "Returns the billing last name.",
+      "getBillZip(): String": "Returns the billing ZIP code.",
+      "getCardType(): String": "Returns the payment card type.",
+      "getCourier(): String": "Returns the courier.",
+      "getCreditCard(): String": "Returns the credit card number.",
+      "getExpiryDate(): String": "Returns the card expiry date.",
+      "getLineItems(): List<LineItem>": "Returns the current list of line items.",
+      "getLocale(): String": "Returns the locale.",
+      "getOrderDate(): Date": "Returns the order date.",
+      "getOrderId(): int": "Returns the order ID.",
+      "getShipAddress1(): String": "Returns the shipping address line 1.",
+      "getShipAddress2(): String": "Returns the shipping address line 2.",
+      "getShipCity(): String": "Returns the shipping city.",
+      "getShipCountry(): String": "Returns the shipping country.",
+      "getShipState(): String": "Returns the shipping state.",
+      "getShipToFirstName(): String": "Returns the shipping first name.",
+      "getShipToLastName(): String": "Returns the shipping last name.",
+      "getShipZip(): String": "Returns the shipping ZIP code.",
+      "getStatus(): String": "Returns the order status.",
+      "getTotalPrice(): BigDecimal": "Returns the total price.",
+      "getUsername(): String": "Returns the username.",
+      "initOrder(Account, Cart): void": "Copies the account username and shipping/billing name/address fields into the order, sets the order date to now, sets the total price from the cart subtotal, sets default credit card, expiry, card type, courier, locale, and status values, and adds each CartItem from the cart as a line item.",
+      "setBillAddress1(String): void": "Sets the billing address line 1 to the given value.",
+      "setBillAddress2(String): void": "Sets the billing address line 2 to the given value.",
+      "setBillCity(String): void": "Sets the billing city to the given value.",
+      "setBillCountry(String): void": "Sets the billing country to the given value.",
+      "setBillState(String): void": "Sets the billing state to the given value.",
+      "setBillToFirstName(String): void": "Sets the billing first name to the given value.",
+      "setBillToLastName(String): void": "Sets the billing last name to the given value.",
+      "setBillZip(String): void": "Sets the billing ZIP code to the given value.",
+      "setCardType(String): void": "Sets the payment card type to the given value.",
+      "setCourier(String): void": "Sets the courier to the given value.",
+      "setCreditCard(String): void": "Sets the credit card number to the given value.",
+      "setExpiryDate(String): void": "Sets the card expiry date to the given value.",
+      "setLineItems(List<LineItem>): void": "Replaces the order's line items with the given list.",
+      "setLocale(String): void": "Sets the locale to the given value.",
+      "setOrderDate(Date): void": "Sets the order date to the given value.",
+      "setOrderId(int): void": "Sets the order ID to the given value.",
+      "setShipAddress1(String): void": "Sets the shipping address line 1 to the given value.",
+      "setShipAddress2(String): void": "Sets the shipping address line 2 to the given value.",
+      "setShipCity(String): void": "Sets the shipping city to the given value.",
+      "setShipCountry(String): void": "Sets the shipping country to the given value.",
+      "setShipState(String): void": "Sets the shipping state to the given value.",
+      "setShipToFirstName(String): void": "Sets the shipping first name to the given value.",
+      "setShipToLastName(String): void": "Sets the shipping last name to the given value.",
+      "setShipZip(String): void": "Sets the shipping ZIP code to the given value.",
+      "setStatus(String): void": "Sets the order status to the given value.",
+      "setTotalPrice(BigDecimal): void": "Sets the total price to the given value.",
+      "setUsername(String): void": "Sets the username to the given value."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Product": {
+    "class": "A serializable class that holds product data as four String fields: productId, categoryId, name and description. It provides getters and setters for those fields, and its toString returns the product name.",
+    "methods": {
+      "getCategoryId(): String": "Returns the categoryId field.",
+      "getDescription(): String": "Returns the description field.",
+      "getName(): String": "Returns the name field.",
+      "getProductId(): String": "Returns the productId field.",
+      "setCategoryId(String): void": "Sets the categoryId field to the given value.",
+      "setDescription(String): void": "Sets the description field to the given value.",
+      "setName(String): void": "Sets the name field to the given value.",
+      "setProductId(String): void": "Sets the productId field to the given value after trimming leading and trailing whitespace from it.",
+      "toString(): String": "Returns the result of calling getName()."
+    }
+  },
+  "org.mybatis.jpetstore.domain.Sequence": {
+    "class": "Sequence is a serializable class that holds a name and a next ID value. It provides constructors and getter/setter methods for those two fields.",
+    "methods": {
+      "getName(): String": "Returns the value of the name field.",
+      "getNextId(): int": "Returns the value of the nextId field.",
+      "setName(String): void": "Sets the name field to the given String value.",
+      "setNextId(int): void": "Sets the nextId field to the given int value."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.AccountMapper": {
+    "class": "Declares operations for looking up an Account by username, or by username and password, and for inserting or updating an Account along with its profile and signon data. It holds no data itself; each method takes an Account or credential values and returns or writes account information.",
+    "methods": {
+      "getAccountByUsername(String): Account": "Returns the Account matching the given username, or null if none is found.",
+      "getAccountByUsernameAndPassword(String, String): Account": "Returns the Account matching both the given username and password, or null if none is found.",
+      "insertAccount(Account): void": "Stores the given Account's account data as a new record.",
+      "insertProfile(Account): void": "Stores the given Account's profile data as a new record.",
+      "insertSignon(Account): void": "Stores the given Account's signon (login) data as a new record.",
+      "updateAccount(Account): void": "Changes the stored account data to match the given Account.",
+      "updateProfile(Account): void": "Changes the stored profile data to match the given Account.",
+      "updateSignon(Account): void": "Changes the stored signon (login) data to match the given Account."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.CategoryMapper": {
+    "class": "The CategoryMapper interface declares methods for retrieving category data as Category objects. It defines no implementation itself; it only specifies the signatures for looking up all categories and looking up a single category by its identifier.",
+    "methods": {
+      "getCategory(String): Category": "Returns the single Category identified by the given categoryId string.",
+      "getCategoryList(): List<Category>": "Returns a List containing all Category objects."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.ItemMapper": {
+    "class": "ItemMapper is an interface that declares methods for reading item data, reading and updating inventory quantities, and listing items by product.",
+    "methods": {
+      "getInventoryQuantity(String): int": "Returns an int inventory quantity for the given item ID string.",
+      "getItem(String): Item": "Returns an Item for the given item ID string.",
+      "getItemListByProduct(String): List<Item>": "Returns a List of Item objects for the given product ID string.",
+      "updateInventoryQuantity(Map<String, Object>): void": "Takes a Map of String keys to Object values to update inventory quantity and returns no value."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.LineItemMapper": {
+    "class": "LineItemMapper is an interface that declares operations for reading line items by order ID and inserting a LineItem.",
+    "methods": {
+      "getLineItemsByOrderId(int): List<LineItem>": "Returns a list of LineItem objects for the given order ID.",
+      "insertLineItem(LineItem): void": "Inserts the given LineItem and returns no value."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.OrderMapper": {
+    "class": "OrderMapper is an interface that declares operations for retrieving orders by username or order ID and for inserting an order and its order status.",
+    "methods": {
+      "getOrder(int): Order": "Declares a method that returns an Order for the given int orderId.",
+      "getOrdersByUsername(String): List<Order>": "Declares a method that returns a List<Order> for the given username String.",
+      "insertOrder(Order): void": "Declares a void method that accepts an Order.",
+      "insertOrderStatus(Order): void": "Declares a void method that accepts an Order."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.ProductMapper": {
+    "class": "The ProductMapper interface declares methods for retrieving product data: it looks up a single product by its product ID, lists products belonging to a category, and searches products by keywords, each returning Product objects or lists of them.",
+    "methods": {
+      "getProduct(String): Product": "Takes a product ID string and returns the matching Product object.",
+      "getProductListByCategory(String): List<Product>": "Takes a category ID string and returns a List of Product objects in that category.",
+      "searchProductList(String): List<Product>": "Takes a keywords string and returns a List of Product objects matching the search."
+    }
+  },
+  "org.mybatis.jpetstore.mapper.SequenceMapper": {
+    "class": "SequenceMapper is an interface that declares two methods involving a Sequence object: one returns a Sequence and one updates a Sequence.",
+    "methods": {
+      "getSequence(Sequence): Sequence": "Takes a Sequence and returns a Sequence.",
+      "updateSequence(Sequence): void": "Takes a Sequence and returns no value."
+    }
+  },
+  "org.mybatis.jpetstore.service.AccountService": {
+    "class": "AccountService holds a final AccountMapper reference, set through its constructor, and provides methods to retrieve, insert, and update Account objects by calling that mapper.",
+    "methods": {
+      "getAccount(String): Account": "Returns the Account obtained from accountMapper.getAccountByUsername using the given username.",
+      "getAccount(String, String): Account": "Returns the Account obtained from accountMapper.getAccountByUsernameAndPassword using the given username and password.",
+      "insertAccount(Account): void": "Calls accountMapper.insertAccount, insertProfile, and insertSignon with the given Account inside a transaction.",
+      "updateAccount(Account): void": "Inside a transaction, calls accountMapper.updateAccount and updateProfile, then calls updateSignon only if the Account's password is non-null and has length greater than zero."
+    }
+  },
+  "org.mybatis.jpetstore.service.CatalogService": {
+    "class": "CatalogService holds CategoryMapper, ItemMapper, and ProductMapper references and delegates catalog data lookups to them; searchProductList builds a product list by running wildcard searches for whitespace-separated keywords.",
+    "methods": {
+      "getCategory(String): Category": "Returns the category from categoryMapper.getCategory for the given categoryId.",
+      "getCategoryList(): List<Category>": "Returns the list of categories from categoryMapper.getCategoryList.",
+      "getItem(String): Item": "Returns the item from itemMapper.getItem for the given itemId.",
+      "getItemListByProduct(String): List<Item>": "Returns the items from itemMapper.getItemListByProduct for the given productId.",
+      "getProduct(String): Product": "Returns the product from productMapper.getProduct for the given productId.",
+      "getProductListByCategory(String): List<Product>": "Returns the products from productMapper.getProductListByCategory for the given categoryId.",
+      "isItemInStock(String): boolean": "Returns true when itemMapper.getInventoryQuantity(itemId) is greater than 0.",
+      "searchProductList(String): List<Product>": "Splits keywords by whitespace, lowercases each keyword, calls productMapper.searchProductList with each keyword wrapped in percent signs, and returns the accumulated product list."
+    }
+  },
+  "org.mybatis.jpetstore.service.OrderService": {
+    "class": "OrderService holds ItemMapper, OrderMapper, SequenceMapper, and LineItemMapper references supplied through its constructor, and uses them to create and retrieve orders, look up orders by username, and generate sequence-based IDs.",
+    "methods": {
+      "getNextId(String): int": "Reads a Sequence for the given name with next id -1, throws RuntimeException if none is returned, updates the sequence to next id plus one, and returns the original next id.",
+      "getOrder(int): Order": "Reads an Order by order id, sets its line items from LineItemMapper, fills each line item's Item and inventory quantity, and returns the order.",
+      "getOrdersByUsername(String): List<Order>": "Returns the list of orders that OrderMapper finds for the given username.",
+      "insertOrder(Order): void": "Sets the order id from getNextId(\"ordernum\"), updates inventory quantities for each line item, inserts the order and its status, then sets each line item's order id and inserts it."
+    }
+  },
+  "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+    "class": "An abstract ActionBean implementation that is serializable, defines an ERROR JSP path constant, and holds a transient ActionBeanContext. It provides access to that context and a helper for adding a simple message to the context's messages.",
+    "methods": {
+      "getContext(): ActionBeanContext": "Returns the stored ActionBeanContext.",
+      "setContext(ActionBeanContext): void": "Stores the given ActionBeanContext in the context field.",
+      "setMessage(String): void": "Adds a new SimpleMessage containing the given string to the stored context's messages."
+    }
+  },
+  "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+    "class": "AccountActionBean is a session-scoped bean that holds the current Account, a list of Products, and an authenticated flag, and provides actions for signing on/off and creating or editing accounts. It also exposes fixed language and category lists and returns resolutions that forward to account forms or redirect to the catalog.",
+    "methods": {
+      "clear(): void": "Resets account to a new Account object, sets myList to null, and sets authenticated to false.",
+      "editAccount(): Resolution": "Updates the current account, reloads it by username, reloads myList from the favourite category, and redirects to CatalogActionBean.",
+      "editAccountForm(): Resolution": "Returns a ForwardResolution to the EditAccountForm.jsp page.",
+      "getAccount(): Account": "Returns the current account field.",
+      "getCategories(): List<String>": "Returns an unmodifiable list containing FISH, DOGS, REPTILES, CATS, and BIRDS.",
+      "getLanguages(): List<String>": "Returns an unmodifiable list containing english and japanese.",
+      "getMyList(): List<Product>": "Returns the current myList of products.",
+      "getPassword(): String": "Returns the password from the current account.",
+      "getUsername(): String": "Returns the username from the current account.",
+      "isAuthenticated(): boolean": "Returns true only when authenticated is true, account is not null, and account username is not null.",
+      "newAccount(): Resolution": "Inserts the current account, reloads it by username, reloads myList from the favourite category, sets authenticated to true, and redirects to CatalogActionBean.",
+      "newAccountForm(): Resolution": "Returns a ForwardResolution to the NewAccountForm.jsp page.",
+      "setMyList(List<Product>): void": "Sets the myList field to the given product list.",
+      "setPassword(String): void": "Sets the password on the current account and is marked required for signon, newAccount, and editAccount.",
+      "setUsername(String): void": "Sets the username on the current account and is marked required for signon, newAccount, and editAccount.",
+      "signoff(): Resolution": "Invalidates the HTTP session, clears the account state, and redirects to CatalogActionBean.",
+      "signon(): Resolution": "Looks up an account by username and password; on failure sets an invalid-credentials message, clears state, and forwards to SignonForm.jsp; on success nulls the password, loads myList from the favourite category, sets authenticated to true, stores this bean in the session as accountBean, and redirects to CatalogActionBean.",
+      "signonForm(): Resolution": "Default handler that returns a ForwardResolution to the SignonForm.jsp page."
+    }
+  },
+  "org.mybatis.jpetstore.web.actions.CartActionBean": {
+    "class": "CartActionBean holds a Cart object, a workingItemId string, and a catalogService field, and provides methods to add, remove, update, view, check out, and clear cart contents by returning Stripes resolutions to cart JSP pages.",
+    "methods": {
+      "addItemToCart(): Resolution": "If the cart already contains workingItemId, increments that item's quantity; otherwise calls catalogService.isItemInStock and catalogService.getItem to add the item with its stock status, then returns a ForwardResolution to /WEB-INF/jsp/cart/Cart.jsp.",
+      "checkOut(): ForwardResolution": "Returns a ForwardResolution to /WEB-INF/jsp/cart/Checkout.jsp.",
+      "clear(): void": "Sets cart to a new Cart instance and sets workingItemId to null.",
+      "getCart(): Cart": "Returns the current cart field.",
+      "removeItemFromCart(): Resolution": "Removes the item identified by workingItemId from the cart; if no item is removed, sets the message \"Attempted to remove null CartItem from Cart.\" and returns a ForwardResolution to ERROR, otherwise returns a ForwardResolution to /WEB-INF/jsp/cart/Cart.jsp.",
+      "setCart(Cart): void": "Sets the cart field to the given Cart.",
+      "setWorkingItemId(String): void": "Sets the workingItemId field to the given string.",
+      "updateCartQuantities(): Resolution": "Gets the HttpServletRequest from context, iterates over all cart items, parses each item's request parameter named by its itemId, sets that quantity in the cart, removes the cart item when the parsed quantity is less than 1, ignores exceptions, and returns a ForwardResolution to /WEB-INF/jsp/cart/Cart.jsp.",
+      "viewCart(): ForwardResolution": "Returns a ForwardResolution to /WEB-INF/jsp/cart/Cart.jsp."
+    }
+  },
+  "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+    "class": "CatalogActionBean holds a search keyword, category, product, and item identifiers, their corresponding objects, and lists, and returns ForwardResolution objects that point to catalog JSP pages. Its view and search methods read identifiers and keywords, call catalogService to populate category, product, and item data, and clear resets all stored fields to null.",
+    "methods": {
+      "clear(): void": "Sets keyword, categoryId, category, categoryList, productId, product, productList, itemId, item, and itemList to null.",
+      "getCategory(): Category": "Returns the stored category field.",
+      "getCategoryId(): String": "Returns the stored categoryId field.",
+      "getCategoryList(): List<Category>": "Returns the stored categoryList field.",
+      "getItem(): Item": "Returns the stored item field.",
+      "getItemId(): String": "Returns the stored itemId field.",
+      "getItemList(): List<Item>": "Returns the stored itemList field.",
+      "getKeyword(): String": "Returns the stored keyword field.",
+      "getProduct(): Product": "Returns the stored product field.",
+      "getProductId(): String": "Returns the stored productId field.",
+      "getProductList(): List<Product>": "Returns the stored productList field.",
+      "searchProducts(): ForwardResolution": "If keyword is null or shorter than one character, sets an error message and forwards to ERROR; otherwise sets productList from catalogService.searchProductList(keyword.toLowerCase()) and forwards to SEARCH_PRODUCTS.",
+      "setCategory(Category): void": "Assigns the given Category to the category field.",
+      "setCategoryId(String): void": "Assigns the given String to the categoryId field.",
+      "setCategoryList(List<Category>): void": "Assigns the given List<Category> to the categoryList field.",
+      "setItem(Item): void": "Assigns the given Item to the item field.",
+      "setItemId(String): void": "Assigns the given String to the itemId field.",
+      "setItemList(List<Item>): void": "Assigns the given List<Item> to the itemList field.",
+      "setKeyword(String): void": "Assigns the given String to the keyword field.",
+      "setProduct(Product): void": "Assigns the given Product to the product field.",
+      "setProductId(String): void": "Assigns the given String to the productId field.",
+      "setProductList(List<Product>): void": "Assigns the given List<Product> to the productList field.",
+      "viewCategory(): ForwardResolution": "If categoryId is not null, sets productList from catalogService.getProductListByCategory(categoryId) and category from catalogService.getCategory(categoryId), then returns a ForwardResolution for VIEW_CATEGORY.",
+      "viewItem(): ForwardResolution": "Sets item from catalogService.getItem(itemId), sets product to item.getProduct(), and returns a ForwardResolution for VIEW_ITEM.",
+      "viewMain(): ForwardResolution": "Returns a ForwardResolution for MAIN.",
+      "viewProduct(): ForwardResolution": "If productId is not null, sets itemList from catalogService.getItemListByProduct(productId) and product from catalogService.getProduct(productId), then returns a ForwardResolution for VIEW_PRODUCT."
+    }
+  },
+  "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+    "class": "A session-scoped action bean that holds a single Order object, flags indicating whether a shipping address is required and whether the order is confirmed, a list of orders, and a fixed unmodifiable list of credit card type names; it also uses an injected OrderService and forwards to order-related JSP pages via Resolution results.",
+    "methods": {
+      "clear(): void": "Resets state by creating a new Order, setting shippingAddressRequired and confirmed to false, and setting orderList to null.",
+      "getCreditCardTypes(): List<String>": "Returns the static unmodifiable list containing \"Visa\", \"MasterCard\", and \"American Express\".",
+      "getOrder(): Order": "Returns the currently held Order object.",
+      "getOrderId(): int": "Returns the order ID of the currently held Order.",
+      "getOrderList(): List<Order>": "Returns the stored list of orders.",
+      "isConfirmed(): boolean": "Returns whether the order has been confirmed.",
+      "isShippingAddressRequired(): boolean": "Returns whether a shipping address is required for the order.",
+      "listOrders(): Resolution": "Reads the AccountActionBean from the session, fetches orders for the logged-in user's username via orderService.getOrdersByUsername, stores them in orderList, and forwards to the ListOrders page.",
+      "newOrder(): Resolution": "Forwards to the shipping form if a shipping address is required (clearing that flag), otherwise to the confirm page if not confirmed; if confirmed and the order is non-null it inserts the order via orderService, clears the session cart, sets a thank-you message, and forwards to the view page; otherwise sets an error message and forwards to the error page.",
+      "newOrderForm(): Resolution": "Clears state, then checks the session AccountActionBean and CartActionBean: if not authenticated it sets a sign-on message and forwards to AccountActionBean; if a cart exists it initializes the order from the account and cart and forwards to the NewOrderForm page; otherwise sets an error message and forwards to ERROR.",
+      "setConfirmed(boolean): void": "Sets the confirmed flag.",
+      "setOrder(Order): void": "Replaces the held Order with the given order.",
+      "setOrderId(int): void": "Sets the order ID on the currently held Order.",
+      "setShippingAddressRequired(boolean): void": "Sets the shippingAddressRequired flag.",
+      "viewOrder(): Resolution": "Reads the AccountActionBean from the session, reloads the order by its ID via orderService.getOrder, and forwards to ViewOrder if the account username matches the order's username; otherwise clears the order, sets a message that only own orders may be viewed, and forwards to ERROR."
+    }
+  }
+}

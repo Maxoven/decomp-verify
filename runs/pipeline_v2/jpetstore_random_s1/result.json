@@ -1,0 +1,241 @@
+{
+  "app": "jpetstore",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 86.75551008398179,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "web": "Session-scoped Stripes action beans and shared action infrastructure that render the storefront, manage user session state, and orchestrate calls to the backend services.",
+        "catalog": "Manages categories, products, items, search, and inventory quantities, providing catalog browsing, item lookup, and stock checks.",
+        "account": "Manages user accounts, authentication credentials, profiles, and banner preferences.",
+        "orders": "Manages shopping cart state, order creation and retrieval, line items, and order ID sequencing, coordinating checkout with catalog inventory updates."
+      },
+      "p_list": 0.42371686846861634,
+      "mean_fit": 0.4065855793302122,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+          "service": "web",
+          "p": 0.29994219921403564
+        },
+        "org.mybatis.jpetstore.web.actions.CartActionBean": {
+          "service": "web",
+          "p": 0.3116136784318168
+        },
+        "org.mybatis.jpetstore.mapper.SequenceMapper": {
+          "service": "web",
+          "p": 0.32084865435253485
+        },
+        "org.mybatis.jpetstore.mapper.ItemMapper": {
+          "service": "web",
+          "p": 0.32755403822443063
+        },
+        "org.mybatis.jpetstore.mapper.LineItemMapper": {
+          "service": "account",
+          "p": 0.33687219346565483
+        },
+        "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+          "service": "catalog",
+          "p": 0.3514375295064651
+        },
+        "org.mybatis.jpetstore.service.AccountService": {
+          "service": "catalog",
+          "p": 0.3536667285100474
+        },
+        "org.mybatis.jpetstore.mapper.AccountMapper": {
+          "service": "account",
+          "p": 0.37025661330604026
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "services": {},
+      "p_list": 0.0,
+      "error": "no services returned"
+    },
+    {
+      "attempt": 3,
+      "services": {},
+      "p_list": 0.0,
+      "error": "no services returned"
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 24,
+      "rejected": 9,
+      "moved": 3,
+      "moves": {
+        "org.mybatis.jpetstore.domain.Product": [
+          "catalog",
+          "orders"
+        ],
+        "org.mybatis.jpetstore.web.actions.CartActionBean": [
+          "web",
+          "catalog"
+        ],
+        "org.mybatis.jpetstore.web.actions.OrderActionBean": [
+          "web",
+          "account"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 3,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "web",
+        "description": "Session-scoped Stripes action beans and shared action infrastructure that render the storefront, manage user session state, and orchestrate calls to the backend services.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages categories, products, items, search, and inventory quantities, providing catalog browsing, item lookup, and stock checks.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "account",
+        "description": "Manages user accounts, authentication credentials, profiles, and banner preferences.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "orders",
+        "description": "Manages shopping cart state, order creation and retrieval, line items, and order ID sequencing, coordinating checkout with catalog inventory updates.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "web",
+        "description": "Session-scoped Stripes action beans and shared action infrastructure that render the storefront, manage user session state, and orchestrate calls to the backend services.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages categories, products, items, search, and inventory quantities, providing catalog browsing, item lookup, and stock checks.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService",
+          "org.mybatis.jpetstore.web.actions.CartActionBean"
+        ]
+      },
+      {
+        "name": "account",
+        "description": "Manages user accounts, authentication credentials, profiles, and banner preferences.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      },
+      {
+        "name": "orders",
+        "description": "Manages shopping cart state, order creation and retrieval, line items, and order ID sequencing, coordinating checkout with catalog inventory updates.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 4,
+      "prompt_tokens": 34774,
+      "completion_tokens": 18225,
+      "seconds": 99.72059429099318
+    },
+    "verifier": {
+      "decisions": 61
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 80.95238095238095,
+    "mojofm_unique_only": 85.0,
+    "c2c_50": 75.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7916666666666666,
+    "assignment_macro_f1": 0.8245098039215685,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 80.95238095238095,
+    "mojofm_unique_only": 80.0,
+    "c2c_50": 75.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7916666666666666,
+    "assignment_macro_f1": 0.7824463118580764,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

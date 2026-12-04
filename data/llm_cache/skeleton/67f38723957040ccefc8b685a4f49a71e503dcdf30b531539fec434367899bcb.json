@@ -1,0 +1,9 @@
+{
+ "tag": "assign",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"assignments\":{\"com.acmeair.AcmeAirConstants\":\"CustomerService\",\"com.acmeair.AirportCodeMapping\":\"FlightService\",\"com.acmeair.config.AcmeAirConfiguration\":\"CustomerService\",\"com.acmeair.config.LoaderREST\":\"CustomerService\",\"com.acmeair.loader.BookingLoader\":\"BookingService\",\"com.acmeair.loader.CustomerLoader\":\"CustomerService\",\"com.acmeair.loader.FlightLoader\":\"FlightService\",\"com.acmeair.loader.Loader\":\"CustomerService\",\"com.acmeair.loader.SessionLoader\":\"AuthService\",\"com.acmeair.mongo.ConnectionManager\":\"CustomerService\",\"com.acmeair.mongo.MongoConstants\":\"CustomerService\",\"com.acmeair.mongo.services.AuthServiceImpl\":\"AuthService\",\"com.acmeair.mongo.services.BookingServiceImpl\":\"BookingService\",\"com.acmeair.mongo.services.CustomerServiceImpl\":\"CustomerService\",\"com.acmeair.mongo.services.FlightServiceImpl\":\"FlightService\",\"com.acmeair.service.AuthService\":\"AuthService\",\"com.acmeair.service.BookingService\":\"BookingService\",\"com.acmeair.service.CustomerService\":\"CustomerService\",\"com.acmeair.service.FlightService\":\"FlightService\",\"com.acmeair.service.KeyGenerator\":\"CustomerService\",\"com.acmeair.util.ServiceRegister\":\"CustomerService\",\"com.acmeair.util.Util\":\"CustomerService\",\"com.acmeair.web.AcmeAirApp\":\"CustomerService\",\"com.acmeair.web.BookingsREST\":\"BookingService\",\"com.acmeair.web.CustomerREST\":\"CustomerService\",\"com.acmeair.web.DateParam\":\"FlightService\",\"com.acmeair.web.FlightsREST\":\"FlightService\",\"com.acmeair.web.LoginREST\":\"AuthService\",\"com.acmeair.web.RESTCookieSessionFilter\":\"AuthService\",\"com.acmeair.web.dto.AddressInfo\":\"CustomerService\",\"com.acmeair.web.dto.CustomerInfo\":\"CustomerService\"}}",
+ "prompt_tokens": 3206,
+ "completion_tokens": 6249,
+ "seconds": 31.512419291073456
+}

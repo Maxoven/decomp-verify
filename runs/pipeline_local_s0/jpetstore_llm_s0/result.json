@@ -1,0 +1,224 @@
+{
+  "app": "jpetstore",
+  "verifier": "llm:deepseek-flash",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "context": "description+members"
+  },
+  "seconds_total": 26.024164458998712,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "account": "Manages customer accounts, authentication/signon, profiles, preferences, and account-related data and operations.",
+        "catalog": "Manages categories, products, items, inventory quantities, and catalog search/browsing operations.",
+        "cart": "Manages shopping cart state and cart item operations such as adding, removing, and updating quantities.",
+        "order": "Manages order creation, order history, line items, order status, and order ID sequence generation.",
+        "storefront": "Provides the web/UI layer and session orchestration for account, catalog, cart, and order interactions via the backend services."
+      },
+      "p_list": 0.9,
+      "mean_fit": 0.9579166666666666,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.mybatis.jpetstore.web.actions.CartActionBean": {
+          "service": "storefront",
+          "p": 0.78
+        },
+        "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+          "service": "storefront",
+          "p": 0.85
+        },
+        "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+          "service": "storefront",
+          "p": 0.86
+        },
+        "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+          "service": "storefront",
+          "p": 0.86
+        },
+        "org.mybatis.jpetstore.domain.CartItem": {
+          "service": "cart",
+          "p": 0.94
+        },
+        "org.mybatis.jpetstore.domain.LineItem": {
+          "service": "order",
+          "p": 0.94
+        },
+        "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+          "service": "storefront",
+          "p": 0.95
+        },
+        "org.mybatis.jpetstore.domain.Sequence": {
+          "service": "order",
+          "p": 0.96
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 24,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "account",
+        "description": "Manages customer accounts, authentication/signon, profiles, preferences, and account-related data and operations.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages categories, products, items, inventory quantities, and catalog search/browsing operations.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "cart",
+        "description": "Manages shopping cart state and cart item operations such as adding, removing, and updating quantities.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "Manages order creation, order history, line items, order status, and order ID sequence generation.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "storefront",
+        "description": "Provides the web/UI layer and session orchestration for account, catalog, cart, and order interactions via the backend services.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "account",
+        "description": "Manages customer accounts, authentication/signon, profiles, preferences, and account-related data and operations.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages categories, products, items, inventory quantities, and catalog search/browsing operations.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "cart",
+        "description": "Manages shopping cart state and cart item operations such as adding, removing, and updating quantities.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "Manages order creation, order history, line items, order status, and order ID sequence generation.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "storefront",
+        "description": "Provides the web/UI layer and session orchestration for account, catalog, cart, and order interactions via the backend services.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 17262,
+      "completion_tokens": 1943,
+      "seconds": 12.81197454102221
+    },
+    "verifier": {
+      "calls": 49,
+      "prompt_tokens": 29481,
+      "completion_tokens": 6355,
+      "seconds": 74.03966907999711,
+      "unparseable_replies": 0
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 76.19047619047619,
+    "mojofm_unique_only": 80.0,
+    "c2c_50": 60.0,
+    "c2c_33": 80.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7083333333333334,
+    "assignment_macro_f1": 0.7837690631808277,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 76.19047619047619,
+    "mojofm_unique_only": 80.0,
+    "c2c_50": 60.0,
+    "c2c_33": 80.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7083333333333334,
+    "assignment_macro_f1": 0.7837690631808277,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

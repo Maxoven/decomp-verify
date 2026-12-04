@@ -1,0 +1,136 @@
+{
+  "app": "spring-petclinic",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "context": "description+members"
+  },
+  "seconds_total": 24.173984583001584,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "owners-pets-visits",
+        "description": "Manages owner records, their pets, pet types, and visit scheduling, including the related web controllers, validation, and repository access.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController"
+        ]
+      },
+      {
+        "name": "vets-specialties",
+        "description": "Manages the veterinarian directory and specialties, including vet listing, caching, repository access, and related web endpoints.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "system-platform",
+        "description": "Provides application bootstrap, runtime hints, cross-cutting system endpoints such as welcome and error demonstration, and shared platform configuration.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "owners-pets-visits",
+        "description": "Manages owner records, their pets, pet types, and visit scheduling, including the related web controllers, validation, and repository access.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController"
+        ]
+      },
+      {
+        "name": "vets-specialties",
+        "description": "Manages the veterinarian directory and specialties, including vet listing, caching, repository access, and related web endpoints.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "system-platform",
+        "description": "Provides application bootstrap, runtime hints, cross-cutting system endpoints such as welcome and error demonstration, and shared platform configuration.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 10270,
+      "completion_tokens": 4593,
+      "seconds": 24.1692345419724
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 68.42105263157895,
+    "mojofm_unique_only": 83.33333333333334,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8947368421052632,
+    "assignment_macro_f1": 0.75,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 68.42105263157895,
+    "mojofm_unique_only": 83.33333333333334,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8947368421052632,
+    "assignment_macro_f1": 0.75,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

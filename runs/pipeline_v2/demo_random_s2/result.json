@@ -1,0 +1,293 @@
+{
+  "app": "demo",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 0.0023380829952657223,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "authentication": "Handles user registration, login, credential validation, and password-strength results.",
+        "library": "Manages books, borrowers, loans, availability, registration, and lending workflows.",
+        "mathematics": "Provides computational endpoints and algorithms for arithmetic, Fibonacci, Ackermann, and generic set calculations.",
+        "expenses": "Calculates dinner and alcohol expense results from dinner price inputs.",
+        "platform-operations": "Provides cross-cutting operational support such as database migration/admin endpoints, application lifecycle hooks, validation, and web-forwarding utilities; business data access remains owned by the relevant business service."
+      },
+      "p_list": 0.9739137435296747,
+      "mean_fit": 0.359767273427686,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums": {
+          "service": "mathematics",
+          "p": 0.2271943385965339
+        },
+        "com.coveros.training.library.domainobjects.Borrower": {
+          "service": "library",
+          "p": 0.2274715371264216
+        },
+        "com.coveros.training.helpers.CheckUtils": {
+          "service": "mathematics",
+          "p": 0.25315342630318644
+        },
+        "com.coveros.training.expenses.AlcoholCalculator": {
+          "service": "platform-operations",
+          "p": 0.2593663185553701
+        },
+        "com.coveros.training.helpers.StringUtils": {
+          "service": "mathematics",
+          "p": 0.267729554831975
+        },
+        "com.coveros.training.authentication.LoginUtils": {
+          "service": "mathematics",
+          "p": 0.2684406057881077
+        },
+        "com.coveros.training.mathematics.FibServlet": {
+          "service": "expenses",
+          "p": 0.2688970409655744
+        },
+        "com.coveros.training.mathematics.Calculator": {
+          "service": "mathematics",
+          "p": 0.2770810989803886
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 47,
+      "rejected": 5,
+      "moved": 3,
+      "moves": {
+        "com.coveros.training.expenses.AlcoholResult": [
+          "expenses",
+          "platform-operations"
+        ],
+        "com.coveros.training.helpers.StringUtils": [
+          "platform-operations",
+          "mathematics"
+        ],
+        "com.coveros.training.mathematics.AckServlet": [
+          "mathematics",
+          "authentication"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 3,
+      "rejected": 2,
+      "moved": 1,
+      "moves": {
+        "com.coveros.training.expenses.AlcoholResult": [
+          "platform-operations",
+          "mathematics"
+        ]
+      }
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Handles user registration, login, credential validation, and password-strength results.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Manages books, borrowers, loans, availability, registration, and lending workflows.",
+        "classes": [
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides computational endpoints and algorithms for arithmetic, Fibonacci, Ackermann, and generic set calculations.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Calculates dinner and alcohol expense results from dinner price inputs.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices"
+        ]
+      },
+      {
+        "name": "platform-operations",
+        "description": "Provides cross-cutting operational support such as database migration/admin endpoints, application lifecycle hooks, validation, and web-forwarding utilities; business data access remains owned by the relevant business service.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Handles user registration, login, credential validation, and password-strength results.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User",
+          "com.coveros.training.mathematics.AckServlet"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Manages books, borrowers, loans, availability, registration, and lending workflows.",
+        "classes": [
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides computational endpoints and algorithms for arithmetic, Fibonacci, Ackermann, and generic set calculations.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Calculates dinner and alcohol expense results from dinner price inputs.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.DinnerPrices"
+        ]
+      },
+      {
+        "name": "platform-operations",
+        "description": "Provides cross-cutting operational support such as database migration/admin endpoints, application lifecycle hooks, validation, and web-forwarding utilities; business data access remains owned by the relevant business service.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 25675,
+      "completion_tokens": 8929,
+      "seconds": 44.52458883298095
+    },
+    "verifier": {
+      "decisions": 105
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 97.67441860465115,
+    "mojofm_unique_only": 96.7741935483871,
+    "c2c_50": 60.0,
+    "c2c_33": 80.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9361702127659575,
+    "assignment_macro_f1": 0.7834134615384616,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 93.02325581395348,
+    "mojofm_unique_only": 93.5483870967742,
+    "c2c_50": 60.0,
+    "c2c_33": 80.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9148936170212766,
+    "assignment_macro_f1": 0.7607399940262843,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

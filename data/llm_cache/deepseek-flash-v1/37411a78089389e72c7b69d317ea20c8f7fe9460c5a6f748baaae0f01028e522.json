@@ -1,0 +1,9 @@
+{
+ "tag": "assign",
+ "model": "deepseek-flash",
+ "seed": 0,
+ "response": "{\"assignments\":{\"org.mybatis.jpetstore.domain.Account\":\"account-service\",\"org.mybatis.jpetstore.domain.Cart\":\"shopping-service\",\"org.mybatis.jpetstore.domain.CartItem\":\"shopping-service\",\"org.mybatis.jpetstore.domain.Category\":\"catalog-service\",\"org.mybatis.jpetstore.domain.Item\":\"catalog-service\",\"org.mybatis.jpetstore.domain.LineItem\":\"shopping-service\",\"org.mybatis.jpetstore.domain.Order\":\"shopping-service\",\"org.mybatis.jpetstore.domain.Product\":\"catalog-service\",\"org.mybatis.jpetstore.domain.Sequence\":\"shopping-service\",\"org.mybatis.jpetstore.mapper.AccountMapper\":\"account-service\",\"org.mybatis.jpetstore.mapper.CategoryMapper\":\"catalog-service\",\"org.mybatis.jpetstore.mapper.ItemMapper\":\"catalog-service\",\"org.mybatis.jpetstore.mapper.LineItemMapper\":\"shopping-service\",\"org.mybatis.jpetstore.mapper.OrderMapper\":\"shopping-service\",\"org.mybatis.jpetstore.mapper.ProductMapper\":\"catalog-service\",\"org.mybatis.jpetstore.mapper.SequenceMapper\":\"shopping-service\",\"org.mybatis.jpetstore.service.AccountService\":\"account-service\",\"org.mybatis.jpetstore.service.CatalogService\":\"catalog-service\",\"org.mybatis.jpetstore.service.OrderService\":\"shopping-service\",\"org.mybatis.jpetstore.web.actions.AbstractActionBean\":\"storefront-bff\",\"org.mybatis.jpetstore.web.actions.AccountActionBean\":\"storefront-bff\",\"org.mybatis.jpetstore.web.actions.CartActionBean\":\"storefront-bff\",\"org.mybatis.jpetstore.web.actions.CatalogActionBean\":\"storefront-bff\",\"org.mybatis.jpetstore.web.actions.OrderActionBean\":\"storefront-bff\"}}",
+ "prompt_tokens": 8684,
+ "completion_tokens": 918,
+ "seconds": 4.716695749986684
+}

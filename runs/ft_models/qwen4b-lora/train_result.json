@@ -1,0 +1,36 @@
+{
+ "args": {
+  "base": "Qwen/Qwen3.5-4B",
+  "subfolder": null,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "out": "/scratch/project_2022875/ft/qwen4b-lora",
+  "pairs": "data/train/pairs.jsonl",
+  "summaries": "data/train/summaries",
+  "epochs": 1.0,
+  "bs": 32,
+  "token_budget": 9000,
+  "grad_accum": 1,
+  "no_grad_ckpt": false,
+  "lr": 0.0001,
+  "lora_r": 16,
+  "max_len": 1536,
+  "limit_pairs": 0,
+  "no_rank": false,
+  "eval_every": 400,
+  "eval_limit": 0,
+  "max_steps": 0,
+  "seed": 0
+ },
+ "final_validation": {
+  "n": 979,
+  "positive_rate": 0.32073544433094997,
+  "accuracy": 0.9009193054136875,
+  "f1": 0.8486739469578783,
+  "auroc": 0.9618935874718645,
+  "ece": 0.06739488840392922,
+  "brier": 0.07870607407989447
+ },
+ "steps": 758,
+ "minutes": 36.41070353190104,
+ "peak_gpu_gb": 18.240296363830566
+}

@@ -1,0 +1,242 @@
+{
+  "app": "partsunlimited",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.1,
+  "injected": {
+    "smpl.ordering.controllers.OrderController": [
+      "order",
+      "catalog"
+    ],
+    "smpl.ordering.repositories.mongodb.MongoOrderRepository": [
+      "order",
+      "shipment"
+    ],
+    "smpl.ordering.TestPath": [
+      "order",
+      "dealer"
+    ],
+    "smpl.ordering.models.OrderEventInfo": [
+      "order",
+      "shipment"
+    ]
+  },
+  "seconds_total": 0.0011072499910369515,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "catalog",
+        "description": "The catalog microservice.",
+        "classes": [
+          "smpl.ordering.controllers.CatalogController",
+          "smpl.ordering.controllers.OrderController",
+          "smpl.ordering.models.CatalogItem",
+          "smpl.ordering.repositories.CatalogItemsRepository",
+          "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.models.CatalogItem"
+        ]
+      },
+      {
+        "name": "dealer",
+        "description": "The dealer microservice.",
+        "classes": [
+          "smpl.ordering.TestPath",
+          "smpl.ordering.controllers.DealerController",
+          "smpl.ordering.models.DealerInfo",
+          "smpl.ordering.repositories.DealersRepository",
+          "smpl.ordering.repositories.mock.MockDealersRepository",
+          "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+          "smpl.ordering.repositories.mongodb.models.Dealer"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "The order microservice.",
+        "classes": [
+          "smpl.ordering.AppInsightsFilter",
+          "smpl.ordering.BadRequestException",
+          "smpl.ordering.ConflictingRequestException",
+          "smpl.ordering.MongoDBProperties",
+          "smpl.ordering.OrderingConfiguration",
+          "smpl.ordering.OrderingInitializer",
+          "smpl.ordering.OrderingServiceProperties",
+          "smpl.ordering.PostgresqlProperties",
+          "smpl.ordering.PropertyHelper",
+          "smpl.ordering.SimpleCORSFilter",
+          "smpl.ordering.Utility",
+          "smpl.ordering.controllers.PingController",
+          "smpl.ordering.models.Order",
+          "smpl.ordering.models.OrderStatus",
+          "smpl.ordering.models.OrderUpdateInfo",
+          "smpl.ordering.repositories.OrderRepository",
+          "smpl.ordering.repositories.RepositoryFactory",
+          "smpl.ordering.repositories.mock.MockOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+          "smpl.ordering.repositories.mongodb.models.OrderDetails"
+        ]
+      },
+      {
+        "name": "quote",
+        "description": "The quote microservice.",
+        "classes": [
+          "smpl.ordering.controllers.QuoteController",
+          "smpl.ordering.models.Quote",
+          "smpl.ordering.models.QuoteItemInfo",
+          "smpl.ordering.repositories.QuoteRepository",
+          "smpl.ordering.repositories.mock.MockQuoteRepository",
+          "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+          "smpl.ordering.repositories.mongodb.models.QuoteDetails"
+        ]
+      },
+      {
+        "name": "shipment",
+        "description": "The shipment microservice.",
+        "classes": [
+          "smpl.ordering.controllers.ShipmentController",
+          "smpl.ordering.models.Delivery",
+          "smpl.ordering.models.DeliveryAddress",
+          "smpl.ordering.models.OrderEventInfo",
+          "smpl.ordering.models.PhoneInfo",
+          "smpl.ordering.models.ShipmentEventInfo",
+          "smpl.ordering.models.ShipmentRecord",
+          "smpl.ordering.repositories.ShipmentRepository",
+          "smpl.ordering.repositories.mock.MockShipmentRepository",
+          "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoShipmentRepository",
+          "smpl.ordering.repositories.mongodb.models.ShipmentDetails"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "catalog",
+        "description": "The catalog microservice.",
+        "classes": [
+          "smpl.ordering.controllers.CatalogController",
+          "smpl.ordering.controllers.OrderController",
+          "smpl.ordering.models.CatalogItem",
+          "smpl.ordering.repositories.CatalogItemsRepository",
+          "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.models.CatalogItem"
+        ]
+      },
+      {
+        "name": "dealer",
+        "description": "The dealer microservice.",
+        "classes": [
+          "smpl.ordering.TestPath",
+          "smpl.ordering.controllers.DealerController",
+          "smpl.ordering.models.DealerInfo",
+          "smpl.ordering.repositories.DealersRepository",
+          "smpl.ordering.repositories.mock.MockDealersRepository",
+          "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+          "smpl.ordering.repositories.mongodb.models.Dealer"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "The order microservice.",
+        "classes": [
+          "smpl.ordering.AppInsightsFilter",
+          "smpl.ordering.BadRequestException",
+          "smpl.ordering.ConflictingRequestException",
+          "smpl.ordering.MongoDBProperties",
+          "smpl.ordering.OrderingConfiguration",
+          "smpl.ordering.OrderingInitializer",
+          "smpl.ordering.OrderingServiceProperties",
+          "smpl.ordering.PostgresqlProperties",
+          "smpl.ordering.PropertyHelper",
+          "smpl.ordering.SimpleCORSFilter",
+          "smpl.ordering.Utility",
+          "smpl.ordering.controllers.PingController",
+          "smpl.ordering.models.Order",
+          "smpl.ordering.models.OrderStatus",
+          "smpl.ordering.models.OrderUpdateInfo",
+          "smpl.ordering.repositories.OrderRepository",
+          "smpl.ordering.repositories.RepositoryFactory",
+          "smpl.ordering.repositories.mock.MockOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+          "smpl.ordering.repositories.mongodb.models.OrderDetails"
+        ]
+      },
+      {
+        "name": "quote",
+        "description": "The quote microservice.",
+        "classes": [
+          "smpl.ordering.controllers.QuoteController",
+          "smpl.ordering.models.Quote",
+          "smpl.ordering.models.QuoteItemInfo",
+          "smpl.ordering.repositories.QuoteRepository",
+          "smpl.ordering.repositories.mock.MockQuoteRepository",
+          "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+          "smpl.ordering.repositories.mongodb.models.QuoteDetails"
+        ]
+      },
+      {
+        "name": "shipment",
+        "description": "The shipment microservice.",
+        "classes": [
+          "smpl.ordering.controllers.ShipmentController",
+          "smpl.ordering.models.Delivery",
+          "smpl.ordering.models.DeliveryAddress",
+          "smpl.ordering.models.OrderEventInfo",
+          "smpl.ordering.models.PhoneInfo",
+          "smpl.ordering.models.ShipmentEventInfo",
+          "smpl.ordering.models.ShipmentRecord",
+          "smpl.ordering.repositories.ShipmentRepository",
+          "smpl.ordering.repositories.mock.MockShipmentRepository",
+          "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoShipmentRepository",
+          "smpl.ordering.repositories.mongodb.models.ShipmentDetails"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 6906,
+      "completion_tokens": 3812,
+      "seconds": 16.206674124929123
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 70.2127659574468,
+    "mojofm_unique_only": 90.32258064516128,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9069767441860465,
+    "assignment_macro_f1": 0.7281474846992089,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 70.2127659574468,
+    "mojofm_unique_only": 90.32258064516128,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9069767441860465,
+    "assignment_macro_f1": 0.7281474846992089,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

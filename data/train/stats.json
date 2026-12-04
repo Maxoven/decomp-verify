@@ -1,0 +1,550 @@
+{
+ "projects_seen": 79,
+ "projects_used": 33,
+ "pairs": {
+  "train": 7436,
+  "validation": 979
+ },
+ "positives": 2541,
+ "projects": [
+  {
+   "project": "Autoscaler__autoscaler",
+   "services": 4,
+   "classes": 21,
+   "duplicated": 0,
+   "used": true,
+   "split": "validation",
+   "pairs": 84,
+   "positives": 21
+  },
+  {
+   "project": "Engineering-Research-and-Development__true-connector-execution_core_container",
+   "used": false
+  },
+  {
+   "project": "Fatezhang__scaffold-cloud",
+   "services": 4,
+   "classes": 66,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 264,
+   "positives": 66
+  },
+  {
+   "project": "FudanSELab__train-ticket",
+   "used": false
+  },
+  {
+   "project": "GeoKnow__LinkedGeoData",
+   "used": false
+  },
+  {
+   "project": "HubSpot__Baragon",
+   "services": 3,
+   "classes": 102,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 306,
+   "positives": 102
+  },
+  {
+   "project": "Hygieia__ExecDashboard",
+   "used": false
+  },
+  {
+   "project": "Microservice-API-Patterns__LakesideMutual",
+   "services": 3,
+   "classes": 76,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 228,
+   "positives": 76
+  },
+  {
+   "project": "MrBW__chaos-monkey-spring-boot-demo",
+   "used": false
+  },
+  {
+   "project": "MuizMahdi__EHR-Route",
+   "used": false
+  },
+  {
+   "project": "Netflix__mantis",
+   "services": 21,
+   "classes": 660,
+   "duplicated": 0,
+   "used": false,
+   "dropped": "modules are not microservices",
+   "n_microservices": 6.0
+  },
+  {
+   "project": "OpenLMIS__openlmis-contract-tests",
+   "used": false
+  },
+  {
+   "project": "OpenLiberty__liberty-bikes",
+   "services": 3,
+   "classes": 36,
+   "duplicated": 0,
+   "used": true,
+   "split": "validation",
+   "pairs": 108,
+   "positives": 36
+  },
+  {
+   "project": "ProjectEKA__consent-manager",
+   "services": 3,
+   "classes": 241,
+   "duplicated": 0,
+   "used": true,
+   "split": "validation",
+   "pairs": 723,
+   "positives": 241
+  },
+  {
+   "project": "SasanLabs__VulnerableApp",
+   "used": false
+  },
+  {
+   "project": "SrinivasanTarget__ContractTestingBoilerplate",
+   "services": 4,
+   "classes": 16,
+   "duplicated": 0,
+   "used": true,
+   "split": "validation",
+   "pairs": 64,
+   "positives": 16
+  },
+  {
+   "project": "abixen__abixen-platform",
+   "services": 3,
+   "classes": 164,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 492,
+   "positives": 164
+  },
+  {
+   "project": "adorsys__xs2a",
+   "services": 18,
+   "classes": 849,
+   "duplicated": 0,
+   "used": false,
+   "dropped": "modules are not microservices",
+   "n_microservices": 3.0
+  },
+  {
+   "project": "akka__alpakka",
+   "used": false
+  },
+  {
+   "project": "aliyun__alibabacloud-microservice-demo",
+   "services": 8,
+   "classes": 56,
+   "duplicated": 19,
+   "used": true,
+   "split": "train",
+   "pairs": 224,
+   "positives": 56
+  },
+  {
+   "project": "andreybavt__Hobo-Sapiens",
+   "used": false
+  },
+  {
+   "project": "apache__kudu",
+   "used": false
+  },
+  {
+   "project": "arcuri82__testing_security_development_enterprise_systems",
+   "used": false
+  },
+  {
+   "project": "asc-lab__micronaut-microservices-poc",
+   "services": 9,
+   "classes": 140,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 560,
+   "positives": 140
+  },
+  {
+   "project": "avi202020__fx-trading-app",
+   "services": 4,
+   "classes": 57,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 228,
+   "positives": 57
+  },
+  {
+   "project": "bcgov__jag-file-submission",
+   "used": false
+  },
+  {
+   "project": "behaviosec__explore-flink",
+   "used": false
+  },
+  {
+   "project": "confluentinc__examples",
+   "used": false
+  },
+  {
+   "project": "daggerok__streaming-file-server",
+   "services": 3,
+   "classes": 27,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 81,
+   "positives": 27
+  },
+  {
+   "project": "datakaveri__iudx-catalogue-server",
+   "used": false
+  },
+  {
+   "project": "decentralized-identity__universal-registrar",
+   "services": 3,
+   "classes": 15,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 45,
+   "positives": 15
+  },
+  {
+   "project": "dice-group__Basilisk",
+   "services": 2,
+   "classes": 72,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 144,
+   "positives": 72
+  },
+  {
+   "project": "eclipse__kapua",
+   "used": false
+  },
+  {
+   "project": "egovernments__egov-services",
+   "used": false
+  },
+  {
+   "project": "erdemdmr__microprofile-samples",
+   "used": false
+  },
+  {
+   "project": "flowant__website",
+   "services": 2,
+   "classes": 33,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 66,
+   "positives": 33
+  },
+  {
+   "project": "geonetwork__geonetwork-microservices",
+   "services": 3,
+   "classes": 35,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 105,
+   "positives": 35
+  },
+  {
+   "project": "geoserver__geoserver-cloud",
+   "used": false
+  },
+  {
+   "project": "harish71__java-microservice",
+   "services": 6,
+   "classes": 68,
+   "duplicated": 11,
+   "used": true,
+   "split": "train",
+   "pairs": 272,
+   "positives": 68
+  },
+  {
+   "project": "hmcts__ccpay-payment-app",
+   "used": false
+  },
+  {
+   "project": "hmcts__tribunals-case-api",
+   "used": false
+  },
+  {
+   "project": "hobbit-project__platform",
+   "services": 3,
+   "classes": 116,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 348,
+   "positives": 116
+  },
+  {
+   "project": "hyperledger__besu",
+   "used": false
+  },
+  {
+   "project": "hypertrace__hypertrace-service",
+   "used": false
+  },
+  {
+   "project": "ienoobong__mmadu",
+   "services": 3,
+   "classes": 359,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 1077,
+   "positives": 359
+  },
+  {
+   "project": "input-output-hk__cardano-rest",
+   "used": false
+  },
+  {
+   "project": "jaheikki__cucumber-selenide-allure",
+   "used": false
+  },
+  {
+   "project": "kbastani__event-sourcing-microservices-example",
+   "services": 2,
+   "classes": 14,
+   "duplicated": 3,
+   "used": true,
+   "split": "train",
+   "pairs": 28,
+   "positives": 14
+  },
+  {
+   "project": "lightstep__opentelemetry-examples",
+   "used": false
+  },
+  {
+   "project": "makeitfine-org__mif",
+   "services": 7,
+   "classes": 88,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 352,
+   "positives": 88
+  },
+  {
+   "project": "microservices-patterns__ftgo-application",
+   "services": 8,
+   "classes": 117,
+   "duplicated": 12,
+   "used": true,
+   "split": "train",
+   "pairs": 468,
+   "positives": 117
+  },
+  {
+   "project": "microsoft__kafka-connect-cosmosdb",
+   "used": false
+  },
+  {
+   "project": "moondev__million-song-library",
+   "used": false
+  },
+  {
+   "project": "mwinteringham__restful-booker-platform",
+   "services": 7,
+   "classes": 48,
+   "duplicated": 7,
+   "used": true,
+   "split": "train",
+   "pairs": 192,
+   "positives": 48
+  },
+  {
+   "project": "ninokop__dubbo-demo",
+   "used": false
+  },
+  {
+   "project": "oiraqi__immunizer",
+   "used": false
+  },
+  {
+   "project": "oktadev__java-microservices-examples",
+   "used": false
+  },
+  {
+   "project": "oktadeveloper__jhipster-microservices-example",
+   "services": 3,
+   "classes": 47,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 141,
+   "positives": 47
+  },
+  {
+   "project": "ome__omero-ms-zarr",
+   "used": false
+  },
+  {
+   "project": "onap__clamp",
+   "used": false
+  },
+  {
+   "project": "overture-stack__score",
+   "services": 2,
+   "classes": 78,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 156,
+   "positives": 78
+  },
+  {
+   "project": "piomin__sample-spring-microservices",
+   "services": 2,
+   "classes": 8,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 16,
+   "positives": 8
+  },
+  {
+   "project": "piomin__sample-spring-microservices-new",
+   "services": 3,
+   "classes": 11,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 33,
+   "positives": 11
+  },
+  {
+   "project": "polytechnice-si__4A_ISA_TheCookieFactory",
+   "used": false
+  },
+  {
+   "project": "pravega__pravega",
+   "services": 17,
+   "classes": 791,
+   "duplicated": 0,
+   "used": false,
+   "dropped": "modules are not microservices",
+   "n_microservices": 6.0
+  },
+  {
+   "project": "rodrigorodrigues__microservices-design-patterns",
+   "services": 6,
+   "classes": 57,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 228,
+   "positives": 57
+  },
+  {
+   "project": "savantly-net__sprout-platform",
+   "services": 7,
+   "classes": 71,
+   "duplicated": 0,
+   "used": false,
+   "dropped": "modules are not microservices",
+   "n_microservices": 3.0
+  },
+  {
+   "project": "sflpro__notifier",
+   "services": 8,
+   "classes": 183,
+   "duplicated": 0,
+   "used": false,
+   "dropped": "modules are not microservices",
+   "n_microservices": 3.0
+  },
+  {
+   "project": "skalogs__SkaETL",
+   "services": 11,
+   "classes": 239,
+   "duplicated": 4,
+   "used": true,
+   "split": "train",
+   "pairs": 956,
+   "positives": 239
+  },
+  {
+   "project": "stackroute__ibm-wave7-lifeline",
+   "services": 6,
+   "classes": 48,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 192,
+   "positives": 48
+  },
+  {
+   "project": "tgrall__redis-microservices-demo",
+   "services": 2,
+   "classes": 10,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 20,
+   "positives": 10
+  },
+  {
+   "project": "tmtsoftware__csw",
+   "used": false
+  },
+  {
+   "project": "ukwa__ukwa-heritrix",
+   "used": false
+  },
+  {
+   "project": "virtualcell__vcell",
+   "used": false
+  },
+  {
+   "project": "vmudigal__microservices-sample",
+   "services": 2,
+   "classes": 14,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 28,
+   "positives": 14
+  },
+  {
+   "project": "xebialabs__e-commerce-microservice",
+   "services": 3,
+   "classes": 62,
+   "duplicated": 0,
+   "used": true,
+   "split": "train",
+   "pairs": 186,
+   "positives": 62
+  },
+  {
+   "project": "xeraa__microservice-monitoring",
+   "used": false
+  },
+  {
+   "project": "yacy__yacy_grid_mcp",
+   "used": false
+  },
+  {
+   "project": "zmhassan__streaming-online-analytics-demo",
+   "used": false
+  }
+ ]
+}

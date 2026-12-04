@@ -1,0 +1,1005 @@
+{
+  "org.mybatis.jpetstore.domain.Account": {
+    "fqcn": "org.mybatis.jpetstore.domain.Account",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Account.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String username",
+      "String password",
+      "String email",
+      "String firstName",
+      "String lastName",
+      "String status",
+      "String address1",
+      "String address2",
+      "String city",
+      "String state",
+      "String zip",
+      "String country",
+      "String phone",
+      "String favouriteCategoryId",
+      "String languagePreference",
+      "boolean listOption",
+      "boolean bannerOption",
+      "String bannerName"
+    ],
+    "methods": [
+      "getAddress1(): String",
+      "getAddress2(): String",
+      "getBannerName(): String",
+      "getCity(): String",
+      "getCountry(): String",
+      "getEmail(): String",
+      "getFavouriteCategoryId(): String",
+      "getFirstName(): String",
+      "getLanguagePreference(): String",
+      "getLastName(): String",
+      "getPassword(): String",
+      "getPhone(): String",
+      "getState(): String",
+      "getStatus(): String",
+      "getUsername(): String",
+      "getZip(): String",
+      "isBannerOption(): boolean",
+      "isListOption(): boolean",
+      "setAddress1(String): void",
+      "setAddress2(String): void",
+      "setBannerName(String): void",
+      "setBannerOption(boolean): void",
+      "setCity(String): void",
+      "setCountry(String): void",
+      "setEmail(String): void",
+      "setFavouriteCategoryId(String): void",
+      "setFirstName(String): void",
+      "setLanguagePreference(String): void",
+      "setLastName(String): void",
+      "setListOption(boolean): void",
+      "setPassword(String): void",
+      "setPhone(String): void",
+      "setState(String): void",
+      "setStatus(String): void",
+      "setUsername(String): void",
+      "setZip(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "The Class Account.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Cart": {
+    "fqcn": "org.mybatis.jpetstore.domain.Cart",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Cart.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Map<String, CartItem> itemMap",
+      "List<CartItem> itemList"
+    ],
+    "methods": [
+      "addItem(Item, boolean): void",
+      "containsItemId(String): boolean",
+      "getAllCartItems(): Iterator<CartItem>",
+      "getCartItemList(): List<CartItem>",
+      "getCartItems(): Iterator<CartItem>",
+      "getNumberOfItems(): int",
+      "getSubTotal(): BigDecimal",
+      "incrementQuantityByItemId(String): void",
+      "removeItemById(String): Item",
+      "setQuantityByItemId(String, int): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.CartItem",
+      "org.mybatis.jpetstore.domain.Item"
+    ],
+    "tables": [],
+    "doc": "The Class Cart.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.CartItem": {
+    "fqcn": "org.mybatis.jpetstore.domain.CartItem",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/CartItem.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Item item",
+      "int quantity",
+      "boolean inStock",
+      "BigDecimal total"
+    ],
+    "methods": [
+      "calculateTotal(): void",
+      "getItem(): Item",
+      "getQuantity(): int",
+      "getTotal(): BigDecimal",
+      "incrementQuantity(): void",
+      "isInStock(): boolean",
+      "setInStock(boolean): void",
+      "setItem(Item): void",
+      "setQuantity(int): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Item"
+    ],
+    "tables": [],
+    "doc": "The Class CartItem.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Category": {
+    "fqcn": "org.mybatis.jpetstore.domain.Category",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Category.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String categoryId",
+      "String name",
+      "String description"
+    ],
+    "methods": [
+      "getCategoryId(): String",
+      "getDescription(): String",
+      "getName(): String",
+      "setCategoryId(String): void",
+      "setDescription(String): void",
+      "setName(String): void",
+      "toString(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "The Class Category.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Item": {
+    "fqcn": "org.mybatis.jpetstore.domain.Item",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Item.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String itemId",
+      "String productId",
+      "BigDecimal listPrice",
+      "BigDecimal unitCost",
+      "int supplierId",
+      "String status",
+      "String attribute1",
+      "String attribute2",
+      "String attribute3",
+      "String attribute4",
+      "String attribute5",
+      "Product product",
+      "int quantity"
+    ],
+    "methods": [
+      "getAttribute1(): String",
+      "getAttribute2(): String",
+      "getAttribute3(): String",
+      "getAttribute4(): String",
+      "getAttribute5(): String",
+      "getItemId(): String",
+      "getListPrice(): BigDecimal",
+      "getProduct(): Product",
+      "getQuantity(): int",
+      "getStatus(): String",
+      "getSupplierId(): int",
+      "getUnitCost(): BigDecimal",
+      "setAttribute1(String): void",
+      "setAttribute2(String): void",
+      "setAttribute3(String): void",
+      "setAttribute4(String): void",
+      "setAttribute5(String): void",
+      "setItemId(String): void",
+      "setListPrice(BigDecimal): void",
+      "setProduct(Product): void",
+      "setQuantity(int): void",
+      "setStatus(String): void",
+      "setSupplierId(int): void",
+      "setUnitCost(BigDecimal): void",
+      "toString(): String"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Product"
+    ],
+    "tables": [],
+    "doc": "The Class Item.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.LineItem": {
+    "fqcn": "org.mybatis.jpetstore.domain.LineItem",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/LineItem.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "int orderId",
+      "int lineNumber",
+      "int quantity",
+      "String itemId",
+      "BigDecimal unitPrice",
+      "Item item",
+      "BigDecimal total"
+    ],
+    "methods": [
+      "calculateTotal(): void",
+      "getItem(): Item",
+      "getItemId(): String",
+      "getLineNumber(): int",
+      "getOrderId(): int",
+      "getQuantity(): int",
+      "getTotal(): BigDecimal",
+      "getUnitPrice(): BigDecimal",
+      "setItem(Item): void",
+      "setItemId(String): void",
+      "setLineNumber(int): void",
+      "setOrderId(int): void",
+      "setQuantity(int): void",
+      "setUnitPrice(BigDecimal): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.CartItem",
+      "org.mybatis.jpetstore.domain.Item"
+    ],
+    "tables": [],
+    "doc": "The Class LineItem.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Order": {
+    "fqcn": "org.mybatis.jpetstore.domain.Order",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Order.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "int orderId",
+      "String username",
+      "Date orderDate",
+      "String shipAddress1",
+      "String shipAddress2",
+      "String shipCity",
+      "String shipState",
+      "String shipZip",
+      "String shipCountry",
+      "String billAddress1",
+      "String billAddress2",
+      "String billCity",
+      "String billState",
+      "String billZip",
+      "String billCountry",
+      "String courier",
+      "BigDecimal totalPrice",
+      "String billToFirstName",
+      "String billToLastName",
+      "String shipToFirstName",
+      "String shipToLastName",
+      "String creditCard",
+      "String expiryDate",
+      "String cardType",
+      "String locale",
+      "String status",
+      "List<LineItem> lineItems"
+    ],
+    "methods": [
+      "addLineItem(CartItem): void",
+      "addLineItem(LineItem): void",
+      "getBillAddress1(): String",
+      "getBillAddress2(): String",
+      "getBillCity(): String",
+      "getBillCountry(): String",
+      "getBillState(): String",
+      "getBillToFirstName(): String",
+      "getBillToLastName(): String",
+      "getBillZip(): String",
+      "getCardType(): String",
+      "getCourier(): String",
+      "getCreditCard(): String",
+      "getExpiryDate(): String",
+      "getLineItems(): List<LineItem>",
+      "getLocale(): String",
+      "getOrderDate(): Date",
+      "getOrderId(): int",
+      "getShipAddress1(): String",
+      "getShipAddress2(): String",
+      "getShipCity(): String",
+      "getShipCountry(): String",
+      "getShipState(): String",
+      "getShipToFirstName(): String",
+      "getShipToLastName(): String",
+      "getShipZip(): String",
+      "getStatus(): String",
+      "getTotalPrice(): BigDecimal",
+      "getUsername(): String",
+      "initOrder(Account, Cart): void",
+      "setBillAddress1(String): void",
+      "setBillAddress2(String): void",
+      "setBillCity(String): void",
+      "setBillCountry(String): void",
+      "setBillState(String): void",
+      "setBillToFirstName(String): void",
+      "setBillToLastName(String): void",
+      "setBillZip(String): void",
+      "setCardType(String): void",
+      "setCourier(String): void",
+      "setCreditCard(String): void",
+      "setExpiryDate(String): void",
+      "setLineItems(List<LineItem>): void",
+      "setLocale(String): void",
+      "setOrderDate(Date): void",
+      "setOrderId(int): void",
+      "setShipAddress1(String): void",
+      "setShipAddress2(String): void",
+      "setShipCity(String): void",
+      "setShipCountry(String): void",
+      "setShipState(String): void",
+      "setShipToFirstName(String): void",
+      "setShipToLastName(String): void",
+      "setShipZip(String): void",
+      "setStatus(String): void",
+      "setTotalPrice(BigDecimal): void",
+      "setUsername(String): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Account",
+      "org.mybatis.jpetstore.domain.Cart",
+      "org.mybatis.jpetstore.domain.CartItem",
+      "org.mybatis.jpetstore.domain.LineItem"
+    ],
+    "tables": [],
+    "doc": "The Class Order.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Product": {
+    "fqcn": "org.mybatis.jpetstore.domain.Product",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Product.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String productId",
+      "String categoryId",
+      "String name",
+      "String description"
+    ],
+    "methods": [
+      "getCategoryId(): String",
+      "getDescription(): String",
+      "getName(): String",
+      "getProductId(): String",
+      "setCategoryId(String): void",
+      "setDescription(String): void",
+      "setName(String): void",
+      "setProductId(String): void",
+      "toString(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "The Class Product.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.domain.Sequence": {
+    "fqcn": "org.mybatis.jpetstore.domain.Sequence",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/domain/Sequence.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String name",
+      "int nextId"
+    ],
+    "methods": [
+      "getName(): String",
+      "getNextId(): int",
+      "setName(String): void",
+      "setNextId(int): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "The Class Sequence.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.AccountMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.AccountMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/AccountMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getAccountByUsername(String): Account",
+      "getAccountByUsernameAndPassword(String, String): Account",
+      "insertAccount(Account): void",
+      "insertProfile(Account): void",
+      "insertSignon(Account): void",
+      "updateAccount(Account): void",
+      "updateProfile(Account): void",
+      "updateSignon(Account): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Account"
+    ],
+    "tables": [
+      "ACCOUNT",
+      "BANNERDATA",
+      "PROFILE",
+      "SIGNON"
+    ],
+    "doc": "The Interface AccountMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.CategoryMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.CategoryMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/CategoryMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getCategory(String): Category",
+      "getCategoryList(): List<Category>"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Category"
+    ],
+    "tables": [
+      "CATEGORY"
+    ],
+    "doc": "The Interface CategoryMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.ItemMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.ItemMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/ItemMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getInventoryQuantity(String): int",
+      "getItem(String): Item",
+      "getItemListByProduct(String): List<Item>",
+      "updateInventoryQuantity(Map<String, Object>): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Item"
+    ],
+    "tables": [
+      "INVENTORY",
+      "ITEM",
+      "PRODUCT"
+    ],
+    "doc": "The Interface ItemMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.LineItemMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.LineItemMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/LineItemMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getLineItemsByOrderId(int): List<LineItem>",
+      "insertLineItem(LineItem): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.LineItem"
+    ],
+    "tables": [
+      "LINEITEM"
+    ],
+    "doc": "The Interface LineItemMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.OrderMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.OrderMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/OrderMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getOrder(int): Order",
+      "getOrdersByUsername(String): List<Order>",
+      "insertOrder(Order): void",
+      "insertOrderStatus(Order): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Order"
+    ],
+    "tables": [
+      "ORDERS",
+      "ORDERSTATUS"
+    ],
+    "doc": "The Interface OrderMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.ProductMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.ProductMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/ProductMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getProduct(String): Product",
+      "getProductListByCategory(String): List<Product>",
+      "searchProductList(String): List<Product>"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Product"
+    ],
+    "tables": [
+      "PRODUCT"
+    ],
+    "doc": "The Interface ProductMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.mapper.SequenceMapper": {
+    "fqcn": "org.mybatis.jpetstore.mapper.SequenceMapper",
+    "kind": "interface",
+    "path": "src/main/java/org/mybatis/jpetstore/mapper/SequenceMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getSequence(Sequence): Sequence",
+      "updateSequence(Sequence): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Sequence"
+    ],
+    "tables": [
+      "SEQUENCE"
+    ],
+    "doc": "The Interface SequenceMapper.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.service.AccountService": {
+    "fqcn": "org.mybatis.jpetstore.service.AccountService",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/service/AccountService.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "AccountMapper accountMapper"
+    ],
+    "methods": [
+      "getAccount(String): Account",
+      "getAccount(String, String): Account",
+      "insertAccount(Account): void",
+      "updateAccount(Account): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Account",
+      "org.mybatis.jpetstore.mapper.AccountMapper"
+    ],
+    "tables": [],
+    "doc": "The Class AccountService.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.service.CatalogService": {
+    "fqcn": "org.mybatis.jpetstore.service.CatalogService",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/service/CatalogService.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "CategoryMapper categoryMapper",
+      "ItemMapper itemMapper",
+      "ProductMapper productMapper"
+    ],
+    "methods": [
+      "getCategory(String): Category",
+      "getCategoryList(): List<Category>",
+      "getItem(String): Item",
+      "getItemListByProduct(String): List<Item>",
+      "getProduct(String): Product",
+      "getProductListByCategory(String): List<Product>",
+      "isItemInStock(String): boolean",
+      "searchProductList(String): List<Product>"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Category",
+      "org.mybatis.jpetstore.domain.Item",
+      "org.mybatis.jpetstore.domain.Product",
+      "org.mybatis.jpetstore.mapper.CategoryMapper",
+      "org.mybatis.jpetstore.mapper.ItemMapper",
+      "org.mybatis.jpetstore.mapper.ProductMapper"
+    ],
+    "tables": [],
+    "doc": "The Class CatalogService.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.service.OrderService": {
+    "fqcn": "org.mybatis.jpetstore.service.OrderService",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/service/OrderService.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ItemMapper itemMapper",
+      "OrderMapper orderMapper",
+      "SequenceMapper sequenceMapper",
+      "LineItemMapper lineItemMapper"
+    ],
+    "methods": [
+      "getNextId(String): int",
+      "getOrder(int): Order",
+      "getOrdersByUsername(String): List<Order>",
+      "insertOrder(Order): void"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Item",
+      "org.mybatis.jpetstore.domain.Order",
+      "org.mybatis.jpetstore.domain.Sequence",
+      "org.mybatis.jpetstore.mapper.ItemMapper",
+      "org.mybatis.jpetstore.mapper.LineItemMapper",
+      "org.mybatis.jpetstore.mapper.OrderMapper",
+      "org.mybatis.jpetstore.mapper.SequenceMapper"
+    ],
+    "tables": [],
+    "doc": "The Class OrderService.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+    "fqcn": "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/web/actions/AbstractActionBean.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ActionBean",
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID",
+      "ERROR"
+    ],
+    "fields": [
+      "ActionBeanContext context"
+    ],
+    "methods": [
+      "getContext(): ActionBeanContext",
+      "setContext(ActionBeanContext): void",
+      "setMessage(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "The Class AbstractActionBean.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+    "fqcn": "org.mybatis.jpetstore.web.actions.AccountActionBean",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/web/actions/AccountActionBean.java",
+    "annotations": [
+      "@SessionScope"
+    ],
+    "extends": [
+      "AbstractActionBean"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "NEW_ACCOUNT",
+      "EDIT_ACCOUNT",
+      "SIGNON",
+      "LANGUAGE_LIST",
+      "CATEGORY_LIST"
+    ],
+    "fields": [
+      "AccountService accountService",
+      "CatalogService catalogService",
+      "Account account",
+      "List<Product> myList",
+      "boolean authenticated"
+    ],
+    "methods": [
+      "clear(): void",
+      "editAccount(): Resolution",
+      "editAccountForm(): Resolution",
+      "getAccount(): Account",
+      "getCategories(): List<String>",
+      "getLanguages(): List<String>",
+      "getMyList(): List<Product>",
+      "getPassword(): String",
+      "getUsername(): String",
+      "isAuthenticated(): boolean",
+      "newAccount(): Resolution",
+      "newAccountForm(): Resolution",
+      "setMyList(List<Product>): void",
+      "setPassword(String): void",
+      "setUsername(String): void",
+      "signoff(): Resolution",
+      "signon(): Resolution",
+      "signonForm(): Resolution"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Account",
+      "org.mybatis.jpetstore.domain.Product",
+      "org.mybatis.jpetstore.service.AccountService",
+      "org.mybatis.jpetstore.service.CatalogService",
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+      "org.mybatis.jpetstore.web.actions.CatalogActionBean"
+    ],
+    "tables": [],
+    "doc": "The Class AccountActionBean.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.web.actions.CartActionBean": {
+    "fqcn": "org.mybatis.jpetstore.web.actions.CartActionBean",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/web/actions/CartActionBean.java",
+    "annotations": [
+      "@SessionScope"
+    ],
+    "extends": [
+      "AbstractActionBean"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "VIEW_CART",
+      "CHECK_OUT"
+    ],
+    "fields": [
+      "CatalogService catalogService",
+      "Cart cart",
+      "String workingItemId"
+    ],
+    "methods": [
+      "addItemToCart(): Resolution",
+      "checkOut(): ForwardResolution",
+      "clear(): void",
+      "getCart(): Cart",
+      "removeItemFromCart(): Resolution",
+      "setCart(Cart): void",
+      "setWorkingItemId(String): void",
+      "updateCartQuantities(): Resolution",
+      "viewCart(): ForwardResolution"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Cart",
+      "org.mybatis.jpetstore.domain.CartItem",
+      "org.mybatis.jpetstore.domain.Item",
+      "org.mybatis.jpetstore.service.CatalogService",
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean"
+    ],
+    "tables": [],
+    "doc": "The Class CartActionBean.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+    "fqcn": "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/web/actions/CatalogActionBean.java",
+    "annotations": [
+      "@SessionScope"
+    ],
+    "extends": [
+      "AbstractActionBean"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "MAIN",
+      "VIEW_CATEGORY",
+      "VIEW_PRODUCT",
+      "VIEW_ITEM",
+      "SEARCH_PRODUCTS"
+    ],
+    "fields": [
+      "CatalogService catalogService",
+      "String keyword",
+      "String categoryId",
+      "Category category",
+      "List<Category> categoryList",
+      "String productId",
+      "Product product",
+      "List<Product> productList",
+      "String itemId",
+      "Item item",
+      "List<Item> itemList"
+    ],
+    "methods": [
+      "clear(): void",
+      "getCategory(): Category",
+      "getCategoryId(): String",
+      "getCategoryList(): List<Category>",
+      "getItem(): Item",
+      "getItemId(): String",
+      "getItemList(): List<Item>",
+      "getKeyword(): String",
+      "getProduct(): Product",
+      "getProductId(): String",
+      "getProductList(): List<Product>",
+      "searchProducts(): ForwardResolution",
+      "setCategory(Category): void",
+      "setCategoryId(String): void",
+      "setCategoryList(List<Category>): void",
+      "setItem(Item): void",
+      "setItemId(String): void",
+      "setItemList(List<Item>): void",
+      "setKeyword(String): void",
+      "setProduct(Product): void",
+      "setProductId(String): void",
+      "setProductList(List<Product>): void",
+      "viewCategory(): ForwardResolution",
+      "viewItem(): ForwardResolution",
+      "viewMain(): ForwardResolution",
+      "viewProduct(): ForwardResolution"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Category",
+      "org.mybatis.jpetstore.domain.Item",
+      "org.mybatis.jpetstore.domain.Product",
+      "org.mybatis.jpetstore.service.CatalogService",
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean"
+    ],
+    "tables": [],
+    "doc": "The Class CatalogActionBean.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+    "fqcn": "org.mybatis.jpetstore.web.actions.OrderActionBean",
+    "kind": "class",
+    "path": "src/main/java/org/mybatis/jpetstore/web/actions/OrderActionBean.java",
+    "annotations": [
+      "@SessionScope"
+    ],
+    "extends": [
+      "AbstractActionBean"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "CONFIRM_ORDER",
+      "LIST_ORDERS",
+      "NEW_ORDER",
+      "SHIPPING",
+      "VIEW_ORDER",
+      "CARD_TYPE_LIST"
+    ],
+    "fields": [
+      "OrderService orderService",
+      "Order order",
+      "boolean shippingAddressRequired",
+      "boolean confirmed",
+      "List<Order> orderList"
+    ],
+    "methods": [
+      "clear(): void",
+      "getCreditCardTypes(): List<String>",
+      "getOrder(): Order",
+      "getOrderId(): int",
+      "getOrderList(): List<Order>",
+      "isConfirmed(): boolean",
+      "isShippingAddressRequired(): boolean",
+      "listOrders(): Resolution",
+      "newOrder(): Resolution",
+      "newOrderForm(): Resolution",
+      "setConfirmed(boolean): void",
+      "setOrder(Order): void",
+      "setOrderId(int): void",
+      "setShippingAddressRequired(boolean): void",
+      "viewOrder(): Resolution"
+    ],
+    "uses": [
+      "org.mybatis.jpetstore.domain.Order",
+      "org.mybatis.jpetstore.service.OrderService",
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+      "org.mybatis.jpetstore.web.actions.AccountActionBean",
+      "org.mybatis.jpetstore.web.actions.CartActionBean"
+    ],
+    "tables": [],
+    "doc": "The Class OrderActionBean.",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

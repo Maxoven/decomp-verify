@@ -1,0 +1,152 @@
+{
+  "app": "jpetstore",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 25.268753249984,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "account",
+        "description": "Manages user accounts, authentication, profiles, signon data, and account-related business rules. Owns account persistence and profile updates.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages the product catalog including categories, products, items, and inventory quantities. Provides product search, category browsing, and stock checks.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "Manages shopping carts, checkout, order creation, line items, order status, and sequence-based ID generation. Handles the conversion of cart contents into orders.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "web",
+        "description": "Frontend/BFF layer hosting Stripes action beans and HTTP session state. Orchestrates calls to account, catalog, and order services and renders JSP views.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "account",
+        "description": "Manages user accounts, authentication, profiles, signon data, and account-related business rules. Owns account persistence and profile updates.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "Manages the product catalog including categories, products, items, and inventory quantities. Provides product search, category browsing, and stock checks.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "Manages shopping carts, checkout, order creation, line items, order status, and sequence-based ID generation. Handles the conversion of cart contents into orders.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "web",
+        "description": "Frontend/BFF layer hosting Stripes action beans and HTTP session state. Orchestrates calls to account, catalog, and order services and renders JSP views.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 17273,
+      "completion_tokens": 4407,
+      "seconds": 25.26191079101409
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 80.95238095238095,
+    "mojofm_unique_only": 85.0,
+    "c2c_50": 75.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7916666666666666,
+    "assignment_macro_f1": 0.8245098039215685,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 80.95238095238095,
+    "mojofm_unique_only": 85.0,
+    "c2c_50": 75.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7916666666666666,
+    "assignment_macro_f1": 0.8245098039215685,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

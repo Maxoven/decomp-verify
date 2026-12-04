@@ -1,0 +1,158 @@
+{
+  "app": "spring-petclinic",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.3,
+  "injected": {
+    "org.springframework.samples.petclinic.vet.VetRepository": [
+      "vets",
+      "visits"
+    ],
+    "org.springframework.samples.petclinic.owner.Visit": [
+      "visits",
+      "vets"
+    ],
+    "org.springframework.samples.petclinic.system.CacheConfiguration": [
+      "vets",
+      "customers"
+    ],
+    "org.springframework.samples.petclinic.vet.VetController": [
+      "vets",
+      "customers"
+    ]
+  },
+  "seconds_total": 0.0008904580026865005,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "customers",
+        "description": "The customers microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController",
+          "org.springframework.samples.petclinic.vet.VetController"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "The vets microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "visits",
+        "description": "The visits microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.VisitController",
+          "org.springframework.samples.petclinic.vet.VetRepository"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "customers",
+        "description": "The customers microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController",
+          "org.springframework.samples.petclinic.vet.VetController"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "The vets microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "visits",
+        "description": "The visits microservice.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.VisitController",
+          "org.springframework.samples.petclinic.vet.VetRepository"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 5106,
+      "completion_tokens": 3145,
+      "seconds": 17.346368708007503
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 57.89473684210527,
+    "mojofm_unique_only": 66.66666666666667,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 33.33333333333333,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7894736842105263,
+    "assignment_macro_f1": 0.5317460317460317,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 57.89473684210527,
+    "mojofm_unique_only": 66.66666666666667,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 33.33333333333333,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7894736842105263,
+    "assignment_macro_f1": 0.5317460317460317,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

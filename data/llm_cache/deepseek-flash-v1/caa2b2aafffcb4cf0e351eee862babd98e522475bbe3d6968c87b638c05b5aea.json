@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 0,
+ "response": "{\"services\":[{\"name\":\"pet-owner-service\",\"description\":\"Manages owners, their pets, pet types, and visit records, including the associated owner/pet/visit web workflows. Owns the closely coupled customer, pet, and visit data so these changes remain in one service.\"},{\"name\":\"vet-service\",\"description\":\"Manages veterinarians and their specialties, including the vet directory and vet-specific cache behavior. Keeps vet and specialty data together because they change and are queried together.\"},{\"name\":\"platform-service\",\"description\":\"Provides application bootstrap/runtime configuration and generic system web endpoints such as welcome and error-demonstration pages. Handles cross-cutting platform concerns that do not belong to the owner/pet or vet business capabilities.\"}]}",
+ "prompt_tokens": 5102,
+ "completion_tokens": 1326,
+ "seconds": 9.053017416998046
+}

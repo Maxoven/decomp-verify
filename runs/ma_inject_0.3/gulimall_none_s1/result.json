@@ -1,0 +1,1314 @@
+{
+  "app": "gulimall",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.3,
+  "injected": {
+    "io.gulimall.controller.ware.WareInfoController": [
+      "gulimall-ware",
+      "gulimall-cart"
+    ],
+    "io.gulimall.service.search.impl.SearchServiceImpl": [
+      "gulimall-search",
+      "gulimall-order"
+    ],
+    "io.gulimall.controller.member.MemberController": [
+      "gulimall-member",
+      "gulimall-order"
+    ],
+    "io.gulimall.entity.coupon.HomeSubjectEntity": [
+      "gulimall-coupon",
+      "gulimall-order"
+    ],
+    "io.gulimall.controller.product.SpuCommentController": [
+      "gulimall-product",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.order.impl.OrderReturnReasonServiceImpl": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.service.member.MemberReceiveAddressService": [
+      "gulimall-member",
+      "gulimall-order"
+    ],
+    "io.gulimall.service.member.impl.MemberStatisticsInfoServiceImpl": [
+      "gulimall-member",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.vo.order.PayAsyncVo": [
+      "gulimall-order",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.coupon.CouponHistoryService": [
+      "gulimall-coupon",
+      "gulimall-product"
+    ],
+    "io.gulimall.dao.product.BrandDao": [
+      "gulimall-product",
+      "gulimall-order"
+    ],
+    "io.gulimall.controller.product.AttrController": [
+      "gulimall-product",
+      "gulimall-order"
+    ],
+    "io.gulimall.service.order.RefundInfoService": [
+      "gulimall-order",
+      "gulimall-ware"
+    ],
+    "io.gulimall.controller.coupon.CouponHistoryController": [
+      "gulimall-coupon",
+      "gulimall-product"
+    ],
+    "io.gulimall.service.coupon.HomeSubjectService": [
+      "gulimall-coupon",
+      "gulimall-member"
+    ],
+    "io.gulimall.service.coupon.impl.SkuFullReductionServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-order"
+    ],
+    "io.gulimall.to.order.OrderCreateTo": [
+      "gulimall-order",
+      "gulimall-product"
+    ],
+    "io.gulimall.constant.CartConstant": [
+      "gulimall-cart",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.member.MemberLevelService": [
+      "gulimall-member",
+      "gulimall-ware"
+    ],
+    "io.gulimall.entity.coupon.SeckillSkuRelationEntity": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.dao.product.SpuInfoDao": [
+      "gulimall-product",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.ware.impl.WareOrderTaskServiceImpl": [
+      "gulimall-ware",
+      "gulimall-cart"
+    ],
+    "io.gulimall.controller.product.CategoryController": [
+      "gulimall-product",
+      "gulimall-order"
+    ],
+    "io.gulimall.entity.product.CategoryEntity": [
+      "gulimall-product",
+      "gulimall-order"
+    ],
+    "io.gulimall.controller.coupon.CouponSpuCategoryRelationController": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.controller.auth.OauthController": [
+      "gulimall-auth-server",
+      "gulimall-ware"
+    ],
+    "io.gulimall.controller.coupon.CouponController": [
+      "gulimall-coupon",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.product.impl.CategoryBrandRelationServiceImpl": [
+      "gulimall-product",
+      "gulimall-ware"
+    ],
+    "io.gulimall.constant.PayConstant": [
+      "gulimall-order",
+      "gulimall-product"
+    ],
+    "io.gulimall.service.coupon.CouponService": [
+      "gulimall-coupon",
+      "gulimall-ware"
+    ],
+    "io.gulimall.dao.product.CommentReplayDao": [
+      "gulimall-product",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.coupon.impl.MemberPriceServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-ware"
+    ],
+    "io.gulimall.vo.product.Images": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.service.product.SpuImagesService": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.dao.product.SkuInfoDao": [
+      "gulimall-product",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.member.GrowthChangeHistoryService": [
+      "gulimall-member",
+      "gulimall-search"
+    ],
+    "io.gulimall.vo.search.SearchParam": [
+      "gulimall-search",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.product.impl.SkuSaleAttrValueServiceImpl": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.dao.ware.PurchaseDao": [
+      "gulimall-ware",
+      "gulimall-search"
+    ],
+    "io.gulimall.entity.ware.WareOrderTaskEntity": [
+      "gulimall-ware",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.dao.product.SpuInfoDescDao": [
+      "gulimall-product",
+      "gulimall-member"
+    ],
+    "io.gulimall.dao.product.SkuImagesDao": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.member.impl.MemberCollectSpuServiceImpl": [
+      "gulimall-member",
+      "gulimall-ware"
+    ],
+    "io.gulimall.entity.member.MemberStatisticsInfoEntity": [
+      "gulimall-member",
+      "gulimall-ware"
+    ],
+    "io.gulimall.vo.product.SpuItemAttrGroupVo": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.service.coupon.impl.HomeAdvServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.service.product.impl.SpuCommentServiceImpl": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.controller.product.CategoryBrandRelationController": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.dao.member.MemberStatisticsInfoDao": [
+      "gulimall-member",
+      "gulimall-ware"
+    ],
+    "io.gulimall.entity.order.OrderOperateHistoryEntity": [
+      "gulimall-order",
+      "gulimall-product"
+    ],
+    "io.gulimall.controller.product.SpuImagesController": [
+      "gulimall-product",
+      "gulimall-cart"
+    ],
+    "io.gulimall.entity.product.SpuInfoDescEntity": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.service.order.impl.PaymentInfoServiceImpl": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.vo.cart.CartVo": [
+      "gulimall-cart",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.product.AttrGroupService": [
+      "gulimall-product",
+      "gulimall-cart"
+    ],
+    "io.gulimall.dao.order.OrderItemDao": [
+      "gulimall-order",
+      "gulimall-cart"
+    ],
+    "io.gulimall.entity.order.PaymentInfoEntity": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.entity.member.MemberLevelEntity": [
+      "gulimall-member",
+      "gulimall-product"
+    ],
+    "io.gulimall.service.ware.impl.WareInfoServiceImpl": [
+      "gulimall-ware",
+      "gulimall-cart"
+    ],
+    "io.gulimall.service.order.impl.OrderSettingServiceImpl": [
+      "gulimall-order",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.product.AttrAttrgroupRelationService": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.service.coupon.MemberPriceService": [
+      "gulimall-coupon",
+      "gulimall-search"
+    ],
+    "io.gulimall.controller.coupon.HomeAdvController": [
+      "gulimall-coupon",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.order.OrderReturnReasonService": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.dao.ware.WareSkuDao": [
+      "gulimall-ware",
+      "gulimall-member"
+    ],
+    "io.gulimall.service.coupon.SkuFullReductionService": [
+      "gulimall-coupon",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.coupon.impl.CouponSpuRelationServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-member"
+    ],
+    "io.gulimall.dao.member.IntegrationChangeHistoryDao": [
+      "gulimall-member",
+      "gulimall-order"
+    ],
+    "io.gulimall.group.UpdateGroup": [
+      "gulimall-product",
+      "gulimall-member"
+    ],
+    "io.gulimall.service.product.impl.ProductAttrValueServiceImpl": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.schedule.StockLockCleanupScheduler": [
+      "gulimall-ware",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.controller.order.PayWebController": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.vo.WareSkuLockVo": [
+      "gulimall-ware",
+      "gulimall-member"
+    ],
+    "io.gulimall.service.product.AttrService": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.controller.product.ItemController": [
+      "gulimall-product",
+      "gulimall-member"
+    ],
+    "io.gulimall.dao.coupon.SeckillSkuRelationDao": [
+      "gulimall-coupon",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.product.SkuImagesService": [
+      "gulimall-product",
+      "gulimall-cart"
+    ],
+    "io.gulimall.service.ware.WareSkuService": [
+      "gulimall-ware",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.listener.OrderPayedListener": [
+      "gulimall-order",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.order.impl.OrderItemServiceImpl": [
+      "gulimall-order",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.vo.order.PayVo": [
+      "gulimall-order",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.member.impl.MemberServiceImpl": [
+      "gulimall-member",
+      "gulimall-product"
+    ],
+    "io.gulimall.controller.coupon.SeckillSessionController": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.entity.product.AttrAttrgroupRelationEntity": [
+      "gulimall-product",
+      "gulimall-order"
+    ],
+    "io.gulimall.service.product.impl.SkuImagesServiceImpl": [
+      "gulimall-product",
+      "gulimall-member"
+    ],
+    "io.gulimall.dao.member.GrowthChangeHistoryDao": [
+      "gulimall-member",
+      "gulimall-ware"
+    ],
+    "io.gulimall.dao.coupon.SpuBoundsDao": [
+      "gulimall-coupon",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.order.impl.RefundInfoServiceImpl": [
+      "gulimall-order",
+      "gulimall-cart"
+    ],
+    "io.gulimall.dao.product.SpuImagesDao": [
+      "gulimall-product",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.constant.WareConstant": [
+      "gulimall-ware",
+      "gulimall-member"
+    ],
+    "io.gulimall.dao.order.PaymentInfoDao": [
+      "gulimall-order",
+      "gulimall-cart"
+    ],
+    "io.gulimall.vo.MemberAddressVo": [
+      "gulimall-ware",
+      "gulimall-auth-server"
+    ],
+    "io.gulimall.service.coupon.SkuLadderService": [
+      "gulimall-coupon",
+      "gulimall-search"
+    ],
+    "io.gulimall.service.product.CategoryService": [
+      "gulimall-product",
+      "gulimall-cart"
+    ],
+    "io.gulimall.vo.MemberResponseVo": [
+      "gulimall-auth-server",
+      "gulimall-search"
+    ],
+    "io.gulimall.exception.BizCodeEnum": [
+      "gulimall-product",
+      "gulimall-coupon"
+    ],
+    "io.gulimall.entity.coupon.SkuFullReductionEntity": [
+      "gulimall-coupon",
+      "gulimall-product"
+    ],
+    "io.gulimall.constant.EsConstant": [
+      "gulimall-search",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.coupon.CouponSpuCategoryRelationService": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.controller.ware.PurchaseController": [
+      "gulimall-ware",
+      "gulimall-product"
+    ],
+    "io.gulimall.dao.product.AttrDao": [
+      "gulimall-product",
+      "gulimall-ware"
+    ],
+    "io.gulimall.service.coupon.impl.SeckillSessionServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-search"
+    ],
+    "io.gulimall.controller.member.GrowthChangeHistoryController": [
+      "gulimall-member",
+      "gulimall-product"
+    ],
+    "io.gulimall.dao.ware.WareOrderTaskDetailDao": [
+      "gulimall-ware",
+      "gulimall-member"
+    ],
+    "io.gulimall.service.coupon.impl.SkuLadderServiceImpl": [
+      "gulimall-coupon",
+      "gulimall-cart"
+    ],
+    "io.gulimall.dao.member.MemberLoginLogDao": [
+      "gulimall-member",
+      "gulimall-product"
+    ],
+    "io.gulimall.service.ware.impl.WareOrderTaskDetailServiceImpl": [
+      "gulimall-ware",
+      "gulimall-product"
+    ],
+    "io.gulimall.entity.member.IntegrationChangeHistoryEntity": [
+      "gulimall-member",
+      "gulimall-auth-server"
+    ]
+  },
+  "seconds_total": 0.005320416996255517,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "gulimall-auth-server",
+        "description": "The gulimall-auth-server microservice.",
+        "classes": [
+          "io.gulimall.constant.AuthServerConstant",
+          "io.gulimall.constant.CartConstant",
+          "io.gulimall.controller.auth.AuthApiController",
+          "io.gulimall.controller.auth.LoginController",
+          "io.gulimall.controller.coupon.CouponController",
+          "io.gulimall.controller.product.CategoryBrandRelationController",
+          "io.gulimall.dao.coupon.SpuBoundsDao",
+          "io.gulimall.dao.product.SkuImagesDao",
+          "io.gulimall.dao.product.SpuImagesDao",
+          "io.gulimall.entity.member.IntegrationChangeHistoryEntity",
+          "io.gulimall.entity.ware.WareOrderTaskEntity",
+          "io.gulimall.interceptor.LoginInterceptor",
+          "io.gulimall.listener.OrderPayedListener",
+          "io.gulimall.schedule.StockLockCleanupScheduler",
+          "io.gulimall.security.LoginRequired",
+          "io.gulimall.service.product.SpuImagesService",
+          "io.gulimall.service.product.impl.ProductAttrValueServiceImpl",
+          "io.gulimall.service.product.impl.SkuSaleAttrValueServiceImpl",
+          "io.gulimall.vo.MemberAddressVo",
+          "io.gulimall.vo.auth.UserLoginVo",
+          "io.gulimall.vo.auth.UserRegisterVo",
+          "io.gulimall.vo.cart.CartVo",
+          "io.gulimall.vo.order.PayAsyncVo",
+          "io.gulimall.vo.search.SearchParam"
+        ]
+      },
+      {
+        "name": "gulimall-cart",
+        "description": "The gulimall-cart microservice.",
+        "classes": [
+          "io.gulimall.controller.cart.CartController",
+          "io.gulimall.controller.coupon.CouponSpuCategoryRelationController",
+          "io.gulimall.controller.coupon.SeckillSessionController",
+          "io.gulimall.controller.product.SpuImagesController",
+          "io.gulimall.controller.ware.WareInfoController",
+          "io.gulimall.dao.order.OrderItemDao",
+          "io.gulimall.dao.order.PaymentInfoDao",
+          "io.gulimall.entity.coupon.SeckillSkuRelationEntity",
+          "io.gulimall.interceptor.CartInterceptor",
+          "io.gulimall.service.cart.CartService",
+          "io.gulimall.service.cart.impl.CartServiceImpl",
+          "io.gulimall.service.coupon.CouponSpuCategoryRelationService",
+          "io.gulimall.service.coupon.impl.HomeAdvServiceImpl",
+          "io.gulimall.service.coupon.impl.SkuLadderServiceImpl",
+          "io.gulimall.service.order.impl.RefundInfoServiceImpl",
+          "io.gulimall.service.product.AttrGroupService",
+          "io.gulimall.service.product.CategoryService",
+          "io.gulimall.service.product.SkuImagesService",
+          "io.gulimall.service.ware.impl.WareInfoServiceImpl",
+          "io.gulimall.service.ware.impl.WareOrderTaskServiceImpl",
+          "io.gulimall.to.cart.UserInfoTo",
+          "io.gulimall.vo.cart.CartItemVo",
+          "io.gulimall.vo.cart.SkuInfoVo"
+        ]
+      },
+      {
+        "name": "gulimall-coupon",
+        "description": "The gulimall-coupon microservice.",
+        "classes": [
+          "io.gulimall.controller.coupon.CouponSpuRelationController",
+          "io.gulimall.controller.coupon.HomeSubjectController",
+          "io.gulimall.controller.coupon.HomeSubjectSpuController",
+          "io.gulimall.controller.coupon.MemberPriceController",
+          "io.gulimall.controller.coupon.SeckillPromotionController",
+          "io.gulimall.controller.coupon.SeckillSkuNoticeController",
+          "io.gulimall.controller.coupon.SeckillSkuRelationController",
+          "io.gulimall.controller.coupon.SkuFullReductionController",
+          "io.gulimall.controller.coupon.SkuLadderController",
+          "io.gulimall.controller.coupon.SpuBoundsController",
+          "io.gulimall.controller.order.PayWebController",
+          "io.gulimall.dao.coupon.CouponDao",
+          "io.gulimall.dao.coupon.CouponHistoryDao",
+          "io.gulimall.dao.coupon.CouponSpuCategoryRelationDao",
+          "io.gulimall.dao.coupon.CouponSpuRelationDao",
+          "io.gulimall.dao.coupon.HomeAdvDao",
+          "io.gulimall.dao.coupon.HomeSubjectDao",
+          "io.gulimall.dao.coupon.HomeSubjectSpuDao",
+          "io.gulimall.dao.coupon.MemberPriceDao",
+          "io.gulimall.dao.coupon.SeckillPromotionDao",
+          "io.gulimall.dao.coupon.SeckillSessionDao",
+          "io.gulimall.dao.coupon.SeckillSkuNoticeDao",
+          "io.gulimall.dao.coupon.SkuFullReductionDao",
+          "io.gulimall.dao.coupon.SkuLadderDao",
+          "io.gulimall.entity.coupon.CouponEntity",
+          "io.gulimall.entity.coupon.CouponHistoryEntity",
+          "io.gulimall.entity.coupon.CouponSpuCategoryRelationEntity",
+          "io.gulimall.entity.coupon.CouponSpuRelationEntity",
+          "io.gulimall.entity.coupon.HomeAdvEntity",
+          "io.gulimall.entity.coupon.HomeSubjectSpuEntity",
+          "io.gulimall.entity.coupon.MemberPriceEntity",
+          "io.gulimall.entity.coupon.SeckillPromotionEntity",
+          "io.gulimall.entity.coupon.SeckillSessionEntity",
+          "io.gulimall.entity.coupon.SeckillSkuNoticeEntity",
+          "io.gulimall.entity.coupon.SkuLadderEntity",
+          "io.gulimall.entity.coupon.SpuBoundsEntity",
+          "io.gulimall.entity.order.PaymentInfoEntity",
+          "io.gulimall.entity.product.SpuInfoDescEntity",
+          "io.gulimall.exception.BizCodeEnum",
+          "io.gulimall.service.coupon.CouponSpuRelationService",
+          "io.gulimall.service.coupon.HomeAdvService",
+          "io.gulimall.service.coupon.HomeSubjectSpuService",
+          "io.gulimall.service.coupon.SeckillPromotionService",
+          "io.gulimall.service.coupon.SeckillSessionService",
+          "io.gulimall.service.coupon.SeckillSkuNoticeService",
+          "io.gulimall.service.coupon.SeckillSkuRelationService",
+          "io.gulimall.service.coupon.SpuBoundsService",
+          "io.gulimall.service.coupon.impl.CouponHistoryServiceImpl",
+          "io.gulimall.service.coupon.impl.CouponServiceImpl",
+          "io.gulimall.service.coupon.impl.CouponSpuCategoryRelationServiceImpl",
+          "io.gulimall.service.coupon.impl.HomeSubjectServiceImpl",
+          "io.gulimall.service.coupon.impl.HomeSubjectSpuServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillPromotionServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillSkuNoticeServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillSkuRelationServiceImpl",
+          "io.gulimall.service.coupon.impl.SpuBoundsServiceImpl",
+          "io.gulimall.service.member.impl.MemberStatisticsInfoServiceImpl",
+          "io.gulimall.service.order.OrderReturnReasonService",
+          "io.gulimall.service.order.impl.OrderItemServiceImpl",
+          "io.gulimall.service.order.impl.OrderReturnReasonServiceImpl",
+          "io.gulimall.service.order.impl.PaymentInfoServiceImpl",
+          "io.gulimall.service.product.AttrAttrgroupRelationService",
+          "io.gulimall.service.product.AttrService",
+          "io.gulimall.service.product.impl.SpuCommentServiceImpl",
+          "io.gulimall.service.ware.WareSkuService",
+          "io.gulimall.to.MemberPrice",
+          "io.gulimall.to.SkuReductionTo",
+          "io.gulimall.vo.product.Images",
+          "io.gulimall.vo.product.SpuItemAttrGroupVo"
+        ]
+      },
+      {
+        "name": "gulimall-member",
+        "description": "The gulimall-member microservice.",
+        "classes": [
+          "io.gulimall.constant.WareConstant",
+          "io.gulimall.controller.member.IntegrationChangeHistoryController",
+          "io.gulimall.controller.member.MemberCollectSpuController",
+          "io.gulimall.controller.member.MemberCollectSubjectController",
+          "io.gulimall.controller.member.MemberLevelController",
+          "io.gulimall.controller.member.MemberLoginLogController",
+          "io.gulimall.controller.member.MemberReceiveAddressController",
+          "io.gulimall.controller.member.MemberStatisticsInfoController",
+          "io.gulimall.controller.product.ItemController",
+          "io.gulimall.dao.member.MemberCollectSpuDao",
+          "io.gulimall.dao.member.MemberCollectSubjectDao",
+          "io.gulimall.dao.member.MemberDao",
+          "io.gulimall.dao.member.MemberLevelDao",
+          "io.gulimall.dao.member.MemberReceiveAddressDao",
+          "io.gulimall.dao.product.SpuInfoDescDao",
+          "io.gulimall.dao.ware.WareOrderTaskDetailDao",
+          "io.gulimall.dao.ware.WareSkuDao",
+          "io.gulimall.entity.member.GrowthChangeHistoryEntity",
+          "io.gulimall.entity.member.MemberCollectSpuEntity",
+          "io.gulimall.entity.member.MemberCollectSubjectEntity",
+          "io.gulimall.entity.member.MemberEntity",
+          "io.gulimall.entity.member.MemberLoginLogEntity",
+          "io.gulimall.entity.member.MemberReceiveAddressEntity",
+          "io.gulimall.exception.PhoneNumExistException",
+          "io.gulimall.exception.UserExistException",
+          "io.gulimall.group.UpdateGroup",
+          "io.gulimall.service.coupon.HomeSubjectService",
+          "io.gulimall.service.coupon.impl.CouponSpuRelationServiceImpl",
+          "io.gulimall.service.member.IntegrationChangeHistoryService",
+          "io.gulimall.service.member.MemberCollectSpuService",
+          "io.gulimall.service.member.MemberCollectSubjectService",
+          "io.gulimall.service.member.MemberLoginLogService",
+          "io.gulimall.service.member.MemberService",
+          "io.gulimall.service.member.MemberStatisticsInfoService",
+          "io.gulimall.service.member.impl.GrowthChangeHistoryServiceImpl",
+          "io.gulimall.service.member.impl.IntegrationChangeHistoryServiceImpl",
+          "io.gulimall.service.member.impl.MemberCollectSubjectServiceImpl",
+          "io.gulimall.service.member.impl.MemberLevelServiceImpl",
+          "io.gulimall.service.member.impl.MemberLoginLogServiceImpl",
+          "io.gulimall.service.member.impl.MemberReceiveAddressServiceImpl",
+          "io.gulimall.service.product.impl.SkuImagesServiceImpl",
+          "io.gulimall.vo.SocialUser",
+          "io.gulimall.vo.WareSkuLockVo",
+          "io.gulimall.vo.member.MemberLoginVo",
+          "io.gulimall.vo.member.MemberRegisterVo"
+        ]
+      },
+      {
+        "name": "gulimall-order",
+        "description": "The gulimall-order microservice.",
+        "classes": [
+          "io.gulimall.constant.OrderConstant",
+          "io.gulimall.controller.member.MemberController",
+          "io.gulimall.controller.order.OrderController",
+          "io.gulimall.controller.order.OrderItemController",
+          "io.gulimall.controller.order.OrderOperateHistoryController",
+          "io.gulimall.controller.order.OrderReturnApplyController",
+          "io.gulimall.controller.order.OrderReturnReasonController",
+          "io.gulimall.controller.order.OrderSettingController",
+          "io.gulimall.controller.order.OrderWebController",
+          "io.gulimall.controller.order.PaymentInfoController",
+          "io.gulimall.controller.order.RefundInfoController",
+          "io.gulimall.controller.product.AttrController",
+          "io.gulimall.controller.product.CategoryController",
+          "io.gulimall.dao.member.IntegrationChangeHistoryDao",
+          "io.gulimall.dao.order.OrderDao",
+          "io.gulimall.dao.order.OrderOperateHistoryDao",
+          "io.gulimall.dao.order.OrderReturnApplyDao",
+          "io.gulimall.dao.order.OrderReturnReasonDao",
+          "io.gulimall.dao.order.OrderSettingDao",
+          "io.gulimall.dao.order.RefundInfoDao",
+          "io.gulimall.dao.product.BrandDao",
+          "io.gulimall.entity.coupon.HomeSubjectEntity",
+          "io.gulimall.entity.order.OrderEntity",
+          "io.gulimall.entity.order.OrderItemEntity",
+          "io.gulimall.entity.order.OrderReturnApplyEntity",
+          "io.gulimall.entity.order.OrderReturnReasonEntity",
+          "io.gulimall.entity.order.OrderSettingEntity",
+          "io.gulimall.entity.order.RefundInfoEntity",
+          "io.gulimall.entity.product.AttrAttrgroupRelationEntity",
+          "io.gulimall.entity.product.CategoryEntity",
+          "io.gulimall.enume.OrderStatusEnum",
+          "io.gulimall.schedule.OrderTimeoutScheduler",
+          "io.gulimall.service.coupon.impl.SkuFullReductionServiceImpl",
+          "io.gulimall.service.member.MemberReceiveAddressService",
+          "io.gulimall.service.order.OrderItemService",
+          "io.gulimall.service.order.OrderOperateHistoryService",
+          "io.gulimall.service.order.OrderReturnApplyService",
+          "io.gulimall.service.order.OrderService",
+          "io.gulimall.service.order.OrderSettingService",
+          "io.gulimall.service.order.PaymentInfoService",
+          "io.gulimall.service.order.impl.OrderOperateHistoryServiceImpl",
+          "io.gulimall.service.order.impl.OrderReturnApplyServiceImpl",
+          "io.gulimall.service.order.impl.OrderServiceImpl",
+          "io.gulimall.service.search.impl.SearchServiceImpl",
+          "io.gulimall.to.mq.OrderTo",
+          "io.gulimall.to.mq.SeckillOrderTo",
+          "io.gulimall.to.order.SpuInfoTo",
+          "io.gulimall.vo.OrderItemVo",
+          "io.gulimall.vo.order.OrderConfirmVo",
+          "io.gulimall.vo.order.OrderSubmitVo",
+          "io.gulimall.vo.order.SeckillSkuInfoVo",
+          "io.gulimall.vo.order.SubmitOrderResponseVo"
+        ]
+      },
+      {
+        "name": "gulimall-product",
+        "description": "The gulimall-product microservice.",
+        "classes": [
+          "io.gulimall.constant.PayConstant",
+          "io.gulimall.constant.ProductConstant",
+          "io.gulimall.constraints.ListValue",
+          "io.gulimall.constraints.ListValueConstraintValidator",
+          "io.gulimall.controller.coupon.CouponHistoryController",
+          "io.gulimall.controller.member.GrowthChangeHistoryController",
+          "io.gulimall.controller.product.AttrAttrgroupRelationController",
+          "io.gulimall.controller.product.AttrGroupController",
+          "io.gulimall.controller.product.BrandController",
+          "io.gulimall.controller.product.CommentReplayController",
+          "io.gulimall.controller.product.IndexController",
+          "io.gulimall.controller.product.ProductAttrValueController",
+          "io.gulimall.controller.product.SkuImagesController",
+          "io.gulimall.controller.product.SkuInfoController",
+          "io.gulimall.controller.product.SkuSaleAttrValueController",
+          "io.gulimall.controller.product.SpuInfoController",
+          "io.gulimall.controller.product.SpuInfoDescController",
+          "io.gulimall.controller.ware.PurchaseController",
+          "io.gulimall.dao.member.MemberLoginLogDao",
+          "io.gulimall.dao.product.AttrAttrgroupRelationDao",
+          "io.gulimall.dao.product.AttrGroupDao",
+          "io.gulimall.dao.product.CategoryBrandRelationDao",
+          "io.gulimall.dao.product.CategoryDao",
+          "io.gulimall.dao.product.ProductAttrValueDao",
+          "io.gulimall.dao.product.SkuSaleAttrValueDao",
+          "io.gulimall.dao.product.SpuCommentDao",
+          "io.gulimall.entity.coupon.SkuFullReductionEntity",
+          "io.gulimall.entity.member.MemberLevelEntity",
+          "io.gulimall.entity.order.OrderOperateHistoryEntity",
+          "io.gulimall.entity.product.AttrEntity",
+          "io.gulimall.entity.product.AttrGroupEntity",
+          "io.gulimall.entity.product.BrandEntity",
+          "io.gulimall.entity.product.CategoryBrandRelationEntity",
+          "io.gulimall.entity.product.CommentReplayEntity",
+          "io.gulimall.entity.product.ProductAttrValueEntity",
+          "io.gulimall.entity.product.SkuImagesEntity",
+          "io.gulimall.entity.product.SkuInfoEntity",
+          "io.gulimall.entity.product.SkuSaleAttrValueEntity",
+          "io.gulimall.entity.product.SpuCommentEntity",
+          "io.gulimall.entity.product.SpuImagesEntity",
+          "io.gulimall.entity.product.SpuInfoEntity",
+          "io.gulimall.exception.GulimallExceptionAdvice",
+          "io.gulimall.exception.RRException",
+          "io.gulimall.group.AddGroup",
+          "io.gulimall.service.coupon.CouponHistoryService",
+          "io.gulimall.service.member.impl.MemberServiceImpl",
+          "io.gulimall.service.product.BrandService",
+          "io.gulimall.service.product.CategoryBrandRelationService",
+          "io.gulimall.service.product.CommentReplayService",
+          "io.gulimall.service.product.ProductAttrValueService",
+          "io.gulimall.service.product.SkuInfoService",
+          "io.gulimall.service.product.SkuSaleAttrValueService",
+          "io.gulimall.service.product.SpuCommentService",
+          "io.gulimall.service.product.SpuInfoDescService",
+          "io.gulimall.service.product.SpuInfoService",
+          "io.gulimall.service.product.impl.AttrAttrgroupRelationServiceImpl",
+          "io.gulimall.service.product.impl.AttrGroupServiceImpl",
+          "io.gulimall.service.product.impl.AttrServiceImpl",
+          "io.gulimall.service.product.impl.BrandServiceImpl",
+          "io.gulimall.service.product.impl.CategoryServiceImpl",
+          "io.gulimall.service.product.impl.CommentReplayServiceImpl",
+          "io.gulimall.service.product.impl.SkuInfoServiceImpl",
+          "io.gulimall.service.product.impl.SpuImagesServiceImpl",
+          "io.gulimall.service.product.impl.SpuInfoDescServiceImpl",
+          "io.gulimall.service.product.impl.SpuInfoServiceImpl",
+          "io.gulimall.service.ware.impl.WareOrderTaskDetailServiceImpl",
+          "io.gulimall.to.order.OrderCreateTo",
+          "io.gulimall.utils.Constant",
+          "io.gulimall.utils.HttpUtils",
+          "io.gulimall.utils.PageUtils",
+          "io.gulimall.utils.Query",
+          "io.gulimall.utils.R",
+          "io.gulimall.vo.product.Attr",
+          "io.gulimall.vo.product.AttrGroupWithAttrVo",
+          "io.gulimall.vo.product.AttrRespVo",
+          "io.gulimall.vo.product.AttrValueWithSkuIdVo",
+          "io.gulimall.vo.product.AttrVo",
+          "io.gulimall.vo.product.BaseAttrs",
+          "io.gulimall.vo.product.Bounds",
+          "io.gulimall.vo.product.Catalog2Vo",
+          "io.gulimall.vo.product.SeckillSkuVo",
+          "io.gulimall.vo.product.SkuItemSaleAttrVo",
+          "io.gulimall.vo.product.SkuItemVo",
+          "io.gulimall.vo.product.Skus",
+          "io.gulimall.vo.product.SpuSaveVo",
+          "io.gulimall.xss.SQLFilter"
+        ]
+      },
+      {
+        "name": "gulimall-search",
+        "description": "The gulimall-search microservice.",
+        "classes": [
+          "io.gulimall.controller.coupon.HomeAdvController",
+          "io.gulimall.controller.search.ElasticSaveController",
+          "io.gulimall.controller.search.SearchController",
+          "io.gulimall.dao.product.SpuInfoDao",
+          "io.gulimall.dao.ware.PurchaseDao",
+          "io.gulimall.service.coupon.MemberPriceService",
+          "io.gulimall.service.coupon.SkuFullReductionService",
+          "io.gulimall.service.coupon.SkuLadderService",
+          "io.gulimall.service.coupon.impl.SeckillSessionServiceImpl",
+          "io.gulimall.service.member.GrowthChangeHistoryService",
+          "io.gulimall.service.order.impl.OrderSettingServiceImpl",
+          "io.gulimall.service.search.ProductSaveService",
+          "io.gulimall.service.search.SearchService",
+          "io.gulimall.service.search.impl.ProductSaveServiceimpl",
+          "io.gulimall.to.es.SkuEsModel",
+          "io.gulimall.vo.MemberResponseVo",
+          "io.gulimall.vo.order.PayVo",
+          "io.gulimall.vo.search.AttrResponseVo",
+          "io.gulimall.vo.search.SearchResult"
+        ]
+      },
+      {
+        "name": "gulimall-ware",
+        "description": "The gulimall-ware microservice.",
+        "classes": [
+          "io.gulimall.constant.EsConstant",
+          "io.gulimall.controller.auth.OauthController",
+          "io.gulimall.controller.product.SpuCommentController",
+          "io.gulimall.controller.ware.PurchaseDetailController",
+          "io.gulimall.controller.ware.WareOrderTaskController",
+          "io.gulimall.controller.ware.WareOrderTaskDetailController",
+          "io.gulimall.controller.ware.WareSkuController",
+          "io.gulimall.dao.coupon.SeckillSkuRelationDao",
+          "io.gulimall.dao.member.GrowthChangeHistoryDao",
+          "io.gulimall.dao.member.MemberStatisticsInfoDao",
+          "io.gulimall.dao.product.AttrDao",
+          "io.gulimall.dao.product.CommentReplayDao",
+          "io.gulimall.dao.product.SkuInfoDao",
+          "io.gulimall.dao.ware.PurchaseDetailDao",
+          "io.gulimall.dao.ware.WareInfoDao",
+          "io.gulimall.dao.ware.WareOrderTaskDao",
+          "io.gulimall.entity.member.MemberStatisticsInfoEntity",
+          "io.gulimall.entity.ware.PurchaseDetailEntity",
+          "io.gulimall.entity.ware.PurchaseEntity",
+          "io.gulimall.entity.ware.WareInfoEntity",
+          "io.gulimall.entity.ware.WareOrderTaskDetailEntity",
+          "io.gulimall.entity.ware.WareSkuEntity",
+          "io.gulimall.enume.WareTaskStatusEnum",
+          "io.gulimall.exception.NoStockException",
+          "io.gulimall.service.coupon.CouponService",
+          "io.gulimall.service.coupon.impl.MemberPriceServiceImpl",
+          "io.gulimall.service.member.MemberLevelService",
+          "io.gulimall.service.member.impl.MemberCollectSpuServiceImpl",
+          "io.gulimall.service.order.RefundInfoService",
+          "io.gulimall.service.product.impl.CategoryBrandRelationServiceImpl",
+          "io.gulimall.service.ware.PurchaseDetailService",
+          "io.gulimall.service.ware.PurchaseService",
+          "io.gulimall.service.ware.WareInfoService",
+          "io.gulimall.service.ware.WareOrderTaskDetailService",
+          "io.gulimall.service.ware.WareOrderTaskService",
+          "io.gulimall.service.ware.impl.PurchaseDetailServiceImpl",
+          "io.gulimall.service.ware.impl.PurchaseServiceImpl",
+          "io.gulimall.service.ware.impl.WareSkuServiceImpl",
+          "io.gulimall.to.mq.StockDetailTo",
+          "io.gulimall.to.mq.StockLockedTo",
+          "io.gulimall.vo.FareVo",
+          "io.gulimall.vo.SkuHasStockVo",
+          "io.gulimall.vo.ware.MergeVo",
+          "io.gulimall.vo.ware.PurchaseDoneItemVo",
+          "io.gulimall.vo.ware.PurchaseDoneVo"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "gulimall-auth-server",
+        "description": "The gulimall-auth-server microservice.",
+        "classes": [
+          "io.gulimall.constant.AuthServerConstant",
+          "io.gulimall.constant.CartConstant",
+          "io.gulimall.controller.auth.AuthApiController",
+          "io.gulimall.controller.auth.LoginController",
+          "io.gulimall.controller.coupon.CouponController",
+          "io.gulimall.controller.product.CategoryBrandRelationController",
+          "io.gulimall.dao.coupon.SpuBoundsDao",
+          "io.gulimall.dao.product.SkuImagesDao",
+          "io.gulimall.dao.product.SpuImagesDao",
+          "io.gulimall.entity.member.IntegrationChangeHistoryEntity",
+          "io.gulimall.entity.ware.WareOrderTaskEntity",
+          "io.gulimall.interceptor.LoginInterceptor",
+          "io.gulimall.listener.OrderPayedListener",
+          "io.gulimall.schedule.StockLockCleanupScheduler",
+          "io.gulimall.security.LoginRequired",
+          "io.gulimall.service.product.SpuImagesService",
+          "io.gulimall.service.product.impl.ProductAttrValueServiceImpl",
+          "io.gulimall.service.product.impl.SkuSaleAttrValueServiceImpl",
+          "io.gulimall.vo.MemberAddressVo",
+          "io.gulimall.vo.auth.UserLoginVo",
+          "io.gulimall.vo.auth.UserRegisterVo",
+          "io.gulimall.vo.cart.CartVo",
+          "io.gulimall.vo.order.PayAsyncVo",
+          "io.gulimall.vo.search.SearchParam"
+        ]
+      },
+      {
+        "name": "gulimall-cart",
+        "description": "The gulimall-cart microservice.",
+        "classes": [
+          "io.gulimall.controller.cart.CartController",
+          "io.gulimall.controller.coupon.CouponSpuCategoryRelationController",
+          "io.gulimall.controller.coupon.SeckillSessionController",
+          "io.gulimall.controller.product.SpuImagesController",
+          "io.gulimall.controller.ware.WareInfoController",
+          "io.gulimall.dao.order.OrderItemDao",
+          "io.gulimall.dao.order.PaymentInfoDao",
+          "io.gulimall.entity.coupon.SeckillSkuRelationEntity",
+          "io.gulimall.interceptor.CartInterceptor",
+          "io.gulimall.service.cart.CartService",
+          "io.gulimall.service.cart.impl.CartServiceImpl",
+          "io.gulimall.service.coupon.CouponSpuCategoryRelationService",
+          "io.gulimall.service.coupon.impl.HomeAdvServiceImpl",
+          "io.gulimall.service.coupon.impl.SkuLadderServiceImpl",
+          "io.gulimall.service.order.impl.RefundInfoServiceImpl",
+          "io.gulimall.service.product.AttrGroupService",
+          "io.gulimall.service.product.CategoryService",
+          "io.gulimall.service.product.SkuImagesService",
+          "io.gulimall.service.ware.impl.WareInfoServiceImpl",
+          "io.gulimall.service.ware.impl.WareOrderTaskServiceImpl",
+          "io.gulimall.to.cart.UserInfoTo",
+          "io.gulimall.vo.cart.CartItemVo",
+          "io.gulimall.vo.cart.SkuInfoVo"
+        ]
+      },
+      {
+        "name": "gulimall-coupon",
+        "description": "The gulimall-coupon microservice.",
+        "classes": [
+          "io.gulimall.controller.coupon.CouponSpuRelationController",
+          "io.gulimall.controller.coupon.HomeSubjectController",
+          "io.gulimall.controller.coupon.HomeSubjectSpuController",
+          "io.gulimall.controller.coupon.MemberPriceController",
+          "io.gulimall.controller.coupon.SeckillPromotionController",
+          "io.gulimall.controller.coupon.SeckillSkuNoticeController",
+          "io.gulimall.controller.coupon.SeckillSkuRelationController",
+          "io.gulimall.controller.coupon.SkuFullReductionController",
+          "io.gulimall.controller.coupon.SkuLadderController",
+          "io.gulimall.controller.coupon.SpuBoundsController",
+          "io.gulimall.controller.order.PayWebController",
+          "io.gulimall.dao.coupon.CouponDao",
+          "io.gulimall.dao.coupon.CouponHistoryDao",
+          "io.gulimall.dao.coupon.CouponSpuCategoryRelationDao",
+          "io.gulimall.dao.coupon.CouponSpuRelationDao",
+          "io.gulimall.dao.coupon.HomeAdvDao",
+          "io.gulimall.dao.coupon.HomeSubjectDao",
+          "io.gulimall.dao.coupon.HomeSubjectSpuDao",
+          "io.gulimall.dao.coupon.MemberPriceDao",
+          "io.gulimall.dao.coupon.SeckillPromotionDao",
+          "io.gulimall.dao.coupon.SeckillSessionDao",
+          "io.gulimall.dao.coupon.SeckillSkuNoticeDao",
+          "io.gulimall.dao.coupon.SkuFullReductionDao",
+          "io.gulimall.dao.coupon.SkuLadderDao",
+          "io.gulimall.entity.coupon.CouponEntity",
+          "io.gulimall.entity.coupon.CouponHistoryEntity",
+          "io.gulimall.entity.coupon.CouponSpuCategoryRelationEntity",
+          "io.gulimall.entity.coupon.CouponSpuRelationEntity",
+          "io.gulimall.entity.coupon.HomeAdvEntity",
+          "io.gulimall.entity.coupon.HomeSubjectSpuEntity",
+          "io.gulimall.entity.coupon.MemberPriceEntity",
+          "io.gulimall.entity.coupon.SeckillPromotionEntity",
+          "io.gulimall.entity.coupon.SeckillSessionEntity",
+          "io.gulimall.entity.coupon.SeckillSkuNoticeEntity",
+          "io.gulimall.entity.coupon.SkuLadderEntity",
+          "io.gulimall.entity.coupon.SpuBoundsEntity",
+          "io.gulimall.entity.order.PaymentInfoEntity",
+          "io.gulimall.entity.product.SpuInfoDescEntity",
+          "io.gulimall.exception.BizCodeEnum",
+          "io.gulimall.service.coupon.CouponSpuRelationService",
+          "io.gulimall.service.coupon.HomeAdvService",
+          "io.gulimall.service.coupon.HomeSubjectSpuService",
+          "io.gulimall.service.coupon.SeckillPromotionService",
+          "io.gulimall.service.coupon.SeckillSessionService",
+          "io.gulimall.service.coupon.SeckillSkuNoticeService",
+          "io.gulimall.service.coupon.SeckillSkuRelationService",
+          "io.gulimall.service.coupon.SpuBoundsService",
+          "io.gulimall.service.coupon.impl.CouponHistoryServiceImpl",
+          "io.gulimall.service.coupon.impl.CouponServiceImpl",
+          "io.gulimall.service.coupon.impl.CouponSpuCategoryRelationServiceImpl",
+          "io.gulimall.service.coupon.impl.HomeSubjectServiceImpl",
+          "io.gulimall.service.coupon.impl.HomeSubjectSpuServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillPromotionServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillSkuNoticeServiceImpl",
+          "io.gulimall.service.coupon.impl.SeckillSkuRelationServiceImpl",
+          "io.gulimall.service.coupon.impl.SpuBoundsServiceImpl",
+          "io.gulimall.service.member.impl.MemberStatisticsInfoServiceImpl",
+          "io.gulimall.service.order.OrderReturnReasonService",
+          "io.gulimall.service.order.impl.OrderItemServiceImpl",
+          "io.gulimall.service.order.impl.OrderReturnReasonServiceImpl",
+          "io.gulimall.service.order.impl.PaymentInfoServiceImpl",
+          "io.gulimall.service.product.AttrAttrgroupRelationService",
+          "io.gulimall.service.product.AttrService",
+          "io.gulimall.service.product.impl.SpuCommentServiceImpl",
+          "io.gulimall.service.ware.WareSkuService",
+          "io.gulimall.to.MemberPrice",
+          "io.gulimall.to.SkuReductionTo",
+          "io.gulimall.vo.product.Images",
+          "io.gulimall.vo.product.SpuItemAttrGroupVo"
+        ]
+      },
+      {
+        "name": "gulimall-member",
+        "description": "The gulimall-member microservice.",
+        "classes": [
+          "io.gulimall.constant.WareConstant",
+          "io.gulimall.controller.member.IntegrationChangeHistoryController",
+          "io.gulimall.controller.member.MemberCollectSpuController",
+          "io.gulimall.controller.member.MemberCollectSubjectController",
+          "io.gulimall.controller.member.MemberLevelController",
+          "io.gulimall.controller.member.MemberLoginLogController",
+          "io.gulimall.controller.member.MemberReceiveAddressController",
+          "io.gulimall.controller.member.MemberStatisticsInfoController",
+          "io.gulimall.controller.product.ItemController",
+          "io.gulimall.dao.member.MemberCollectSpuDao",
+          "io.gulimall.dao.member.MemberCollectSubjectDao",
+          "io.gulimall.dao.member.MemberDao",
+          "io.gulimall.dao.member.MemberLevelDao",
+          "io.gulimall.dao.member.MemberReceiveAddressDao",
+          "io.gulimall.dao.product.SpuInfoDescDao",
+          "io.gulimall.dao.ware.WareOrderTaskDetailDao",
+          "io.gulimall.dao.ware.WareSkuDao",
+          "io.gulimall.entity.member.GrowthChangeHistoryEntity",
+          "io.gulimall.entity.member.MemberCollectSpuEntity",
+          "io.gulimall.entity.member.MemberCollectSubjectEntity",
+          "io.gulimall.entity.member.MemberEntity",
+          "io.gulimall.entity.member.MemberLoginLogEntity",
+          "io.gulimall.entity.member.MemberReceiveAddressEntity",
+          "io.gulimall.exception.PhoneNumExistException",
+          "io.gulimall.exception.UserExistException",
+          "io.gulimall.group.UpdateGroup",
+          "io.gulimall.service.coupon.HomeSubjectService",
+          "io.gulimall.service.coupon.impl.CouponSpuRelationServiceImpl",
+          "io.gulimall.service.member.IntegrationChangeHistoryService",
+          "io.gulimall.service.member.MemberCollectSpuService",
+          "io.gulimall.service.member.MemberCollectSubjectService",
+          "io.gulimall.service.member.MemberLoginLogService",
+          "io.gulimall.service.member.MemberService",
+          "io.gulimall.service.member.MemberStatisticsInfoService",
+          "io.gulimall.service.member.impl.GrowthChangeHistoryServiceImpl",
+          "io.gulimall.service.member.impl.IntegrationChangeHistoryServiceImpl",
+          "io.gulimall.service.member.impl.MemberCollectSubjectServiceImpl",
+          "io.gulimall.service.member.impl.MemberLevelServiceImpl",
+          "io.gulimall.service.member.impl.MemberLoginLogServiceImpl",
+          "io.gulimall.service.member.impl.MemberReceiveAddressServiceImpl",
+          "io.gulimall.service.product.impl.SkuImagesServiceImpl",
+          "io.gulimall.vo.SocialUser",
+          "io.gulimall.vo.WareSkuLockVo",
+          "io.gulimall.vo.member.MemberLoginVo",
+          "io.gulimall.vo.member.MemberRegisterVo"
+        ]
+      },
+      {
+        "name": "gulimall-order",
+        "description": "The gulimall-order microservice.",
+        "classes": [
+          "io.gulimall.constant.OrderConstant",
+          "io.gulimall.controller.member.MemberController",
+          "io.gulimall.controller.order.OrderController",
+          "io.gulimall.controller.order.OrderItemController",
+          "io.gulimall.controller.order.OrderOperateHistoryController",
+          "io.gulimall.controller.order.OrderReturnApplyController",
+          "io.gulimall.controller.order.OrderReturnReasonController",
+          "io.gulimall.controller.order.OrderSettingController",
+          "io.gulimall.controller.order.OrderWebController",
+          "io.gulimall.controller.order.PaymentInfoController",
+          "io.gulimall.controller.order.RefundInfoController",
+          "io.gulimall.controller.product.AttrController",
+          "io.gulimall.controller.product.CategoryController",
+          "io.gulimall.dao.member.IntegrationChangeHistoryDao",
+          "io.gulimall.dao.order.OrderDao",
+          "io.gulimall.dao.order.OrderOperateHistoryDao",
+          "io.gulimall.dao.order.OrderReturnApplyDao",
+          "io.gulimall.dao.order.OrderReturnReasonDao",
+          "io.gulimall.dao.order.OrderSettingDao",
+          "io.gulimall.dao.order.RefundInfoDao",
+          "io.gulimall.dao.product.BrandDao",
+          "io.gulimall.entity.coupon.HomeSubjectEntity",
+          "io.gulimall.entity.order.OrderEntity",
+          "io.gulimall.entity.order.OrderItemEntity",
+          "io.gulimall.entity.order.OrderReturnApplyEntity",
+          "io.gulimall.entity.order.OrderReturnReasonEntity",
+          "io.gulimall.entity.order.OrderSettingEntity",
+          "io.gulimall.entity.order.RefundInfoEntity",
+          "io.gulimall.entity.product.AttrAttrgroupRelationEntity",
+          "io.gulimall.entity.product.CategoryEntity",
+          "io.gulimall.enume.OrderStatusEnum",
+          "io.gulimall.schedule.OrderTimeoutScheduler",
+          "io.gulimall.service.coupon.impl.SkuFullReductionServiceImpl",
+          "io.gulimall.service.member.MemberReceiveAddressService",
+          "io.gulimall.service.order.OrderItemService",
+          "io.gulimall.service.order.OrderOperateHistoryService",
+          "io.gulimall.service.order.OrderReturnApplyService",
+          "io.gulimall.service.order.OrderService",
+          "io.gulimall.service.order.OrderSettingService",
+          "io.gulimall.service.order.PaymentInfoService",
+          "io.gulimall.service.order.impl.OrderOperateHistoryServiceImpl",
+          "io.gulimall.service.order.impl.OrderReturnApplyServiceImpl",
+          "io.gulimall.service.order.impl.OrderServiceImpl",
+          "io.gulimall.service.search.impl.SearchServiceImpl",
+          "io.gulimall.to.mq.OrderTo",
+          "io.gulimall.to.mq.SeckillOrderTo",
+          "io.gulimall.to.order.SpuInfoTo",
+          "io.gulimall.vo.OrderItemVo",
+          "io.gulimall.vo.order.OrderConfirmVo",
+          "io.gulimall.vo.order.OrderSubmitVo",
+          "io.gulimall.vo.order.SeckillSkuInfoVo",
+          "io.gulimall.vo.order.SubmitOrderResponseVo"
+        ]
+      },
+      {
+        "name": "gulimall-product",
+        "description": "The gulimall-product microservice.",
+        "classes": [
+          "io.gulimall.constant.PayConstant",
+          "io.gulimall.constant.ProductConstant",
+          "io.gulimall.constraints.ListValue",
+          "io.gulimall.constraints.ListValueConstraintValidator",
+          "io.gulimall.controller.coupon.CouponHistoryController",
+          "io.gulimall.controller.member.GrowthChangeHistoryController",
+          "io.gulimall.controller.product.AttrAttrgroupRelationController",
+          "io.gulimall.controller.product.AttrGroupController",
+          "io.gulimall.controller.product.BrandController",
+          "io.gulimall.controller.product.CommentReplayController",
+          "io.gulimall.controller.product.IndexController",
+          "io.gulimall.controller.product.ProductAttrValueController",
+          "io.gulimall.controller.product.SkuImagesController",
+          "io.gulimall.controller.product.SkuInfoController",
+          "io.gulimall.controller.product.SkuSaleAttrValueController",
+          "io.gulimall.controller.product.SpuInfoController",
+          "io.gulimall.controller.product.SpuInfoDescController",
+          "io.gulimall.controller.ware.PurchaseController",
+          "io.gulimall.dao.member.MemberLoginLogDao",
+          "io.gulimall.dao.product.AttrAttrgroupRelationDao",
+          "io.gulimall.dao.product.AttrGroupDao",
+          "io.gulimall.dao.product.CategoryBrandRelationDao",
+          "io.gulimall.dao.product.CategoryDao",
+          "io.gulimall.dao.product.ProductAttrValueDao",
+          "io.gulimall.dao.product.SkuSaleAttrValueDao",
+          "io.gulimall.dao.product.SpuCommentDao",
+          "io.gulimall.entity.coupon.SkuFullReductionEntity",
+          "io.gulimall.entity.member.MemberLevelEntity",
+          "io.gulimall.entity.order.OrderOperateHistoryEntity",
+          "io.gulimall.entity.product.AttrEntity",
+          "io.gulimall.entity.product.AttrGroupEntity",
+          "io.gulimall.entity.product.BrandEntity",
+          "io.gulimall.entity.product.CategoryBrandRelationEntity",
+          "io.gulimall.entity.product.CommentReplayEntity",
+          "io.gulimall.entity.product.ProductAttrValueEntity",
+          "io.gulimall.entity.product.SkuImagesEntity",
+          "io.gulimall.entity.product.SkuInfoEntity",
+          "io.gulimall.entity.product.SkuSaleAttrValueEntity",
+          "io.gulimall.entity.product.SpuCommentEntity",
+          "io.gulimall.entity.product.SpuImagesEntity",
+          "io.gulimall.entity.product.SpuInfoEntity",
+          "io.gulimall.exception.GulimallExceptionAdvice",
+          "io.gulimall.exception.RRException",
+          "io.gulimall.group.AddGroup",
+          "io.gulimall.service.coupon.CouponHistoryService",
+          "io.gulimall.service.member.impl.MemberServiceImpl",
+          "io.gulimall.service.product.BrandService",
+          "io.gulimall.service.product.CategoryBrandRelationService",
+          "io.gulimall.service.product.CommentReplayService",
+          "io.gulimall.service.product.ProductAttrValueService",
+          "io.gulimall.service.product.SkuInfoService",
+          "io.gulimall.service.product.SkuSaleAttrValueService",
+          "io.gulimall.service.product.SpuCommentService",
+          "io.gulimall.service.product.SpuInfoDescService",
+          "io.gulimall.service.product.SpuInfoService",
+          "io.gulimall.service.product.impl.AttrAttrgroupRelationServiceImpl",
+          "io.gulimall.service.product.impl.AttrGroupServiceImpl",
+          "io.gulimall.service.product.impl.AttrServiceImpl",
+          "io.gulimall.service.product.impl.BrandServiceImpl",
+          "io.gulimall.service.product.impl.CategoryServiceImpl",
+          "io.gulimall.service.product.impl.CommentReplayServiceImpl",
+          "io.gulimall.service.product.impl.SkuInfoServiceImpl",
+          "io.gulimall.service.product.impl.SpuImagesServiceImpl",
+          "io.gulimall.service.product.impl.SpuInfoDescServiceImpl",
+          "io.gulimall.service.product.impl.SpuInfoServiceImpl",
+          "io.gulimall.service.ware.impl.WareOrderTaskDetailServiceImpl",
+          "io.gulimall.to.order.OrderCreateTo",
+          "io.gulimall.utils.Constant",
+          "io.gulimall.utils.HttpUtils",
+          "io.gulimall.utils.PageUtils",
+          "io.gulimall.utils.Query",
+          "io.gulimall.utils.R",
+          "io.gulimall.vo.product.Attr",
+          "io.gulimall.vo.product.AttrGroupWithAttrVo",
+          "io.gulimall.vo.product.AttrRespVo",
+          "io.gulimall.vo.product.AttrValueWithSkuIdVo",
+          "io.gulimall.vo.product.AttrVo",
+          "io.gulimall.vo.product.BaseAttrs",
+          "io.gulimall.vo.product.Bounds",
+          "io.gulimall.vo.product.Catalog2Vo",
+          "io.gulimall.vo.product.SeckillSkuVo",
+          "io.gulimall.vo.product.SkuItemSaleAttrVo",
+          "io.gulimall.vo.product.SkuItemVo",
+          "io.gulimall.vo.product.Skus",
+          "io.gulimall.vo.product.SpuSaveVo",
+          "io.gulimall.xss.SQLFilter"
+        ]
+      },
+      {
+        "name": "gulimall-search",
+        "description": "The gulimall-search microservice.",
+        "classes": [
+          "io.gulimall.controller.coupon.HomeAdvController",
+          "io.gulimall.controller.search.ElasticSaveController",
+          "io.gulimall.controller.search.SearchController",
+          "io.gulimall.dao.product.SpuInfoDao",
+          "io.gulimall.dao.ware.PurchaseDao",
+          "io.gulimall.service.coupon.MemberPriceService",
+          "io.gulimall.service.coupon.SkuFullReductionService",
+          "io.gulimall.service.coupon.SkuLadderService",
+          "io.gulimall.service.coupon.impl.SeckillSessionServiceImpl",
+          "io.gulimall.service.member.GrowthChangeHistoryService",
+          "io.gulimall.service.order.impl.OrderSettingServiceImpl",
+          "io.gulimall.service.search.ProductSaveService",
+          "io.gulimall.service.search.SearchService",
+          "io.gulimall.service.search.impl.ProductSaveServiceimpl",
+          "io.gulimall.to.es.SkuEsModel",
+          "io.gulimall.vo.MemberResponseVo",
+          "io.gulimall.vo.order.PayVo",
+          "io.gulimall.vo.search.AttrResponseVo",
+          "io.gulimall.vo.search.SearchResult"
+        ]
+      },
+      {
+        "name": "gulimall-ware",
+        "description": "The gulimall-ware microservice.",
+        "classes": [
+          "io.gulimall.constant.EsConstant",
+          "io.gulimall.controller.auth.OauthController",
+          "io.gulimall.controller.product.SpuCommentController",
+          "io.gulimall.controller.ware.PurchaseDetailController",
+          "io.gulimall.controller.ware.WareOrderTaskController",
+          "io.gulimall.controller.ware.WareOrderTaskDetailController",
+          "io.gulimall.controller.ware.WareSkuController",
+          "io.gulimall.dao.coupon.SeckillSkuRelationDao",
+          "io.gulimall.dao.member.GrowthChangeHistoryDao",
+          "io.gulimall.dao.member.MemberStatisticsInfoDao",
+          "io.gulimall.dao.product.AttrDao",
+          "io.gulimall.dao.product.CommentReplayDao",
+          "io.gulimall.dao.product.SkuInfoDao",
+          "io.gulimall.dao.ware.PurchaseDetailDao",
+          "io.gulimall.dao.ware.WareInfoDao",
+          "io.gulimall.dao.ware.WareOrderTaskDao",
+          "io.gulimall.entity.member.MemberStatisticsInfoEntity",
+          "io.gulimall.entity.ware.PurchaseDetailEntity",
+          "io.gulimall.entity.ware.PurchaseEntity",
+          "io.gulimall.entity.ware.WareInfoEntity",
+          "io.gulimall.entity.ware.WareOrderTaskDetailEntity",
+          "io.gulimall.entity.ware.WareSkuEntity",
+          "io.gulimall.enume.WareTaskStatusEnum",
+          "io.gulimall.exception.NoStockException",
+          "io.gulimall.service.coupon.CouponService",
+          "io.gulimall.service.coupon.impl.MemberPriceServiceImpl",
+          "io.gulimall.service.member.MemberLevelService",
+          "io.gulimall.service.member.impl.MemberCollectSpuServiceImpl",
+          "io.gulimall.service.order.RefundInfoService",
+          "io.gulimall.service.product.impl.CategoryBrandRelationServiceImpl",
+          "io.gulimall.service.ware.PurchaseDetailService",
+          "io.gulimall.service.ware.PurchaseService",
+          "io.gulimall.service.ware.WareInfoService",
+          "io.gulimall.service.ware.WareOrderTaskDetailService",
+          "io.gulimall.service.ware.WareOrderTaskService",
+          "io.gulimall.service.ware.impl.PurchaseDetailServiceImpl",
+          "io.gulimall.service.ware.impl.PurchaseServiceImpl",
+          "io.gulimall.service.ware.impl.WareSkuServiceImpl",
+          "io.gulimall.to.mq.StockDetailTo",
+          "io.gulimall.to.mq.StockLockedTo",
+          "io.gulimall.vo.FareVo",
+          "io.gulimall.vo.SkuHasStockVo",
+          "io.gulimall.vo.ware.MergeVo",
+          "io.gulimall.vo.ware.PurchaseDoneItemVo",
+          "io.gulimall.vo.ware.PurchaseDoneVo"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 75777,
+      "completion_tokens": 26024,
+      "seconds": 86.82485633302713
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 68.45070422535211,
+    "mojofm_unique_only": 68.76876876876877,
+    "c2c_50": 62.5,
+    "c2c_33": 75.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.6914600550964187,
+    "assignment_macro_f1": 0.5691379185180656,
+    "n_services": 8,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 68.45070422535211,
+    "mojofm_unique_only": 68.76876876876877,
+    "c2c_50": 62.5,
+    "c2c_33": 75.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.6914600550964187,
+    "assignment_macro_f1": 0.5691379185180656,
+    "n_services": 8,
+    "n_unplaced": 0
+  }
+}

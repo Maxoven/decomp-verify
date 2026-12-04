@@ -1,0 +1,3189 @@
+{
+  "com.goodskill.ai.LoggingAdvisor": {
+    "fqcn": "com.goodskill.ai.LoggingAdvisor",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/ai/LoggingAdvisor.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "RequestResponseAdvisor"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "adviseRequest(AdvisedRequest, Map<String, Object>): AdvisedRequest",
+      "getOrder(): int"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.ai.UserSupportAssistant": {
+    "fqcn": "com.goodskill.ai.UserSupportAssistant",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/ai/UserSupportAssistant.java",
+    "annotations": [
+      "@Service",
+      "@ConditionalOnBean"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ChatClient chatClient"
+    ],
+    "methods": [
+      "chat(String, String): Flux<String>"
+    ],
+    "uses": [
+      "com.goodskill.ai.LoggingAdvisor",
+      "com.goodskill.client.ChatClient"
+    ],
+    "tables": [],
+    "doc": "* @author Christian Tzolov",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.bo.UserBO": {
+    "fqcn": "com.goodskill.bo.UserBO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/bo/UserBO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer id",
+      "String account",
+      "String password",
+      "String username",
+      "Integer locked",
+      "String avatar",
+      "Date lastLoginTime",
+      "String mobile",
+      "String emailAddr",
+      "String thirdAccountId",
+      "String thirdAccountName",
+      "String sourceType"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.client.ChatClient": {
+    "fqcn": "com.goodskill.client.ChatClient",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/client/ChatClient.java",
+    "annotations": [
+      "@Slf4j",
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "sendMsg(ChatMessageDto): Channel"
+    ],
+    "uses": [
+      "com.goodskill.dto.ChatMessageDto"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.client.ChatHttpClient": {
+    "fqcn": "com.goodskill.client.ChatHttpClient",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/client/ChatHttpClient.java",
+    "annotations": [
+      "@Slf4j"
+    ],
+    "extends": [
+      "ChatClient"
+    ],
+    "implements": [],
+    "constants": [
+      "URL"
+    ],
+    "fields": [
+      "Channel channel",
+      "EventLoopGroup group"
+    ],
+    "methods": [
+      "initConnection(): Channel",
+      "sendMsg(ChatMessageDto): Channel"
+    ],
+    "uses": [
+      "com.goodskill.client.ChatClient",
+      "com.goodskill.dto.ChatMessageDto"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.config.EncryptConfig": {
+    "fqcn": "com.goodskill.config.EncryptConfig",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/config/EncryptConfig.java",
+    "annotations": [
+      "@Configuration"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "passwordEncoder(): PasswordEncoder"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u52a0\u5bc6\u914d\u7f6e \u4f7f\u7528 BCrypt \u52a0\u5bc6\uff08Spring Security \u6807\u51c6\uff09",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.config.SeckillTools": {
+    "fqcn": "com.goodskill.config.SeckillTools",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/config/SeckillTools.java",
+    "annotations": [
+      "@Configuration"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "SeckillMockController seckillMockController"
+    ],
+    "methods": [
+      "getTaskTimeInfo(): Function<StartSeckillRequest, String>",
+      "startSeckill(): Function<StartSeckillRequest, Long>"
+    ],
+    "uses": [
+      "com.goodskill.controller.SeckillMockController",
+      "com.goodskill.dto.Result",
+      "com.goodskill.dto.SeckillWebMockRequestDTO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.constant.CommonConstant": {
+    "fqcn": "com.goodskill.constant.CommonConstant",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/constant/CommonConstant.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "DEFAULT_BINDING_NAME",
+      "DEFAULT_BINDING_NAME_MONGO_SAVE"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.constant.SeckillStatusConstant": {
+    "fqcn": "com.goodskill.constant.SeckillStatusConstant",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/constant/SeckillStatusConstant.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "WAIT",
+      "IN_PROGRESS",
+      "END",
+      "INTERRUPTTED"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u79d2\u6740\u6d3b\u52a8\u72b6\u6001",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.AiController": {
+    "fqcn": "com.goodskill.controller.AiController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/AiController.java",
+    "annotations": [
+      "@RestController",
+      "@ConditionalOnBean"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "TongYiService tongYiSimpleService"
+    ],
+    "methods": [
+      "completion(String): String"
+    ],
+    "uses": [
+      "com.goodskill.service.TongYiService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.AssistantController": {
+    "fqcn": "com.goodskill.controller.AssistantController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/AssistantController.java",
+    "annotations": [
+      "@RequestMapping",
+      "@RestController",
+      "@ConditionalOnBean"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "UserSupportAssistant agent"
+    ],
+    "methods": [
+      "chat(String, String): Flux<String>"
+    ],
+    "uses": [
+      "com.goodskill.ai.UserSupportAssistant"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.GoodsController": {
+    "fqcn": "com.goodskill.controller.GoodsController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/GoodsController.java",
+    "annotations": [
+      "@Tag",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OrderServiceImpl orderService"
+    ],
+    "methods": [
+      "countOrders(long): Long"
+    ],
+    "uses": [
+      "com.goodskill.service.impl.OrderServiceImpl"
+    ],
+    "tables": [],
+    "doc": "Created by heng on 17/1/18.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.LoginController": {
+    "fqcn": "com.goodskill.controller.LoginController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/LoginController.java",
+    "annotations": [
+      "@RestController",
+      "@Tag"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "UserService userService"
+    ],
+    "methods": [
+      "isLogin(HttpServletRequest): Result<String>",
+      "login(UserDTO): Result<String>",
+      "logout(): Result<String>",
+      "register(UserDTO): Result<String>",
+      "tokenInfo(): Result<SaTokenInfo>"
+    ],
+    "uses": [
+      "com.goodskill.dto.Result",
+      "com.goodskill.dto.UserDTO",
+      "com.goodskill.entity.mysql.User",
+      "com.goodskill.service.UserService"
+    ],
+    "tables": [],
+    "doc": "\u767b\u5f55\u6d4b\u8bd5",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.OrderController": {
+    "fqcn": "com.goodskill.controller.OrderController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/OrderController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OrderServiceImpl orderService"
+    ],
+    "methods": [
+      "count(long): Long",
+      "deleteRecord(long): Boolean",
+      "saveRecord(OrderDTO): Boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.OrderDTO",
+      "com.goodskill.service.impl.OrderServiceImpl"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.SeckillController": {
+    "fqcn": "com.goodskill.controller.SeckillController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/SeckillController.java",
+    "annotations": [
+      "@Tag",
+      "@Controller",
+      "@RequestMapping",
+      "@Validated",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Logger logger",
+      "SeckillService seckillService",
+      "GoodsService goodsService",
+      "GoodsEsService goodsEsService",
+      "UploadFileUtil uploadFileUtil"
+    ],
+    "methods": [
+      "addSeckill(SeckillVO): String",
+      "delete(Long): String",
+      "detail(Long, Model): String",
+      "edit(Model, Long): String",
+      "exposer(Long): Result<ExposerDTO>",
+      "list(Model, int, int, String): String",
+      "payTransaction(String, Model): String",
+      "searchGoods(String): ResponseDTO",
+      "toAddSeckillPage(): String",
+      "update(SeckillVO): String",
+      "uploadPhoto(MultipartFile, Long): String"
+    ],
+    "uses": [
+      "com.goodskill.dto.ExposerDTO",
+      "com.goodskill.dto.ResponseDTO",
+      "com.goodskill.dto.Result",
+      "com.goodskill.service.GoodsEsService",
+      "com.goodskill.service.GoodsService",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.util.UploadFileUtil",
+      "com.goodskill.vo.SeckillVO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.SeckillGraphqlController": {
+    "fqcn": "com.goodskill.controller.SeckillGraphqlController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/SeckillGraphqlController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SeckillService seckillService",
+      "GoodsService goodsService",
+      "SuccessKilledService successKilledService"
+    ],
+    "methods": [
+      "goods(SeckillVO): GoodsVO",
+      "seckillById(String): SeckillVO",
+      "successKilledList(SeckillVO): List<SuccessKilled>"
+    ],
+    "uses": [
+      "com.goodskill.entity.mysql.SuccessKilled",
+      "com.goodskill.service.GoodsService",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.service.SuccessKilledService",
+      "com.goodskill.vo.GoodsVO",
+      "com.goodskill.vo.SeckillVO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.SeckillMockController": {
+    "fqcn": "com.goodskill.controller.SeckillMockController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/SeckillMockController.java",
+    "annotations": [
+      "@Tag",
+      "@RestController",
+      "@Slf4j",
+      "@Validated"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SeckillService seckillService",
+      "ThreadPoolTaskExecutor taskExecutor",
+      "StreamBridge streamBridge",
+      "StringRedisTemplate stringRedisTemplate",
+      "AtomicInteger SECKILL_PHONE_NUM_COUNTER"
+    ],
+    "methods": [
+      "changeThreadPoolParam(SeckillWebMockRequestDTO): void",
+      "doWithSychronized(SeckillWebMockRequestDTO): Result<Long>",
+      "getTaskId(Long): Result<Long>",
+      "getTaskTimeInfo(Long): Result<String>",
+      "prepareSeckill(long, int, String, String): void",
+      "processSeckill(SeckillWebMockRequestDTO, SeckillSolutionEnum): Long",
+      "processSeckill(SeckillWebMockRequestDTO, SeckillSolutionEnum, Runnable): Long"
+    ],
+    "uses": [
+      "com.goodskill.dto.Result",
+      "com.goodskill.dto.SeckillMockRequestDTO",
+      "com.goodskill.dto.SeckillWebMockRequestDTO",
+      "com.goodskill.enums.SeckillSolutionEnum",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.util.TaskTimeCaculateUtil"
+    ],
+    "tables": [],
+    "doc": "\u6a21\u62df\u79d2\u6740\u573a\u666f\uff0c\u53ef\u5728swagger\u754c\u9762\u4e2d\u89e6\u53d1\u64cd\u4f5c",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.controller.UserController": {
+    "fqcn": "com.goodskill.controller.UserController",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/controller/UserController.java",
+    "annotations": [
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "UserService userService",
+      "StpInterface stpInterface"
+    ],
+    "methods": [
+      "addRole(int, int): Result<String>",
+      "getUser(): Result<?>",
+      "listUserPermission(String, String): List<String>",
+      "listUserRole(String, String): List<String>"
+    ],
+    "uses": [
+      "com.goodskill.dto.Result",
+      "com.goodskill.entity.mysql.User",
+      "com.goodskill.service.UserService",
+      "com.goodskill.vo.UserInfoVO"
+    ],
+    "tables": [],
+    "doc": "\u767b\u5f55\u6d4b\u8bd5",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.ApiResult": {
+    "fqcn": "com.goodskill.dto.ApiResult",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/ApiResult.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "int code",
+      "String msg",
+      "T data",
+      "boolean isSuccess",
+      "String version"
+    ],
+    "methods": [
+      "error(ResultCode): ApiResult<T>",
+      "error(int, String): ApiResult<T>",
+      "error(int, String, Object): ApiResult<T>",
+      "error(int, String, Object, String): ApiResult<T>",
+      "newInstance(ResultCode, boolean, T, String): ApiResult<T>",
+      "ok(): ApiResult<T>",
+      "ok(T): ApiResult<T>",
+      "ok(T, String): ApiResult<T>",
+      "setErrorCode(ResultCode): ApiResult<T>",
+      "setFormatMessage(String): void"
+    ],
+    "uses": [
+      "com.goodskill.enums.ResultCode"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.ChatMessageDto": {
+    "fqcn": "com.goodskill.dto.ChatMessageDto",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/ChatMessageDto.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "String message",
+      "String token"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.ChatRequestDTO": {
+    "fqcn": "com.goodskill.dto.ChatRequestDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/ChatRequestDTO.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String model",
+      "List<Message> messages",
+      "boolean stream"
+    ],
+    "methods": [
+      "getContent(): String",
+      "getMessages(): List<Message>",
+      "getModel(): String",
+      "getRole(): String",
+      "isStream(): boolean",
+      "setContent(String): void",
+      "setMessages(List<Message>): void",
+      "setModel(String): void",
+      "setRole(String): void",
+      "setStream(boolean): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.CompletionDTO": {
+    "fqcn": "com.goodskill.dto.CompletionDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/CompletionDTO.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String completion"
+    ],
+    "methods": [
+      "getCompletion(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.ExposerDTO": {
+    "fqcn": "com.goodskill.dto.ExposerDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/ExposerDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "boolean exposed",
+      "String md5",
+      "long seckillId",
+      "long now",
+      "long start",
+      "long end"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.GoodsDTO": {
+    "fqcn": "com.goodskill.dto.GoodsDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/GoodsDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long id",
+      "Integer goodsId",
+      "String photoUrl",
+      "String name",
+      "String price",
+      "String introduce",
+      "String rawName"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.OrderDTO": {
+    "fqcn": "com.goodskill.dto.OrderDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/OrderDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "BigInteger seckillId",
+      "String userPhone",
+      "Byte status",
+      "LocalDateTime createTime",
+      "String serverIp",
+      "String userIp",
+      "String userId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.ResponseDTO": {
+    "fqcn": "com.goodskill.dto.ResponseDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/ResponseDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "String code",
+      "String msg",
+      "int count",
+      "T[] data"
+    ],
+    "methods": [
+      "fail(): ResponseDTO",
+      "getResponseDto(ResponseInfo): ResponseDTO",
+      "ok(): ResponseDTO",
+      "ok(T[]): ResponseDTO"
+    ],
+    "uses": [
+      "com.goodskill.enums.ResponseInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.Result": {
+    "fqcn": "com.goodskill.dto.Result",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/Result.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID",
+      "SUCCESS",
+      "FAIL"
+    ],
+    "fields": [
+      "int code",
+      "String msg",
+      "T data"
+    ],
+    "methods": [
+      "fail(): Result<T>",
+      "fail(String): Result<T>",
+      "fail(T): Result<T>",
+      "fail(T, String): Result<T>",
+      "fail(int, String): Result<T>",
+      "ok(): Result<T>",
+      "ok(T): Result<T>",
+      "ok(T, String): Result<T>",
+      "restResult(T, int, String): Result<T>"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillExecutionDTO": {
+    "fqcn": "com.goodskill.dto.SeckillExecutionDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillExecutionDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long seckillId",
+      "String statDesc",
+      "int state",
+      "String stateInfo",
+      "SuccessKilledDTO seccessKilled",
+      "String qrfilepath"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.dto.SuccessKilledDTO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillInfoDTO": {
+    "fqcn": "com.goodskill.dto.SeckillInfoDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillInfoDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long seckillId",
+      "String name",
+      "Integer number",
+      "Date startTime",
+      "Date endTime",
+      "Date createTime",
+      "Integer goodsId",
+      "BigDecimal price",
+      "String goodsName"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "Created by heng on 2017/3/15.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillMockCanalResponseDTO": {
+    "fqcn": "com.goodskill.dto.SeckillMockCanalResponseDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillMockCanalResponseDTO.java",
+    "annotations": [
+      "@Data",
+      "@Builder",
+      "@AllArgsConstructor",
+      "@NoArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long seckillId",
+      "String note",
+      "Boolean status"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "canal binlog\u76d1\u542c\u7684\u79d2\u6740\u7ed3\u679c\u901a\u77e5",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillMockRequestDTO": {
+    "fqcn": "com.goodskill.dto.SeckillMockRequestDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillMockRequestDTO.java",
+    "annotations": [
+      "@Data",
+      "@AllArgsConstructor",
+      "@NoArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long seckillId",
+      "int count",
+      "String phoneNumber",
+      "String requestTime",
+      "String taskId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillMockResponseDTO": {
+    "fqcn": "com.goodskill.dto.SeckillMockResponseDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillMockResponseDTO.java",
+    "annotations": [
+      "@Data",
+      "@Builder",
+      "@AllArgsConstructor",
+      "@NoArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long seckillId",
+      "String note",
+      "Boolean status",
+      "String taskId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillResponseDTO": {
+    "fqcn": "com.goodskill.dto.SeckillResponseDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillResponseDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "byte[] data"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SeckillWebMockRequestDTO": {
+    "fqcn": "com.goodskill.dto.SeckillWebMockRequestDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SeckillWebMockRequestDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Long seckillId",
+      "int seckillCount",
+      "int requestCount",
+      "String taskId",
+      "Integer corePoolSize",
+      "Integer maxPoolSize",
+      "boolean allowVirtualThread"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u6a21\u62df\u79d2\u6740\u8bf7\u6c42",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.SuccessKilledDTO": {
+    "fqcn": "com.goodskill.dto.SuccessKilledDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/SuccessKilledDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long seckillId",
+      "String userPhone",
+      "Integer status",
+      "Date createTime",
+      "String serverIp",
+      "String userIp",
+      "String userId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.dto.UserDTO": {
+    "fqcn": "com.goodskill.dto.UserDTO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/dto/UserDTO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String username",
+      "String password"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.BaseColEntity": {
+    "fqcn": "com.goodskill.entity.BaseColEntity",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/BaseColEntity.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "LocalDateTime createTime",
+      "LocalDateTime updateTime",
+      "String createUser",
+      "String updateUser"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u901a\u7528\u57fa\u7840Entity\uff0c\u79df\u6237\u4e3b\u8868\u9664\u5916 \u5b57\u6bb5\u5ffd\u7565\u7b56\u7565\u8ddf\u968f\u9879\u76ee\u4e2d\u7684\u914d\u7f6e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.es.Goods": {
+    "fqcn": "com.goodskill.entity.es.Goods",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/es/Goods.java",
+    "annotations": [
+      "@Document",
+      "@Setting",
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String id",
+      "Integer goodsId",
+      "String photoUrl",
+      "String name",
+      "String price",
+      "Date createTime",
+      "String introduce"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mongo.Order": {
+    "fqcn": "com.goodskill.entity.mongo.Order",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mongo/Order.java",
+    "annotations": [
+      "@Data",
+      "@Builder",
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "BigInteger seckillId",
+      "String userPhone",
+      "Byte status",
+      "Date createTime",
+      "String serverIp",
+      "String userIp",
+      "String userId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5e93\u5b58\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.Goods": {
+    "fqcn": "com.goodskill.entity.mysql.Goods",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/Goods.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@Accessors"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer goodsId",
+      "String photoUrl",
+      "String name",
+      "String price",
+      "Date createTime",
+      "String introduce"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.Permission": {
+    "fqcn": "com.goodskill.entity.mysql.Permission",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/Permission.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer permissionId",
+      "String permissionName",
+      "String permissionMenu",
+      "Integer parentPermissionId",
+      "String isDir",
+      "Integer orderNo",
+      "String permissionCode"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.Role": {
+    "fqcn": "com.goodskill.entity.mysql.Role",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/Role.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer roleId",
+      "String roleName",
+      "Integer status",
+      "String roleCode",
+      "Integer deleteFlag"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.RolePermission": {
+    "fqcn": "com.goodskill.entity.mysql.RolePermission",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/RolePermission.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer id",
+      "Integer permissionId",
+      "Integer roleId"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.Seckill": {
+    "fqcn": "com.goodskill.entity.mysql.Seckill",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/Seckill.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@Accessors"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long seckillId",
+      "String name",
+      "Integer number",
+      "Date startTime",
+      "Date endTime",
+      "Date createTime",
+      "Integer goodsId",
+      "BigDecimal price",
+      "String status",
+      "String createUser"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u5e93\u5b58\u8868 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.SuccessKilled": {
+    "fqcn": "com.goodskill.entity.mysql.SuccessKilled",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/SuccessKilled.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@Accessors"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long seckillId",
+      "String userPhone",
+      "Integer status",
+      "Date createTime",
+      "String serverIp",
+      "String userIp",
+      "String userId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u6210\u529f\u660e\u7ec6\u8868 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.User": {
+    "fqcn": "com.goodskill.entity.mysql.User",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/User.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer id",
+      "String account",
+      "String password",
+      "String username",
+      "Integer locked",
+      "String avatar",
+      "LocalDateTime lastLoginTime",
+      "String mobile",
+      "String emailAddr",
+      "Integer deleteFlag"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.UserAuthAccount": {
+    "fqcn": "com.goodskill.entity.mysql.UserAuthAccount",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/UserAuthAccount.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "Integer userId",
+      "String thirdAccountId",
+      "String thirdAccountName",
+      "String sourceType"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> \u7528\u6237\u6388\u6743\u8d26\u53f7\u8868 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.entity.mysql.UserRole": {
+    "fqcn": "com.goodskill.entity.mysql.UserRole",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/entity/mysql/UserRole.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [
+      "BaseColEntity"
+    ],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer id",
+      "Integer userId",
+      "Integer roleId"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.BaseColEntity"
+    ],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.Events": {
+    "fqcn": "com.goodskill.enums.Events",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/Events.java",
+    "annotations": [
+      "@Getter",
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "ACTIVITY_CREATE",
+      "ACTIVITY_START",
+      "ACTIVITY_CALCULATE",
+      "ACTIVITY_END",
+      "ACTIVITY_INTERRUPT",
+      "ACTIVITY_RESET"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u652f\u4ed8\u4e8b\u4ef6",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.GoodsKillStrategyEnum": {
+    "fqcn": "com.goodskill.enums.GoodsKillStrategyEnum",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/GoodsKillStrategyEnum.java",
+    "annotations": [
+      "@Getter",
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SYNCHRONIZED"
+    ],
+    "fields": [
+      "SeckillSolutionEnum seckillSolutionEnum",
+      "String strategyName",
+      "String className"
+    ],
+    "methods": [
+      "stateOf(int): GoodsKillStrategyEnum"
+    ],
+    "uses": [
+      "com.goodskill.enums.SeckillSolutionEnum",
+      "com.goodskill.strategy.SynchronizedLockStrategy"
+    ],
+    "tables": [],
+    "doc": "\u79d2\u6740\u7b56\u7565\u679a\u4e3e\uff0c\u901a\u8fc7\u679a\u4e3e\u907f\u514d\u66b4\u9732\u5177\u4f53\u65b9\u6cd5",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.ResponseInfo": {
+    "fqcn": "com.goodskill.enums.ResponseInfo",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/ResponseInfo.java",
+    "annotations": [
+      "@AllArgsConstructor",
+      "@Getter"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SUCCESS",
+      "FAIL",
+      "INNER_FAIL",
+      "TIME_OUT"
+    ],
+    "fields": [
+      "String code",
+      "String message"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u670d\u52a1\u5668\u54cd\u5e94\u7801\u5b9a\u4e49",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.ResultCode": {
+    "fqcn": "com.goodskill.enums.ResultCode",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/ResultCode.java",
+    "annotations": [
+      "@AllArgsConstructor",
+      "@Getter"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "C200",
+      "C201",
+      "C400",
+      "C401",
+      "C403",
+      "C404",
+      "C406",
+      "C415",
+      "C500",
+      "C501",
+      "C502",
+      "C503",
+      "C504",
+      "C606"
+    ],
+    "fields": [
+      "int code",
+      "String desc"
+    ],
+    "methods": [
+      "format(String): ResultCode"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u7cfb\u7edf\u54cd\u5e94\u7801",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.SeckillSolutionEnum": {
+    "fqcn": "com.goodskill.enums.SeckillSolutionEnum",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/SeckillSolutionEnum.java",
+    "annotations": [
+      "@Getter"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SYCHRONIZED"
+    ],
+    "fields": [
+      "int code",
+      "String name"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u79d2\u6740\u573a\u666f\u679a\u4e3e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.enums.States": {
+    "fqcn": "com.goodskill.enums.States",
+    "kind": "enum",
+    "path": "src/main/java/com/goodskill/enums/States.java",
+    "annotations": [
+      "@AllArgsConstructor",
+      "@Getter"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "INIT",
+      "IN_PROGRESS",
+      "CALCULATING",
+      "END",
+      "INTERRUPTTED"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u79d2\u6740\u6d3b\u52a8\u72b6\u6001\u679a\u4e3e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.exception.SeckillCloseException": {
+    "fqcn": "com.goodskill.exception.SeckillCloseException",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/exception/SeckillCloseException.java",
+    "annotations": [],
+    "extends": [
+      "SeckillException"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.exception.SeckillException"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.exception.SeckillException": {
+    "fqcn": "com.goodskill.exception.SeckillException",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/exception/SeckillException.java",
+    "annotations": [],
+    "extends": [
+      "RuntimeException"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.executor.SeckillExecutor": {
+    "fqcn": "com.goodskill.executor.SeckillExecutor",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/executor/SeckillExecutor.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "dealSeckill(long, String, String, String): void",
+      "dealSeckillWithPreCheck(long, String, String, String, boolean): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.executor.SeckillProcedureExecutor": {
+    "fqcn": "com.goodskill.executor.SeckillProcedureExecutor",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/executor/SeckillProcedureExecutor.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "SeckillExecutor"
+    ],
+    "constants": [],
+    "fields": [
+      "SeckillMapper seckillMapper",
+      "SeckillService seckillService",
+      "StreamBridge streamBridge",
+      "RedisService redisService",
+      "StateMachineService stateMachineService"
+    ],
+    "methods": [
+      "dealSeckill(long, String, String, String): void",
+      "dealSeckillWithPreCheck(long, String, String, String, boolean): void"
+    ],
+    "uses": [
+      "com.goodskill.dto.SeckillMockResponseDTO",
+      "com.goodskill.dto.SuccessKilledDTO",
+      "com.goodskill.entity.mysql.Seckill",
+      "com.goodskill.executor.SeckillExecutor",
+      "com.goodskill.mapper.SeckillMapper",
+      "com.goodskill.service.RedisService",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.service.StateMachineService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.listener.SeckillMockResponseListener": {
+    "fqcn": "com.goodskill.listener.SeckillMockResponseListener",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/listener/SeckillMockResponseListener.java",
+    "annotations": [
+      "@Slf4j",
+      "@Configuration"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SeckillService seckillService"
+    ],
+    "methods": [
+      "seckillResult(): Consumer<SeckillMockResponseDTO>"
+    ],
+    "uses": [
+      "com.goodskill.dto.SeckillMockResponseDTO",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.util.TaskTimeCaculateUtil"
+    ],
+    "tables": [],
+    "doc": "\u79d2\u6740",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.GoodsMapper": {
+    "fqcn": "com.goodskill.mapper.GoodsMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/GoodsMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<Goods>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Goods"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.PermissionMapper": {
+    "fqcn": "com.goodskill.mapper.PermissionMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/PermissionMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<Permission>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Permission"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.RoleMapper": {
+    "fqcn": "com.goodskill.mapper.RoleMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/RoleMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<Role>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Role"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.RolePermissionMapper": {
+    "fqcn": "com.goodskill.mapper.RolePermissionMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/RolePermissionMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<RolePermission>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.RolePermission"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.SeckillMapper": {
+    "fqcn": "com.goodskill.mapper.SeckillMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/SeckillMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<Seckill>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "reduceNumber(long, Date): int",
+      "reduceNumberOptimized(long, Date, int): int"
+    ],
+    "uses": [
+      "com.goodskill.entity.mysql.Seckill"
+    ],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u5e93\u5b58\u8868 Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.SuccessKilledMapper": {
+    "fqcn": "com.goodskill.mapper.SuccessKilledMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/SuccessKilledMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<SuccessKilled>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.SuccessKilled"
+    ],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u6210\u529f\u660e\u7ec6\u8868 Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.UserAuthAccountMapper": {
+    "fqcn": "com.goodskill.mapper.UserAuthAccountMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/UserAuthAccountMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<UserAuthAccount>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.UserAuthAccount"
+    ],
+    "tables": [],
+    "doc": "<p> \u7528\u6237\u6388\u6743\u8d26\u53f7\u8868 Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.UserMapper": {
+    "fqcn": "com.goodskill.mapper.UserMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/UserMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<User>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.User"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.mapper.UserRoleMapper": {
+    "fqcn": "com.goodskill.mapper.UserRoleMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/mapper/UserRoleMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<UserRole>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.UserRole"
+    ],
+    "tables": [],
+    "doc": "<p> Mapper \u63a5\u53e3 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.repository.mongo.GoodsRepository": {
+    "fqcn": "com.goodskill.repository.mongo.GoodsRepository",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/repository/mongo/GoodsRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ElasticsearchRepository<Goods, String>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "deleteByGoodsId(Integer): void"
+    ],
+    "uses": [
+      "com.goodskill.entity.es.Goods"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.repository.mongo.OrderRepository": {
+    "fqcn": "com.goodskill.repository.mongo.OrderRepository",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/repository/mongo/OrderRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "MongoRepository<Order, String>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "countBySeckillId(BigInteger): long",
+      "deleteBySeckillId(BigInteger): void"
+    ],
+    "uses": [
+      "com.goodskill.entity.mongo.Order"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.security.StpInterfaceImpl": {
+    "fqcn": "com.goodskill.security.StpInterfaceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/security/StpInterfaceImpl.java",
+    "annotations": [
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [
+      "StpInterface"
+    ],
+    "constants": [],
+    "fields": [
+      "UserRoleService userRoleService",
+      "RolePermissionService rolePermissionService",
+      "RoleService roleService",
+      "PermissionService permissionService"
+    ],
+    "methods": [
+      "getPermissionList(Object, String): List<String>",
+      "getRoleList(Object, String): List<String>"
+    ],
+    "uses": [
+      "com.goodskill.entity.mysql.Permission",
+      "com.goodskill.entity.mysql.Role",
+      "com.goodskill.entity.mysql.RolePermission",
+      "com.goodskill.entity.mysql.UserRole",
+      "com.goodskill.service.PermissionService",
+      "com.goodskill.service.RolePermissionService",
+      "com.goodskill.service.RoleService",
+      "com.goodskill.service.UserRoleService"
+    ],
+    "tables": [],
+    "doc": "sa-token\u81ea\u5b9a\u4e49\u6743\u9650\u52a0\u8f7d\u63a5\u53e3\u5b9e\u73b0\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.server.ChatServer": {
+    "fqcn": "com.goodskill.server.ChatServer",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/server/ChatServer.java",
+    "annotations": [
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "int port"
+    ],
+    "methods": [
+      "start(): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.GoodsEsService": {
+    "fqcn": "com.goodskill.service.GoodsEsService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/GoodsEsService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delete(GoodsDTO): void",
+      "save(GoodsDTO): void",
+      "saveBatch(List<GoodsDTO>): void",
+      "searchWithNameByPage(String): List<GoodsDTO>"
+    ],
+    "uses": [
+      "com.goodskill.dto.GoodsDTO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.GoodsService": {
+    "fqcn": "com.goodskill.service.GoodsService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/GoodsService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addGoods(GoodsVO): void",
+      "findById(Serializable): GoodsVO",
+      "findMany(): List<GoodsVO>",
+      "uploadGoodsPhoto(long, String): void"
+    ],
+    "uses": [
+      "com.goodskill.vo.GoodsVO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.PermissionService": {
+    "fqcn": "com.goodskill.service.PermissionService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/PermissionService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<Permission>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Permission"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.RedisService": {
+    "fqcn": "com.goodskill.service.RedisService",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/RedisService.java",
+    "annotations": [
+      "@Component",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SeckillMapper seckillMapper",
+      "RedisTemplate<String, Object> redisTemplate",
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "clearSeckillEndFlag(long, String): Boolean",
+      "getSeckill(long): Seckill",
+      "putSeckill(Seckill): void",
+      "removeSeckill(long): void",
+      "setSeckillEndFlag(long, String): Boolean"
+    ],
+    "uses": [
+      "com.goodskill.entity.mysql.Seckill",
+      "com.goodskill.mapper.SeckillMapper"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.RolePermissionService": {
+    "fqcn": "com.goodskill.service.RolePermissionService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/RolePermissionService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<RolePermission>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.RolePermission"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.RoleService": {
+    "fqcn": "com.goodskill.service.RoleService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/RoleService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<Role>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Role"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.SeckillService": {
+    "fqcn": "com.goodskill.service.SeckillService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/SeckillService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "deleteSuccessKillRecord(long): void",
+      "endSeckill(Long): boolean",
+      "execute(SeckillMockRequestDTO, int): void",
+      "exportSeckillUrl(long): ExposerDTO",
+      "findById(Serializable): SeckillVO",
+      "getInfoById(Serializable): SeckillInfoDTO",
+      "getQrcode(String): SeckillResponseDTO",
+      "getSeckillList(int, int, String): PageDTO<SeckillVO>",
+      "getSuccessKillCount(Long): long",
+      "prepareSeckill(Long, int, String): void",
+      "reduceNumber(SuccessKilledDTO): int",
+      "reduceNumberInner(SuccessKilledDTO): int",
+      "reduceNumberWithPreCheck(SuccessKilledDTO): int",
+      "removeBySeckillId(Serializable): boolean",
+      "save(SeckillVO): boolean",
+      "saveOrUpdateSeckill(SeckillVO): boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.ExposerDTO",
+      "com.goodskill.dto.SeckillInfoDTO",
+      "com.goodskill.dto.SeckillMockRequestDTO",
+      "com.goodskill.dto.SeckillResponseDTO",
+      "com.goodskill.dto.SuccessKilledDTO",
+      "com.goodskill.vo.SeckillVO"
+    ],
+    "tables": [],
+    "doc": "\u79d2\u6740\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.StateMachineService": {
+    "fqcn": "com.goodskill.service.StateMachineService",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/StateMachineService.java",
+    "annotations": [
+      "@Slf4j",
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "STATEMACHINE_REDIS_KEY_PREFIX"
+    ],
+    "fields": [
+      "Map<String, StateMachine<States, Events>> stateMachineMap",
+      "StateMachineFactory<States, Events> stateMachineFactory",
+      "StateMachinePersister<States, Events, String> stateMachinePersister"
+    ],
+    "methods": [
+      "checkState(long, States): boolean",
+      "feedMachine(Events, long): boolean",
+      "initStateMachine(long): StateMachine<States, Events>"
+    ],
+    "uses": [
+      "com.goodskill.enums.Events",
+      "com.goodskill.enums.States"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.SuccessKilledService": {
+    "fqcn": "com.goodskill.service.SuccessKilledService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/SuccessKilledService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<SuccessKilled>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.SuccessKilled"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.TongYiService": {
+    "fqcn": "com.goodskill.service.TongYiService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/TongYiService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "audioTranscription(String): String",
+      "completion(String): String",
+      "genAudio(String): String",
+      "genImg(String): ImageResponse",
+      "genOutputParse(String): ActorsFilmsDTO",
+      "genPromptTemplates(String, String): AssistantMessage",
+      "genRole(String, String, String): AssistantMessage",
+      "streamCompletion(String): Map<String, String>",
+      "stuffCompletion(String, boolean): CompletionDTO",
+      "textEmbedding(String): List<Double>"
+    ],
+    "uses": [
+      "com.goodskill.dto.CompletionDTO"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.UserAccountService": {
+    "fqcn": "com.goodskill.service.UserAccountService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/UserAccountService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<User>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.User"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.UserAuthAccountService": {
+    "fqcn": "com.goodskill.service.UserAuthAccountService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/UserAuthAccountService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findByThirdAccount(String, String): UserBO",
+      "ifThirdAccountExists(String, String): Boolean"
+    ],
+    "uses": [
+      "com.goodskill.bo.UserBO"
+    ],
+    "tables": [],
+    "doc": "<p> \u7528\u6237\u6388\u6743\u8d26\u53f7\u8868 \u670d\u52a1\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.UserRoleService": {
+    "fqcn": "com.goodskill.service.UserRoleService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/UserRoleService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<UserRole>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.UserRole"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.UserService": {
+    "fqcn": "com.goodskill.service.UserService",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/service/UserService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<User>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addRole(int, int): boolean",
+      "checkPassword(String, String): boolean",
+      "findByUserAccount(String): User",
+      "findPermissions(String): Set<Permission>",
+      "findRoles(String): Set<Role>",
+      "getUserInfoById(String): User",
+      "page(Page<User>): IPage<User>",
+      "register(UserDTO): void",
+      "removeById(int): boolean",
+      "updateLastLoginTime(Integer): boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.UserDTO",
+      "com.goodskill.entity.mysql.Permission",
+      "com.goodskill.entity.mysql.Role",
+      "com.goodskill.entity.mysql.User"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.AbstractTongYiServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.AbstractTongYiServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/AbstractTongYiServiceImpl.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "TongYiService"
+    ],
+    "constants": [
+      "INFO_PREFIX",
+      "INFO_SUFFIX"
+    ],
+    "fields": [],
+    "methods": [
+      "audioTranscription(String): String",
+      "completion(String): String",
+      "genAudio(String): String",
+      "genImg(String): ImageResponse",
+      "genOutputParse(String): ActorsFilmsDTO",
+      "genPromptTemplates(String, String): AssistantMessage",
+      "genRole(String, String, String): AssistantMessage",
+      "streamCompletion(String): Map<String, String>",
+      "stuffCompletion(String, boolean): CompletionDTO",
+      "textEmbedding(String): List<Double>"
+    ],
+    "uses": [
+      "com.goodskill.dto.CompletionDTO",
+      "com.goodskill.service.TongYiService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.GoodsEsServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.GoodsEsServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/GoodsEsServiceImpl.java",
+    "annotations": [
+      "@RestController",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "GoodsEsService"
+    ],
+    "constants": [],
+    "fields": [
+      "BeanCopier beanCopier",
+      "ElasticsearchOperations elasticsearchOperations",
+      "GoodsRepository goodsRepository"
+    ],
+    "methods": [
+      "delete(GoodsDTO): void",
+      "save(GoodsDTO): void",
+      "saveBatch(List<GoodsDTO>): void",
+      "searchWithNameByPage(String): List<GoodsDTO>"
+    ],
+    "uses": [
+      "com.goodskill.dto.GoodsDTO",
+      "com.goodskill.entity.es.Goods",
+      "com.goodskill.repository.mongo.GoodsRepository",
+      "com.goodskill.service.GoodsEsService"
+    ],
+    "tables": [],
+    "doc": "\u5546\u54c1\u4fe1\u606fes\u5e93\u64cd\u4f5c\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.GoodsServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.GoodsServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/GoodsServiceImpl.java",
+    "annotations": [
+      "@Service",
+      "@Slf4j"
+    ],
+    "extends": [
+      "ServiceImpl<GoodsMapper, Goods>"
+    ],
+    "implements": [
+      "GoodsService"
+    ],
+    "constants": [],
+    "fields": [
+      "GoodsEsService goodsEsService",
+      "GoodsMapper baseMapper"
+    ],
+    "methods": [
+      "addGoods(GoodsVO): void",
+      "findById(Serializable): GoodsVO",
+      "findMany(): List<GoodsVO>",
+      "uploadGoodsPhoto(long, String): void"
+    ],
+    "uses": [
+      "com.goodskill.dto.GoodsDTO",
+      "com.goodskill.entity.mysql.Goods",
+      "com.goodskill.mapper.GoodsMapper",
+      "com.goodskill.service.GoodsEsService",
+      "com.goodskill.service.GoodsService",
+      "com.goodskill.vo.GoodsVO"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.OrderServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.OrderServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/OrderServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OrderRepository orderRepository"
+    ],
+    "methods": [
+      "count(long): Long",
+      "deleteRecord(long): Boolean",
+      "saveRecord(OrderDTO): Boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.OrderDTO",
+      "com.goodskill.entity.mongo.Order",
+      "com.goodskill.repository.mongo.OrderRepository"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.PermissionServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.PermissionServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/PermissionServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<PermissionMapper, Permission>"
+    ],
+    "implements": [
+      "PermissionService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Permission",
+      "com.goodskill.mapper.PermissionMapper",
+      "com.goodskill.service.PermissionService"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.RolePermissionServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.RolePermissionServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/RolePermissionServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<RolePermissionMapper, RolePermission>"
+    ],
+    "implements": [
+      "RolePermissionService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.RolePermission",
+      "com.goodskill.mapper.RolePermissionMapper",
+      "com.goodskill.service.RolePermissionService"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.RoleServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.RoleServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/RoleServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<RoleMapper, Role>"
+    ],
+    "implements": [
+      "RoleService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.Role",
+      "com.goodskill.mapper.RoleMapper",
+      "com.goodskill.service.RoleService"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.SeckillServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.SeckillServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/SeckillServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<SeckillMapper, Seckill>"
+    ],
+    "implements": [
+      "SeckillService"
+    ],
+    "constants": [],
+    "fields": [
+      "OrderServiceImpl orderService",
+      "SuccessKilledMapper successKilledMapper",
+      "RedisService redisService",
+      "RedisTemplate redisTemplate",
+      "List<GoodsKillStrategy> goodskillStrategies",
+      "SeckillService seckillService",
+      "GoodsService goodsService",
+      "ThreadPoolExecutor taskExecutor",
+      "StreamBridge streamBridge",
+      "String qrcodeImagePath",
+      "SeckillMapper baseMapper",
+      "StateMachineService stateMachineService",
+      "PreRequestPipeline preRequestPipeline"
+    ],
+    "methods": [
+      "deleteSuccessKillRecord(long): void",
+      "endSeckill(Long): boolean",
+      "execute(SeckillMockRequestDTO, int): void",
+      "exportSeckillUrl(long): ExposerDTO",
+      "findById(Serializable): SeckillVO",
+      "getInfoById(Serializable): SeckillInfoDTO",
+      "getQrcode(String): SeckillResponseDTO",
+      "getSeckillList(int, int, String): PageDTO<SeckillVO>",
+      "getSuccessKillCount(Long): long",
+      "prepareSeckill(Long, int, String): void",
+      "reduceNumber(SuccessKilledDTO): int",
+      "reduceNumberInner(SuccessKilledDTO): int",
+      "reduceNumberWithPreCheck(SuccessKilledDTO): int",
+      "removeBySeckillId(Serializable): boolean",
+      "save(SeckillVO): boolean",
+      "saveOrUpdateSeckill(SeckillVO): boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.ExposerDTO",
+      "com.goodskill.dto.SeckillInfoDTO",
+      "com.goodskill.dto.SeckillMockRequestDTO",
+      "com.goodskill.dto.SeckillResponseDTO",
+      "com.goodskill.dto.SeckillWebMockRequestDTO",
+      "com.goodskill.dto.SuccessKilledDTO",
+      "com.goodskill.entity.mysql.Seckill",
+      "com.goodskill.entity.mysql.SuccessKilled",
+      "com.goodskill.enums.GoodsKillStrategyEnum",
+      "com.goodskill.exception.SeckillCloseException",
+      "com.goodskill.mapper.SeckillMapper",
+      "com.goodskill.mapper.SuccessKilledMapper",
+      "com.goodskill.service.GoodsService",
+      "com.goodskill.service.RedisService",
+      "com.goodskill.service.SeckillService",
+      "com.goodskill.service.StateMachineService",
+      "com.goodskill.service.impl.OrderServiceImpl",
+      "com.goodskill.strategy.GoodsKillStrategy",
+      "com.goodskill.util.MD5Util",
+      "com.goodskill.vo.GoodsVO",
+      "com.goodskill.vo.SeckillVO"
+    ],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u5e93\u5b58\u8868 \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.SuccessKilledServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.SuccessKilledServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/SuccessKilledServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<SuccessKilledMapper, SuccessKilled>"
+    ],
+    "implements": [
+      "SuccessKilledService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.SuccessKilled",
+      "com.goodskill.mapper.SuccessKilledMapper",
+      "com.goodskill.service.SuccessKilledService"
+    ],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u6210\u529f\u660e\u7ec6\u8868 \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.TongYiSimpleServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.TongYiSimpleServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/TongYiSimpleServiceImpl.java",
+    "annotations": [
+      "@Service",
+      "@Slf4j",
+      "@ConditionalOnBean"
+    ],
+    "extends": [
+      "AbstractTongYiServiceImpl"
+    ],
+    "implements": [],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "ChatModel chatModel",
+      "StreamingChatModel streamingChatModel"
+    ],
+    "methods": [
+      "completion(String): String",
+      "streamCompletion(String): Map<String, String>"
+    ],
+    "uses": [
+      "com.goodskill.service.impl.AbstractTongYiServiceImpl"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.UserAccountServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.UserAccountServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/UserAccountServiceImpl.java",
+    "annotations": [
+      "@Service",
+      "@Slf4j"
+    ],
+    "extends": [
+      "ServiceImpl<UserMapper, User>"
+    ],
+    "implements": [
+      "UserAccountService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.User",
+      "com.goodskill.mapper.UserMapper",
+      "com.goodskill.service.UserAccountService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.UserAuthAccountServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.UserAuthAccountServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/UserAuthAccountServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<UserAuthAccountMapper, UserAuthAccount>"
+    ],
+    "implements": [
+      "UserAuthAccountService"
+    ],
+    "constants": [],
+    "fields": [
+      "UserService userService",
+      "UserAuthAccountMapper baseMapper"
+    ],
+    "methods": [
+      "findByThirdAccount(String, String): UserBO",
+      "ifThirdAccountExists(String, String): Boolean"
+    ],
+    "uses": [
+      "com.goodskill.bo.UserBO",
+      "com.goodskill.entity.mysql.User",
+      "com.goodskill.entity.mysql.UserAuthAccount",
+      "com.goodskill.mapper.UserAuthAccountMapper",
+      "com.goodskill.service.UserAuthAccountService",
+      "com.goodskill.service.UserService"
+    ],
+    "tables": [],
+    "doc": "<p> \u7528\u6237\u6388\u6743\u8d26\u53f7\u8868 \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.UserRoleServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.UserRoleServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/UserRoleServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<UserRoleMapper, UserRole>"
+    ],
+    "implements": [
+      "UserRoleService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.UserRole",
+      "com.goodskill.mapper.UserRoleMapper",
+      "com.goodskill.service.UserRoleService"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.service.impl.UserServiceImpl": {
+    "fqcn": "com.goodskill.service.impl.UserServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/service/impl/UserServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<UserMapper, User>"
+    ],
+    "implements": [
+      "UserService"
+    ],
+    "constants": [],
+    "fields": [
+      "UserRoleMapper userRoleMapper",
+      "RolePermissionMapper rolePermissionMapper",
+      "PermissionMapper permissionMapper",
+      "RoleMapper roleMapper",
+      "UserMapper baseMapper",
+      "PasswordEncoder passwordEncoder"
+    ],
+    "methods": [
+      "addRole(int, int): boolean",
+      "checkPassword(String, String): boolean",
+      "findByUserAccount(String): User",
+      "findPermissions(String): Set<Permission>",
+      "findRoles(String): Set<Role>",
+      "getUserInfoById(String): User",
+      "page(Page<User>): IPage<User>",
+      "register(UserDTO): void",
+      "removeById(int): boolean",
+      "updateLastLoginTime(Integer): boolean"
+    ],
+    "uses": [
+      "com.goodskill.dto.UserDTO",
+      "com.goodskill.entity.mysql.Permission",
+      "com.goodskill.entity.mysql.Role",
+      "com.goodskill.entity.mysql.RolePermission",
+      "com.goodskill.entity.mysql.User",
+      "com.goodskill.entity.mysql.UserRole",
+      "com.goodskill.mapper.PermissionMapper",
+      "com.goodskill.mapper.RoleMapper",
+      "com.goodskill.mapper.RolePermissionMapper",
+      "com.goodskill.mapper.UserMapper",
+      "com.goodskill.mapper.UserRoleMapper",
+      "com.goodskill.service.UserService"
+    ],
+    "tables": [],
+    "doc": "<p> \u670d\u52a1\u5b9e\u73b0\u7c7b </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.strategy.GoodsKillStrategy": {
+    "fqcn": "com.goodskill.strategy.GoodsKillStrategy",
+    "kind": "interface",
+    "path": "src/main/java/com/goodskill/strategy/GoodsKillStrategy.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "execute(SeckillMockRequestDTO): void"
+    ],
+    "uses": [
+      "com.goodskill.dto.SeckillMockRequestDTO"
+    ],
+    "tables": [],
+    "doc": "\u79d2\u6740\u7b56\u7565\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.strategy.SynchronizedLockStrategy": {
+    "fqcn": "com.goodskill.strategy.SynchronizedLockStrategy",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/strategy/SynchronizedLockStrategy.java",
+    "annotations": [
+      "@Component",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [
+      "GoodsKillStrategy"
+    ],
+    "constants": [],
+    "fields": [
+      "SeckillMapper seckillMapper",
+      "SeckillExecutor seckillExecutor",
+      "ConcurrentHashMap<Long, Object> seckillIdList"
+    ],
+    "methods": [
+      "execute(SeckillMockRequestDTO): void"
+    ],
+    "uses": [
+      "com.goodskill.dto.SeckillMockRequestDTO",
+      "com.goodskill.entity.mysql.Seckill",
+      "com.goodskill.executor.SeckillExecutor",
+      "com.goodskill.mapper.SeckillMapper",
+      "com.goodskill.strategy.GoodsKillStrategy"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.util.JwtUtils": {
+    "fqcn": "com.goodskill.util.JwtUtils",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/util/JwtUtils.java",
+    "annotations": [
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SECRET_KEY",
+      "TOKEN_EXPIRE_MILLIS"
+    ],
+    "fields": [],
+    "methods": [
+      "createToken(Map<String, Object>): String",
+      "generateKey(): Key",
+      "main(String[]): void",
+      "parseToken(String): Map<String, Object>",
+      "verifyToken(String): int"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "JSON Web Token \u5de5\u5177\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.util.MD5Util": {
+    "fqcn": "com.goodskill.util.MD5Util",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/util/MD5Util.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SLAT"
+    ],
+    "fields": [],
+    "methods": [
+      "getMD5(long): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Created by heng on 2017/4/25.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.util.TaskTimeCaculateUtil": {
+    "fqcn": "com.goodskill.util.TaskTimeCaculateUtil",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/util/TaskTimeCaculateUtil.java",
+    "annotations": [
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "taskWatchMap"
+    ],
+    "fields": [
+      "StopWatch stopWatch"
+    ],
+    "methods": [
+      "prettyPrint(String): String",
+      "startTask(String, String): void",
+      "stop(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u4efb\u52a1\u8ba1\u65f6\u5668\uff0c\u5c01\u88c5\u4e86spring\u7684stopWatch\u5de5\u5177\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.util.UploadFileUtil": {
+    "fqcn": "com.goodskill.util.UploadFileUtil",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/util/UploadFileUtil.java",
+    "annotations": [
+      "@Component",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "MinioClient minioClient",
+      "String endpoint",
+      "String bucketName"
+    ],
+    "methods": [
+      "uploadFile(MultipartFile): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.GoodsVO": {
+    "fqcn": "com.goodskill.vo.GoodsVO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/GoodsVO.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@Accessors"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Integer goodsId",
+      "String photoUrl",
+      "String name",
+      "String price",
+      "Date createTime",
+      "String introduce"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "<p> </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.PageVO": {
+    "fqcn": "com.goodskill.vo.PageVO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/PageVO.java",
+    "annotations": [
+      "@Data",
+      "@NoArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "Integer total",
+      "List<T> items"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.SeckillMockSaveVo": {
+    "fqcn": "com.goodskill.vo.SeckillMockSaveVo",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/SeckillMockSaveVo.java",
+    "annotations": [
+      "@Data",
+      "@AllArgsConstructor",
+      "@NoArgsConstructor",
+      "@Builder"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "long seckillId",
+      "String userPhone",
+      "String note"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.SeckillVO": {
+    "fqcn": "com.goodskill.vo.SeckillVO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/SeckillVO.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@Accessors"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long seckillId",
+      "String name",
+      "Integer number",
+      "Date startTime",
+      "Date endTime",
+      "Date createTime",
+      "Integer goodsId",
+      "BigDecimal price",
+      "String status",
+      "String createUser",
+      "String photoUrl"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "<p> \u79d2\u6740\u5e93\u5b58\u8868 </p>",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.UserInfoVO": {
+    "fqcn": "com.goodskill.vo.UserInfoVO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/UserInfoVO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "User user",
+      "List<String> permissions",
+      "List<String> roles"
+    ],
+    "methods": [],
+    "uses": [
+      "com.goodskill.entity.mysql.User"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.goodskill.vo.UserVO": {
+    "fqcn": "com.goodskill.vo.UserVO",
+    "kind": "class",
+    "path": "src/main/java/com/goodskill/vo/UserVO.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Integer id",
+      "String account",
+      "Date createTime",
+      "Date updateTime",
+      "String username",
+      "String name",
+      "String locked",
+      "String avatar",
+      "Date lastLoginTime",
+      "String mobile",
+      "String emailAddr",
+      "List<String> roles",
+      "String introduction"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

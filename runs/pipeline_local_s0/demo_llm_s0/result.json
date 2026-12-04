@@ -1,0 +1,257 @@
+{
+  "app": "demo",
+  "verifier": "llm:deepseek-flash",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "context": "description+members"
+  },
+  "seconds_total": 66.14560041599907,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "authentication": "Handles user registration, login, credential validation, password-strength assessment, and user identity data. It owns authentication-specific persistence so login and registration do not require calls to other business services.",
+        "library": "Handles books, borrowers, loans, catalog search, registration, lending, and availability. It owns library data and exposes library operations independently of authentication and other domains.",
+        "mathematics": "Provides stateless computation endpoints for arithmetic, Ackermann, Fibonacci, and generic calculation utilities, including cartesian-product demo logic. It has no business data dependencies.",
+        "expenses": "Handles dinner expense calculations and alcohol/food cost allocation. It is isolated because its data and rules change independently from library and authentication."
+      },
+      "p_list": 0.5,
+      "mean_fit": 0.788936170212766,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "com.coveros.training.helpers.AssertionException": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.helpers.CheckUtils": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.helpers.ServletUtils": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.helpers.StringUtils": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.persistence.DbServlet": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.persistence.EmptyDataSource": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.persistence.IPersistenceLayer": {
+          "service": "authentication",
+          "p": 0.25
+        },
+        "com.coveros.training.persistence.NotImplementedException": {
+          "service": "authentication",
+          "p": 0.25
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 47,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Handles user registration, login, credential validation, password-strength assessment, and user identity data. It owns authentication-specific persistence so login and registration do not require calls to other business services.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Handles books, borrowers, loans, catalog search, registration, lending, and availability. It owns library data and exposes library operations independently of authentication and other domains.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides stateless computation endpoints for arithmetic, Ackermann, Fibonacci, and generic calculation utilities, including cartesian-product demo logic. It has no business data dependencies.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Handles dinner expense calculations and alcohol/food cost allocation. It is isolated because its data and rules change independently from library and authentication.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "authentication",
+        "description": "Handles user registration, login, credential validation, password-strength assessment, and user identity data. It owns authentication-specific persistence so login and registration do not require calls to other business services.",
+        "classes": [
+          "com.coveros.training.authentication.LoginServlet",
+          "com.coveros.training.authentication.LoginUtils",
+          "com.coveros.training.authentication.RegisterServlet",
+          "com.coveros.training.authentication.RegistrationUtils",
+          "com.coveros.training.authentication.domainobjects.PasswordResult",
+          "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+          "com.coveros.training.authentication.domainobjects.RegistrationResult",
+          "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+          "com.coveros.training.authentication.domainobjects.User"
+        ]
+      },
+      {
+        "name": "library",
+        "description": "Handles books, borrowers, loans, catalog search, registration, lending, and availability. It owns library data and exposes library operations independently of authentication and other domains.",
+        "classes": [
+          "com.coveros.training.helpers.AssertionException",
+          "com.coveros.training.helpers.CheckUtils",
+          "com.coveros.training.helpers.ServletUtils",
+          "com.coveros.training.helpers.StringUtils",
+          "com.coveros.training.library.LibraryBookListAvailableServlet",
+          "com.coveros.training.library.LibraryBookListSearchServlet",
+          "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+          "com.coveros.training.library.LibraryLendServlet",
+          "com.coveros.training.library.LibraryRegisterBookServlet",
+          "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+          "com.coveros.training.library.LibraryUtils",
+          "com.coveros.training.library.domainobjects.Book",
+          "com.coveros.training.library.domainobjects.Borrower",
+          "com.coveros.training.library.domainobjects.LibraryActionResults",
+          "com.coveros.training.library.domainobjects.Loan",
+          "com.coveros.training.persistence.DbServlet",
+          "com.coveros.training.persistence.EmptyDataSource",
+          "com.coveros.training.persistence.IPersistenceLayer",
+          "com.coveros.training.persistence.NotImplementedException",
+          "com.coveros.training.persistence.ParameterObject",
+          "com.coveros.training.persistence.PersistenceLayer",
+          "com.coveros.training.persistence.SqlData",
+          "com.coveros.training.persistence.SqlRuntimeException",
+          "com.coveros.training.tomcat.WebAppListener"
+        ]
+      },
+      {
+        "name": "mathematics",
+        "description": "Provides stateless computation endpoints for arithmetic, Ackermann, Fibonacci, and generic calculation utilities, including cartesian-product demo logic. It has no business data dependencies.",
+        "classes": [
+          "com.coveros.training.cartesianproduct.CartesianProduct",
+          "com.coveros.training.mathematics.AckServlet",
+          "com.coveros.training.mathematics.Ackermann",
+          "com.coveros.training.mathematics.AckermannIterative",
+          "com.coveros.training.mathematics.Calculator",
+          "com.coveros.training.mathematics.FibServlet",
+          "com.coveros.training.mathematics.Fibonacci",
+          "com.coveros.training.mathematics.FibonacciIterative",
+          "com.coveros.training.mathematics.FunctionalField",
+          "com.coveros.training.mathematics.MathServlet",
+          "com.coveros.training.mathematics.TailRecursive"
+        ]
+      },
+      {
+        "name": "expenses",
+        "description": "Handles dinner expense calculations and alcohol/food cost allocation. It is isolated because its data and rules change independently from library and authentication.",
+        "classes": [
+          "com.coveros.training.expenses.AlcoholCalculator",
+          "com.coveros.training.expenses.AlcoholResult",
+          "com.coveros.training.expenses.DinnerPrices"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 25702,
+      "completion_tokens": 6534,
+      "seconds": 34.81360237498302
+    },
+    "verifier": {
+      "calls": 95,
+      "prompt_tokens": 53065,
+      "completion_tokens": 15835,
+      "seconds": 193.5970971219358,
+      "unparseable_replies": 22
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 90.69767441860466,
+    "mojofm_unique_only": 93.5483870967742,
+    "c2c_50": 50.0,
+    "c2c_33": 75.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8723404255319149,
+    "assignment_macro_f1": 0.5948717948717948,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 90.69767441860466,
+    "mojofm_unique_only": 93.5483870967742,
+    "c2c_50": 50.0,
+    "c2c_33": 75.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8723404255319149,
+    "assignment_macro_f1": 0.5948717948717948,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

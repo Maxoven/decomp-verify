@@ -1,0 +1,47 @@
+{"round": 1, "fqcn": "com.coveros.training.authentication.LoginServlet", "service": "authentication", "p_yes": 0.99, "seconds": 2.0060123750008643, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.LoginUtils", "service": "authentication", "p_yes": 0.99, "seconds": 1.7339209169731475, "raw": {"reply": "{\"probability_yes\":0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.RegisterServlet", "service": "authentication", "p_yes": 0.99, "seconds": 1.8893902089912444, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.RegistrationUtils", "service": "authentication", "p_yes": 0.99, "seconds": 1.7290813330037054, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.domainobjects.PasswordResult", "service": "authentication", "p_yes": 0.99, "seconds": 1.7331488330091815, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.domainobjects.PasswordResultEnums", "service": "authentication", "p_yes": 0.99, "seconds": 1.8196151250158437, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.domainobjects.RegistrationResult", "service": "authentication", "p_yes": 0.99, "seconds": 1.7147638339956757, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums", "service": "authentication", "p_yes": 0.99, "seconds": 1.6877936670207419, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.authentication.domainobjects.User", "service": "authentication", "p_yes": 0.98, "seconds": 0.9398988749890123, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "com.coveros.training.cartesianproduct.CartesianProduct", "service": "mathematics", "p_yes": 0.95, "seconds": 1.0392267080023885, "raw": {"reply": "{\"probability_yes\": 0.95}"}}
+{"round": 1, "fqcn": "com.coveros.training.expenses.AlcoholCalculator", "service": "expenses", "p_yes": 0.97, "seconds": 0.9215243749786168, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "com.coveros.training.expenses.AlcoholResult", "service": "expenses", "p_yes": 0.99, "seconds": 1.037029708008049, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.expenses.DinnerPrices", "service": "expenses", "p_yes": 0.97, "seconds": 1.7614837500150315, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "com.coveros.training.helpers.AssertionException", "service": "library", "p_yes": 0.5, "seconds": 3.6110566669958644, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.helpers.CheckUtils", "service": "library", "p_yes": 0.5, "seconds": 3.192394499987131, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.helpers.ServletUtils", "service": "library", "p_yes": 0.5, "seconds": 3.6012134170159698, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.helpers.StringUtils", "service": "library", "p_yes": 0.5, "seconds": 3.8163633329968434, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryBookListAvailableServlet", "service": "library", "p_yes": 0.97, "seconds": 1.5320075410127174, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryBookListSearchServlet", "service": "library", "p_yes": 0.99, "seconds": 1.6673020000162069, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryBorrowerListSearchServlet", "service": "library", "p_yes": 0.99, "seconds": 1.6405947919993196, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryLendServlet", "service": "library", "p_yes": 0.99, "seconds": 1.4204816250130534, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryRegisterBookServlet", "service": "library", "p_yes": 1.0, "seconds": 1.641961541987257, "raw": {"reply": "{\"probability_yes\": 1}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryRegisterBorrowerServlet", "service": "library", "p_yes": 0.99, "seconds": 1.5120882079936564, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.LibraryUtils", "service": "library", "p_yes": 1.0, "seconds": 1.6929994589881971, "raw": {"reply": "{\"probability_yes\": 1}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.domainobjects.Book", "service": "library", "p_yes": 1.0, "seconds": 1.6074436659982894, "raw": {"reply": "{\"probability_yes\": 1.0}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.domainobjects.Borrower", "service": "library", "p_yes": 0.99, "seconds": 1.667809832986677, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.domainobjects.LibraryActionResults", "service": "library", "p_yes": 0.99, "seconds": 1.5831178749795072, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.library.domainobjects.Loan", "service": "library", "p_yes": 1.0, "seconds": 1.572129833017243, "raw": {"reply": "{\"probability_yes\": 1}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.AckServlet", "service": "mathematics", "p_yes": 0.99, "seconds": 1.6388590419956017, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.Ackermann", "service": "mathematics", "p_yes": 0.99, "seconds": 1.6381791669991799, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.AckermannIterative", "service": "mathematics", "p_yes": 0.99, "seconds": 1.6623049170011654, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.Calculator", "service": "mathematics", "p_yes": 0.97, "seconds": 2.013898875011364, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.FibServlet", "service": "mathematics", "p_yes": 0.99, "seconds": 1.6909535830200184, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.Fibonacci", "service": "mathematics", "p_yes": 1.0, "seconds": 1.6071680829918478, "raw": {"reply": "{\"probability_yes\": 1.0}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.FibonacciIterative", "service": "mathematics", "p_yes": 0.99, "seconds": 1.522014832997229, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.FunctionalField", "service": "mathematics", "p_yes": 0.95, "seconds": 5.085653709014878, "raw": {"reply": "{\"probability_yes\": 0.95}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.MathServlet", "service": "mathematics", "p_yes": 0.96, "seconds": 1.8016178339894395, "raw": {"reply": "{\"probability_yes\": 0.96}"}}
+{"round": 1, "fqcn": "com.coveros.training.mathematics.TailRecursive", "service": "mathematics", "p_yes": 0.97, "seconds": 1.5008848329889588, "raw": {"reply": "{\"probability_yes\": 0.97}"}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.DbServlet", "service": "library", "p_yes": 0.78, "seconds": 3.0663081250095274, "raw": {"reply": "{\"probability_yes\": 0.78}"}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.EmptyDataSource", "service": "library", "p_yes": 0.5, "seconds": 3.144809958001133, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.IPersistenceLayer", "service": "library", "p_yes": 0.5, "seconds": 3.8303204579860903, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.NotImplementedException", "service": "library", "p_yes": 0.82, "seconds": 3.1335279170016292, "raw": {"reply": "{\"probability_yes\": 0.82}"}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.ParameterObject", "service": "library", "p_yes": 0.82, "seconds": 2.0269481249852106, "raw": {"reply": "{\"probability_yes\": 0.82}"}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.PersistenceLayer", "service": "library", "p_yes": 0.5, "seconds": 5.14860483299708, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.SqlData", "service": "library", "p_yes": 0.9, "seconds": 1.9070631669892464, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "com.coveros.training.persistence.SqlRuntimeException", "service": "library", "p_yes": 0.9, "seconds": 3.249692083976697, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "com.coveros.training.tomcat.WebAppListener", "service": "library", "p_yes": 0.5, "seconds": 4.182812708982965, "raw": {"reply": ""}}

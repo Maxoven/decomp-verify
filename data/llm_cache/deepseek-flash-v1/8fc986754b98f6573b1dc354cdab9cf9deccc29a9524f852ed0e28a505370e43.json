@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"services\":[{\"name\":\"owners-pets\",\"description\":\"Manages owners, their pets, pet types, and visits, including owner/pet/visit web flows, validation, formatting, and persistence. It owns the core customer pet-care domain data.\"},{\"name\":\"vets\",\"description\":\"Manages the veterinarian directory, specialties, vet listing endpoints, and vet-specific caching. It owns veterinarian and specialty data.\"},{\"name\":\"system-ui\",\"description\":\"Provides the application bootstrap/runtime hints and generic web entry points such as welcome and crash-demo pages. It acts as the system shell rather than owning core domain data.\"}]}",
+ "prompt_tokens": 5102,
+ "completion_tokens": 1072,
+ "seconds": 7.746861167019233
+}

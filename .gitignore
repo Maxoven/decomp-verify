@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# cloned benchmark applications (fetched by scripts/fetch_apps.sh)
+data/apps/
+
+# model weights and caches
+models/
+hf_cache/
+
+# local secrets
+.env
+configs/local.toml
+
+# Slurm output
+slurm-*.out
+logs/
+*.local.jsonl
+data/train_apps/
+data/train/summaries/
+data/train/pairs.jsonl

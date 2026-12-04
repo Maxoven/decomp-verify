@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 0,
+ "response": "{\"services\": [{\"name\": \"authentication\", \"description\": \"Owns user accounts: registration of new users, login/credential validation, and password-strength evaluation. Exposes the /login and /register endpoints and keeps user identity data (name, id, password rules) together.\"}, {\"name\": \"library\", \"description\": \"Owns the library business capability: registering and searching books and borrowers, listing available books, and lending books to borrowers. Exposes /book, /borrower, /listavailable, /registerbook, /registerborrower and /lend and keeps book, borrower and loan data together.\"}, {\"name\": \"mathematics\", \"description\": \"Stateless computation service providing arithmetic, Ackermann and Fibonacci calculations (recursive, iterative and tail-recursive variants) and simple set utilities. Exposes /math, /ackermann and /fibonacci; holds no business data.\"}, {\"name\": \"expenses\", \"description\": \"Owns dinner-expense calculations, such as deriving alcohol, food and ratio breakdowns from dinner prices. A small, self-contained capability with no dependency on the library or authentication data.\"}, {\"name\": \"platform\", \"description\": \"Shared infrastructure service/module: the persistence layer and SQL helpers over the shared database (BOOK, BORROWER, LOAN, USER), Flyway clean/migrate database administration, the application bootstrap listener, and the common servlet, string and validation helpers reused by all other services.\"}]}",
+ "prompt_tokens": 12790,
+ "completion_tokens": 1732,
+ "seconds": 11.033351165999193
+}

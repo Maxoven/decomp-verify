@@ -1,0 +1,380 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "authentication": "Handles user registration, login, credential validation, and password-strength results.",
+      "library": "Manages books, borrowers, loans, availability, registration, and lending workflows.",
+      "mathematics": "Provides computational endpoints and algorithms for arithmetic, Fibonacci, Ackermann, and generic set calculations.",
+      "expenses": "Calculates dinner and alcohol expense results from dinner price inputs.",
+      "platform-operations": "Provides cross-cutting operational support such as database migration/admin endpoints, application lifecycle hooks, validation, and web-forwarding utilities; business data access remains owned by the relevant business service."
+    },
+    "p_list": 0.9739137435296747,
+    "mean_fit": 0.359767273427686,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums": {
+        "service": "mathematics",
+        "p": 0.2271943385965339
+      },
+      "com.coveros.training.library.domainobjects.Borrower": {
+        "service": "library",
+        "p": 0.2274715371264216
+      },
+      "com.coveros.training.helpers.CheckUtils": {
+        "service": "mathematics",
+        "p": 0.25315342630318644
+      },
+      "com.coveros.training.expenses.AlcoholCalculator": {
+        "service": "platform-operations",
+        "p": 0.2593663185553701
+      },
+      "com.coveros.training.helpers.StringUtils": {
+        "service": "mathematics",
+        "p": 0.267729554831975
+      },
+      "com.coveros.training.authentication.LoginUtils": {
+        "service": "mathematics",
+        "p": 0.2684406057881077
+      },
+      "com.coveros.training.mathematics.FibServlet": {
+        "service": "expenses",
+        "p": 0.2688970409655744
+      },
+      "com.coveros.training.mathematics.Calculator": {
+        "service": "mathematics",
+        "p": 0.2770810989803886
+      }
+    },
+    "ranking": {
+      "com.coveros.training.authentication.LoginServlet": {
+        "authentication": 0.023734924641408216,
+        "library": 0.0356212498185377,
+        "mathematics": 0.3506635361898444,
+        "expenses": 0.30889070673073554,
+        "platform-operations": 0.2810895826194742
+      },
+      "com.coveros.training.authentication.LoginUtils": {
+        "authentication": 0.1363152622792539,
+        "library": 0.2680612297082736,
+        "mathematics": 0.2684406057881077,
+        "expenses": 0.257116533789764,
+        "platform-operations": 0.0700663684346009
+      },
+      "com.coveros.training.authentication.RegisterServlet": {
+        "authentication": 0.12335055152372981,
+        "library": 0.11271369637821864,
+        "mathematics": 0.2070820196076816,
+        "expenses": 0.28493195274195193,
+        "platform-operations": 0.27192177974841797
+      },
+      "com.coveros.training.authentication.RegistrationUtils": {
+        "authentication": 0.4120551903759219,
+        "library": 0.33684713158353863,
+        "mathematics": 0.20311402437492457,
+        "expenses": 0.02720218877639616,
+        "platform-operations": 0.020781464889218688
+      },
+      "com.coveros.training.authentication.domainobjects.PasswordResult": {
+        "authentication": 0.18012745753457196,
+        "library": 0.12339228053398762,
+        "mathematics": 0.14724032154619626,
+        "expenses": 0.3455321324412639,
+        "platform-operations": 0.20370780794398022
+      },
+      "com.coveros.training.authentication.domainobjects.PasswordResultEnums": {
+        "authentication": 0.43710231512400544,
+        "library": 0.18413591493458353,
+        "mathematics": 0.018605226183948654,
+        "expenses": 0.25355593218825456,
+        "platform-operations": 0.10660061156920786
+      },
+      "com.coveros.training.authentication.domainobjects.RegistrationResult": {
+        "authentication": 0.15656791157799227,
+        "library": 0.30645725738809715,
+        "mathematics": 0.20697166239166756,
+        "expenses": 0.05580071740020257,
+        "platform-operations": 0.2742024512420404
+      },
+      "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums": {
+        "authentication": 0.1996697676137421,
+        "library": 0.18404265981350362,
+        "mathematics": 0.2271943385965339,
+        "expenses": 0.19118075995783695,
+        "platform-operations": 0.19791247401838338
+      },
+      "com.coveros.training.authentication.domainobjects.User": {
+        "authentication": 0.11015041932001045,
+        "library": 0.3054238494897521,
+        "mathematics": 0.2994847128372936,
+        "expenses": 0.05018431519914028,
+        "platform-operations": 0.23475670315380365
+      },
+      "com.coveros.training.cartesianproduct.CartesianProduct": {
+        "authentication": 0.22908585447526203,
+        "library": 0.1478034187674556,
+        "mathematics": 0.16989000889548458,
+        "expenses": 0.1569672335455441,
+        "platform-operations": 0.2962534843162537
+      },
+      "com.coveros.training.expenses.AlcoholCalculator": {
+        "authentication": 0.14438281394300062,
+        "library": 0.2397124648141455,
+        "mathematics": 0.10202951889653994,
+        "expenses": 0.2545088837909439,
+        "platform-operations": 0.2593663185553701
+      },
+      "com.coveros.training.expenses.AlcoholResult": {
+        "authentication": 0.1459162837386733,
+        "library": 0.17968596148178054,
+        "mathematics": 0.2912964289945921,
+        "expenses": 0.22908345519150197,
+        "platform-operations": 0.154017870593452
+      },
+      "com.coveros.training.expenses.DinnerPrices": {
+        "authentication": 0.09560571896731031,
+        "library": 0.13993915397908263,
+        "mathematics": 0.30153169097466115,
+        "expenses": 0.0715799077486297,
+        "platform-operations": 0.3913435283303162
+      },
+      "com.coveros.training.helpers.AssertionException": {
+        "authentication": 0.08505157705162497,
+        "library": 0.28908346761388787,
+        "mathematics": 0.09819152745956176,
+        "expenses": 0.30366927132832444,
+        "platform-operations": 0.2240041565466009
+      },
+      "com.coveros.training.helpers.CheckUtils": {
+        "authentication": 0.1959617656415277,
+        "library": 0.20120773917436885,
+        "mathematics": 0.25315342630318644,
+        "expenses": 0.2284877622115117,
+        "platform-operations": 0.12118930666940525
+      },
+      "com.coveros.training.helpers.ServletUtils": {
+        "authentication": 0.08833922975941051,
+        "library": 0.21759429613109374,
+        "mathematics": 0.397089221432348,
+        "expenses": 0.26493678025073697,
+        "platform-operations": 0.03204047242641084
+      },
+      "com.coveros.training.helpers.StringUtils": {
+        "authentication": 0.24199245210295925,
+        "library": 0.21413243459192613,
+        "mathematics": 0.267729554831975,
+        "expenses": 0.05645784648409908,
+        "platform-operations": 0.21968771198904047
+      },
+      "com.coveros.training.library.LibraryBookListAvailableServlet": {
+        "authentication": 0.02815638783786364,
+        "library": 0.3128647061477289,
+        "mathematics": 0.13086532169056384,
+        "expenses": 0.10859126359625122,
+        "platform-operations": 0.41952232072759243
+      },
+      "com.coveros.training.library.LibraryBookListSearchServlet": {
+        "authentication": 0.0548361314120693,
+        "library": 0.2695533117424211,
+        "mathematics": 0.4406577665666336,
+        "expenses": 0.12633994540911947,
+        "platform-operations": 0.10861284486975653
+      },
+      "com.coveros.training.library.LibraryBorrowerListSearchServlet": {
+        "authentication": 0.36467686558002166,
+        "library": 0.17514362631557726,
+        "mathematics": 0.2969163551007423,
+        "expenses": 0.013199650728713404,
+        "platform-operations": 0.15006350227494533
+      },
+      "com.coveros.training.library.LibraryLendServlet": {
+        "authentication": 0.0901100462713959,
+        "library": 0.3527029024165238,
+        "mathematics": 0.04346268372220438,
+        "expenses": 0.5004371886274713,
+        "platform-operations": 0.013287178962404552
+      },
+      "com.coveros.training.library.LibraryRegisterBookServlet": {
+        "authentication": 0.3690049212555107,
+        "library": 0.01069688770083927,
+        "mathematics": 0.12934994216712506,
+        "expenses": 0.411464353111333,
+        "platform-operations": 0.07948389576519185
+      },
+      "com.coveros.training.library.LibraryRegisterBorrowerServlet": {
+        "authentication": 0.0800966873459188,
+        "library": 0.30144144801517736,
+        "mathematics": 0.168078534349181,
+        "expenses": 0.018815038920222564,
+        "platform-operations": 0.4315682913695003
+      },
+      "com.coveros.training.library.LibraryUtils": {
+        "authentication": 0.08013387679972128,
+        "library": 0.019194116297750634,
+        "mathematics": 0.18215652528917917,
+        "expenses": 0.3255943026225355,
+        "platform-operations": 0.39292117899081336
+      },
+      "com.coveros.training.library.domainobjects.Book": {
+        "authentication": 0.06670444012509866,
+        "library": 0.19885669537114178,
+        "mathematics": 0.018169321649588996,
+        "expenses": 0.2645731348255325,
+        "platform-operations": 0.4516964080286381
+      },
+      "com.coveros.training.library.domainobjects.Borrower": {
+        "authentication": 0.18659982647934353,
+        "library": 0.2274715371264216,
+        "mathematics": 0.19056296036228232,
+        "expenses": 0.21749166537227746,
+        "platform-operations": 0.17787401065967512
+      },
+      "com.coveros.training.library.domainobjects.LibraryActionResults": {
+        "authentication": 0.2659814394192875,
+        "library": 0.1268797534451822,
+        "mathematics": 0.37177608309671056,
+        "expenses": 0.17795082828921285,
+        "platform-operations": 0.05741189574960692
+      },
+      "com.coveros.training.library.domainobjects.Loan": {
+        "authentication": 0.1844383851907779,
+        "library": 0.3602769236938697,
+        "mathematics": 0.052526733832507166,
+        "expenses": 0.240917859546397,
+        "platform-operations": 0.16184009773644825
+      },
+      "com.coveros.training.mathematics.AckServlet": {
+        "authentication": 0.20728603989038857,
+        "library": 0.05791313904163202,
+        "mathematics": 0.3864371303365709,
+        "expenses": 0.10432554445859192,
+        "platform-operations": 0.2440381462728167
+      },
+      "com.coveros.training.mathematics.Ackermann": {
+        "authentication": 0.35182241410750054,
+        "library": 0.015114728296102624,
+        "mathematics": 0.4676516163667443,
+        "expenses": 0.11781966671223265,
+        "platform-operations": 0.047591574517419834
+      },
+      "com.coveros.training.mathematics.AckermannIterative": {
+        "authentication": 0.023401624840426776,
+        "library": 0.1123940713074412,
+        "mathematics": 0.06685965997340136,
+        "expenses": 0.4428922916305282,
+        "platform-operations": 0.35445235224820254
+      },
+      "com.coveros.training.mathematics.Calculator": {
+        "authentication": 0.2739999519756946,
+        "library": 0.2602546890277859,
+        "mathematics": 0.2770810989803886,
+        "expenses": 0.06476870099879435,
+        "platform-operations": 0.12389555901733652
+      },
+      "com.coveros.training.mathematics.FibServlet": {
+        "authentication": 0.08427090312642062,
+        "library": 0.1986759454401475,
+        "mathematics": 0.20974044318438095,
+        "expenses": 0.2688970409655744,
+        "platform-operations": 0.23841566728347655
+      },
+      "com.coveros.training.mathematics.Fibonacci": {
+        "authentication": 0.20592326451269094,
+        "library": 0.33946170093486117,
+        "mathematics": 0.4222557624439502,
+        "expenses": 0.0038717806086740556,
+        "platform-operations": 0.028487491499823686
+      },
+      "com.coveros.training.mathematics.FibonacciIterative": {
+        "authentication": 0.2579839206973544,
+        "library": 0.07017249894696863,
+        "mathematics": 0.45683599002592307,
+        "expenses": 0.1520318413199588,
+        "platform-operations": 0.0629757490097951
+      },
+      "com.coveros.training.mathematics.FunctionalField": {
+        "authentication": 0.11249070680817477,
+        "library": 0.14329031659445635,
+        "mathematics": 0.13451944015094608,
+        "expenses": 0.32228199938302204,
+        "platform-operations": 0.28741753706340073
+      },
+      "com.coveros.training.mathematics.MathServlet": {
+        "authentication": 0.10209805247501627,
+        "library": 0.21154925390334597,
+        "mathematics": 0.07003189908126344,
+        "expenses": 0.298839175152082,
+        "platform-operations": 0.3174816193882923
+      },
+      "com.coveros.training.mathematics.TailRecursive": {
+        "authentication": 0.3160365129231329,
+        "library": 0.18805035179744323,
+        "mathematics": 0.22176734222641176,
+        "expenses": 0.25193237505996774,
+        "platform-operations": 0.02221341799304433
+      },
+      "com.coveros.training.persistence.DbServlet": {
+        "authentication": 0.20686220787325607,
+        "library": 0.2598367226054069,
+        "mathematics": 0.08968216882007127,
+        "expenses": 0.04641191786932599,
+        "platform-operations": 0.39720698283193984
+      },
+      "com.coveros.training.persistence.EmptyDataSource": {
+        "authentication": 0.1352762264848766,
+        "library": 0.19180721711396378,
+        "mathematics": 0.34040355968317865,
+        "expenses": 0.22553563806366356,
+        "platform-operations": 0.1069773586543174
+      },
+      "com.coveros.training.persistence.IPersistenceLayer": {
+        "authentication": 0.4550651230256083,
+        "library": 0.17222548493085335,
+        "mathematics": 0.008816602199858208,
+        "expenses": 0.31708622614358317,
+        "platform-operations": 0.04680656370009685
+      },
+      "com.coveros.training.persistence.NotImplementedException": {
+        "authentication": 0.13380959324240485,
+        "library": 0.3676812228914284,
+        "mathematics": 0.2941810220972586,
+        "expenses": 0.0068767912551546545,
+        "platform-operations": 0.1974513705137534
+      },
+      "com.coveros.training.persistence.ParameterObject": {
+        "authentication": 0.2323714456857615,
+        "library": 0.2749153133858802,
+        "mathematics": 0.1178321187341719,
+        "expenses": 0.3331289928701238,
+        "platform-operations": 0.04175212932406254
+      },
+      "com.coveros.training.persistence.PersistenceLayer": {
+        "authentication": 0.11730685536227735,
+        "library": 0.15383342630967026,
+        "mathematics": 0.3858274148001911,
+        "expenses": 0.03157846249396036,
+        "platform-operations": 0.3114538410339009
+      },
+      "com.coveros.training.persistence.SqlData": {
+        "authentication": 0.08107874090668159,
+        "library": 0.2409076031832913,
+        "mathematics": 0.16513439232139798,
+        "expenses": 0.19524755571949592,
+        "platform-operations": 0.31763170786913325
+      },
+      "com.coveros.training.persistence.SqlRuntimeException": {
+        "authentication": 0.25175998037977126,
+        "library": 0.07757799993000172,
+        "mathematics": 0.07760388672714913,
+        "expenses": 0.05130934984414322,
+        "platform-operations": 0.5417487831189346
+      },
+      "com.coveros.training.tomcat.WebAppListener": {
+        "authentication": 0.21530440228736522,
+        "library": 0.32234567241972906,
+        "mathematics": 0.23265693960450287,
+        "expenses": 0.008286061173950861,
+        "platform-operations": 0.221406924514452
+      }
+    }
+  }
+]

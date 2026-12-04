@@ -1,0 +1,10 @@
+{
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "usage": {
+    "calls": 1109,
+    "completion_tokens": 400913,
+    "prompt_tokens": 683738,
+    "seconds": 3693.876763925451
+  }
+}

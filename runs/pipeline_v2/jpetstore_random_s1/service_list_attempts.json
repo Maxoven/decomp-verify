@@ -1,0 +1,206 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "web": "Session-scoped Stripes action beans and shared action infrastructure that render the storefront, manage user session state, and orchestrate calls to the backend services.",
+      "catalog": "Manages categories, products, items, search, and inventory quantities, providing catalog browsing, item lookup, and stock checks.",
+      "account": "Manages user accounts, authentication credentials, profiles, and banner preferences.",
+      "orders": "Manages shopping cart state, order creation and retrieval, line items, and order ID sequencing, coordinating checkout with catalog inventory updates."
+    },
+    "p_list": 0.42371686846861634,
+    "mean_fit": 0.4065855793302122,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+        "service": "web",
+        "p": 0.29994219921403564
+      },
+      "org.mybatis.jpetstore.web.actions.CartActionBean": {
+        "service": "web",
+        "p": 0.3116136784318168
+      },
+      "org.mybatis.jpetstore.mapper.SequenceMapper": {
+        "service": "web",
+        "p": 0.32084865435253485
+      },
+      "org.mybatis.jpetstore.mapper.ItemMapper": {
+        "service": "web",
+        "p": 0.32755403822443063
+      },
+      "org.mybatis.jpetstore.mapper.LineItemMapper": {
+        "service": "account",
+        "p": 0.33687219346565483
+      },
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+        "service": "catalog",
+        "p": 0.3514375295064651
+      },
+      "org.mybatis.jpetstore.service.AccountService": {
+        "service": "catalog",
+        "p": 0.3536667285100474
+      },
+      "org.mybatis.jpetstore.mapper.AccountMapper": {
+        "service": "account",
+        "p": 0.37025661330604026
+      }
+    },
+    "ranking": {
+      "org.mybatis.jpetstore.domain.Account": {
+        "web": 0.38893286766327295,
+        "catalog": 0.12988743724540217,
+        "account": 0.2522877620082543,
+        "orders": 0.2288919330830706
+      },
+      "org.mybatis.jpetstore.domain.Cart": {
+        "web": 0.4170132603527387,
+        "catalog": 0.5047753887080956,
+        "account": 0.06006923691867673,
+        "orders": 0.01814211402048895
+      },
+      "org.mybatis.jpetstore.domain.CartItem": {
+        "web": 0.41111593128801927,
+        "catalog": 0.21287971406839912,
+        "account": 0.37496837875657324,
+        "orders": 0.0010359758870084324
+      },
+      "org.mybatis.jpetstore.domain.Category": {
+        "web": 0.1902583414688744,
+        "catalog": 0.30822397134682444,
+        "account": 0.0977215364140746,
+        "orders": 0.40379615077022657
+      },
+      "org.mybatis.jpetstore.domain.Item": {
+        "web": 0.601402378757822,
+        "catalog": 0.02040861856180928,
+        "account": 0.016976631659282836,
+        "orders": 0.36121237102108594
+      },
+      "org.mybatis.jpetstore.domain.LineItem": {
+        "web": 0.47938535241174124,
+        "catalog": 0.19458434863441634,
+        "account": 0.11056239286553159,
+        "orders": 0.2154679060883108
+      },
+      "org.mybatis.jpetstore.domain.Order": {
+        "web": 0.024518740960908777,
+        "catalog": 0.18717124533469187,
+        "account": 0.36970251257309816,
+        "orders": 0.41860750113130124
+      },
+      "org.mybatis.jpetstore.domain.Product": {
+        "web": 0.20404202748433206,
+        "catalog": 0.20210047115628785,
+        "account": 0.191520826021204,
+        "orders": 0.40233667533817613
+      },
+      "org.mybatis.jpetstore.domain.Sequence": {
+        "web": 0.16992963119464924,
+        "catalog": 0.012601689216226234,
+        "account": 0.491160615489731,
+        "orders": 0.32630806409939356
+      },
+      "org.mybatis.jpetstore.mapper.AccountMapper": {
+        "web": 0.23960033664844774,
+        "catalog": 0.06935014011381774,
+        "account": 0.37025661330604026,
+        "orders": 0.32079290993169424
+      },
+      "org.mybatis.jpetstore.mapper.CategoryMapper": {
+        "web": 0.06408972029007162,
+        "catalog": 0.1763780986737635,
+        "account": 0.38249440757142256,
+        "orders": 0.3770377734647424
+      },
+      "org.mybatis.jpetstore.mapper.ItemMapper": {
+        "web": 0.32755403822443063,
+        "catalog": 0.1476472234641376,
+        "account": 0.2903350699149732,
+        "orders": 0.2344636683964586
+      },
+      "org.mybatis.jpetstore.mapper.LineItemMapper": {
+        "web": 0.11580605978285424,
+        "catalog": 0.224299464979277,
+        "account": 0.33687219346565483,
+        "orders": 0.3230222817722139
+      },
+      "org.mybatis.jpetstore.mapper.OrderMapper": {
+        "web": 0.3684029941868947,
+        "catalog": 0.42944219966051905,
+        "account": 0.025172821748344135,
+        "orders": 0.17698198440424218
+      },
+      "org.mybatis.jpetstore.mapper.ProductMapper": {
+        "web": 0.4124097129851891,
+        "catalog": 0.21427916675835457,
+        "account": 0.08947774403170936,
+        "orders": 0.283833376224747
+      },
+      "org.mybatis.jpetstore.mapper.SequenceMapper": {
+        "web": 0.32084865435253485,
+        "catalog": 0.307816961386021,
+        "account": 0.17100425259325533,
+        "orders": 0.20033013166818892
+      },
+      "org.mybatis.jpetstore.service.AccountService": {
+        "web": 0.23099137874134087,
+        "catalog": 0.3536667285100474,
+        "account": 0.2366758736986647,
+        "orders": 0.17866601904994694
+      },
+      "org.mybatis.jpetstore.service.CatalogService": {
+        "web": 0.3867616110968139,
+        "catalog": 0.023358408060161345,
+        "account": 0.034346410826640666,
+        "orders": 0.555533570016384
+      },
+      "org.mybatis.jpetstore.service.OrderService": {
+        "web": 0.45936475127910925,
+        "catalog": 0.2771471735801208,
+        "account": 0.1838975600780871,
+        "orders": 0.07959051506268278
+      },
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+        "web": 0.1797267867127496,
+        "catalog": 0.3514375295064651,
+        "account": 0.2757328078225267,
+        "orders": 0.19310287595825854
+      },
+      "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+        "web": 0.3362207806484843,
+        "catalog": 0.09073970327616739,
+        "account": 0.2007936326108528,
+        "orders": 0.3722458834644955
+      },
+      "org.mybatis.jpetstore.web.actions.CartActionBean": {
+        "web": 0.3116136784318168,
+        "catalog": 0.24761684597670605,
+        "account": 0.14522658827175963,
+        "orders": 0.29554288731971756
+      },
+      "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+        "web": 0.37285888237856246,
+        "catalog": 0.002224076675004621,
+        "account": 0.3052845510316429,
+        "orders": 0.31963248991478993
+      },
+      "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+        "web": 0.29994219921403564,
+        "catalog": 0.2506356800875789,
+        "account": 0.2738668398784109,
+        "orders": 0.1755552808199746
+      }
+    }
+  },
+  {
+    "attempt": 2,
+    "services": {},
+    "p_list": 0.0,
+    "error": "no services returned"
+  },
+  {
+    "attempt": 3,
+    "services": {},
+    "p_list": 0.0,
+    "error": "no services returned"
+  }
+]

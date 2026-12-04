@@ -1,0 +1,9 @@
+{
+ "tag": "assign",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"assignments\":{\"org.springframework.samples.petclinic.PetClinicApplication\":\"customers\",\"org.springframework.samples.petclinic.PetClinicRuntimeHints\":\"customers\",\"org.springframework.samples.petclinic.model.BaseEntity\":\"customers\",\"org.springframework.samples.petclinic.model.NamedEntity\":\"customers\",\"org.springframework.samples.petclinic.model.Person\":\"customers\",\"org.springframework.samples.petclinic.owner.Owner\":\"customers\",\"org.springframework.samples.petclinic.owner.OwnerController\":\"customers\",\"org.springframework.samples.petclinic.owner.OwnerRepository\":\"customers\",\"org.springframework.samples.petclinic.owner.Pet\":\"customers\",\"org.springframework.samples.petclinic.owner.PetController\":\"customers\",\"org.springframework.samples.petclinic.owner.PetType\":\"customers\",\"org.springframework.samples.petclinic.owner.PetTypeFormatter\":\"customers\",\"org.springframework.samples.petclinic.owner.PetValidator\":\"customers\",\"org.springframework.samples.petclinic.system.CrashController\":\"customers\",\"org.springframework.samples.petclinic.system.WelcomeController\":\"customers\",\"org.springframework.samples.petclinic.system.CacheConfiguration\":\"vets\",\"org.springframework.samples.petclinic.vet.Specialty\":\"vets\",\"org.springframework.samples.petclinic.vet.Vet\":\"vets\",\"org.springframework.samples.petclinic.vet.VetController\":\"vets\",\"org.springframework.samples.petclinic.vet.VetRepository\":\"vets\",\"org.springframework.samples.petclinic.vet.Vets\":\"vets\",\"org.springframework.samples.petclinic.owner.Visit\":\"visits\",\"org.springframework.samples.petclinic.owner.VisitController\":\"visits\"}}",
+ "prompt_tokens": 5106,
+ "completion_tokens": 3145,
+ "seconds": 17.346368708007503
+}

@@ -1,0 +1,9 @@
+{
+ "tag": "assign-missing",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"assignments\":{\"io.gulimall.service.coupon.impl.CouponHistoryServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.CouponServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.CouponSpuCategoryRelationServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.CouponSpuRelationServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.HomeAdvServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.HomeSubjectServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.HomeSubjectSpuServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.MemberPriceServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SeckillPromotionServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SeckillSessionServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SeckillSkuNoticeServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SeckillSkuRelationServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SkuFullReductionServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SkuLadderServiceImpl\":\"gulimall-coupon\",\"io.gulimall.service.coupon.impl.SpuBoundsServiceImpl\":\"gulimall-coupon\"}}",
+ "prompt_tokens": 3434,
+ "completion_tokens": 434,
+ "seconds": 2.3531446660053916
+}

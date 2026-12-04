@@ -1,0 +1,368 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "catalog": "Manages product catalog items, including SKU, description, price, inventory, and lead time.",
+      "dealer": "Manages dealer master data such as names, contacts, addresses, email, and phone details.",
+      "sales": "Manages quotes and their conversion into orders, including quote items, pricing and discounts, order lifecycle, statuses, and order events.",
+      "fulfillment": "Manages shipments and deliveries, including shipment records, delivery addresses, shipment events, and delivery aggregation using order and quote references."
+    },
+    "p_list": 0.5,
+    "mean_fit": 0.8910377358490567,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "smpl.ordering.AppInsightsFilter": {
+        "service": "catalog",
+        "p": 0.25
+      },
+      "smpl.ordering.models.PhoneInfo": {
+        "service": "catalog",
+        "p": 0.25
+      },
+      "smpl.ordering.repositories.RepositoryFactory": {
+        "service": "catalog",
+        "p": 0.25
+      },
+      "smpl.ordering.PropertyHelper": {
+        "service": "sales",
+        "p": 0.35
+      },
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+        "service": "sales",
+        "p": 0.75
+      },
+      "smpl.ordering.controllers.PingController": {
+        "service": "sales",
+        "p": 0.78
+      },
+      "smpl.ordering.ConflictingRequestException": {
+        "service": "sales",
+        "p": 0.8
+      },
+      "smpl.ordering.PostgresqlProperties": {
+        "service": "sales",
+        "p": 0.8
+      }
+    },
+    "ranking": {
+      "smpl.ordering.AppInsightsFilter": {
+        "catalog": 0.25,
+        "dealer": 0.25,
+        "sales": 0.25,
+        "fulfillment": 0.25
+      },
+      "smpl.ordering.BadRequestException": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.85,
+        "fulfillment": 0.05
+      },
+      "smpl.ordering.ConflictingRequestException": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.8,
+        "fulfillment": 0.1
+      },
+      "smpl.ordering.MongoDBProperties": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.85,
+        "fulfillment": 0.05
+      },
+      "smpl.ordering.OrderingConfiguration": {
+        "catalog": 0.02,
+        "dealer": 0.01,
+        "sales": 0.92,
+        "fulfillment": 0.05
+      },
+      "smpl.ordering.OrderingInitializer": {
+        "catalog": 0.03,
+        "dealer": 0.03,
+        "sales": 0.86,
+        "fulfillment": 0.08
+      },
+      "smpl.ordering.OrderingServiceProperties": {
+        "catalog": 0.02,
+        "dealer": 0.02,
+        "sales": 0.91,
+        "fulfillment": 0.05
+      },
+      "smpl.ordering.PostgresqlProperties": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.8,
+        "fulfillment": 0.1
+      },
+      "smpl.ordering.PropertyHelper": {
+        "catalog": 0.25,
+        "dealer": 0.2,
+        "sales": 0.35,
+        "fulfillment": 0.2
+      },
+      "smpl.ordering.SimpleCORSFilter": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.8,
+        "fulfillment": 0.1
+      },
+      "smpl.ordering.TestPath": {
+        "catalog": 0.05,
+        "dealer": 0.05,
+        "sales": 0.8,
+        "fulfillment": 0.1
+      },
+      "smpl.ordering.Utility": {
+        "catalog": 0.03,
+        "dealer": 0.02,
+        "sales": 0.9,
+        "fulfillment": 0.05
+      },
+      "smpl.ordering.controllers.CatalogController": {
+        "catalog": 1.0,
+        "dealer": 0.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.controllers.DealerController": {
+        "catalog": 0.0,
+        "dealer": 1.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.controllers.OrderController": {
+        "catalog": 0.001,
+        "dealer": 0.004,
+        "sales": 0.985,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.controllers.PingController": {
+        "catalog": 0.04,
+        "dealer": 0.04,
+        "sales": 0.78,
+        "fulfillment": 0.14
+      },
+      "smpl.ordering.controllers.QuoteController": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.98,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.controllers.ShipmentController": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 0.01,
+        "fulfillment": 0.99
+      },
+      "smpl.ordering.models.CatalogItem": {
+        "catalog": 1.0,
+        "dealer": 0.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.models.DealerInfo": {
+        "catalog": 0.0,
+        "dealer": 0.97,
+        "sales": 0.02,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.models.Delivery": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.05,
+        "fulfillment": 0.94
+      },
+      "smpl.ordering.models.DeliveryAddress": {
+        "catalog": 0.005,
+        "dealer": 0.025,
+        "sales": 0.05,
+        "fulfillment": 0.92
+      },
+      "smpl.ordering.models.Order": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 1.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.models.OrderEventInfo": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 1.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.models.OrderStatus": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.97,
+        "fulfillment": 0.02
+      },
+      "smpl.ordering.models.OrderUpdateInfo": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.98,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.models.PhoneInfo": {
+        "catalog": 0.25,
+        "dealer": 0.25,
+        "sales": 0.25,
+        "fulfillment": 0.25
+      },
+      "smpl.ordering.models.Quote": {
+        "catalog": 0.0,
+        "dealer": 0.01,
+        "sales": 0.96,
+        "fulfillment": 0.03
+      },
+      "smpl.ordering.models.QuoteItemInfo": {
+        "catalog": 0.05,
+        "dealer": 0.005,
+        "sales": 0.93,
+        "fulfillment": 0.015
+      },
+      "smpl.ordering.models.ShipmentEventInfo": {
+        "catalog": 0.01,
+        "dealer": 0.01,
+        "sales": 0.08,
+        "fulfillment": 0.9
+      },
+      "smpl.ordering.models.ShipmentRecord": {
+        "catalog": 0.001,
+        "dealer": 0.009,
+        "sales": 0.02,
+        "fulfillment": 0.97
+      },
+      "smpl.ordering.repositories.CatalogItemsRepository": {
+        "catalog": 1.0,
+        "dealer": 0.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.DealersRepository": {
+        "catalog": 0.0,
+        "dealer": 1.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.OrderRepository": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.96,
+        "fulfillment": 0.03
+      },
+      "smpl.ordering.repositories.QuoteRepository": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 1.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.RepositoryFactory": {
+        "catalog": 0.25,
+        "dealer": 0.25,
+        "sales": 0.25,
+        "fulfillment": 0.25
+      },
+      "smpl.ordering.repositories.ShipmentRepository": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 0.02,
+        "fulfillment": 0.98
+      },
+      "smpl.ordering.repositories.mock.MockCatalogItemsRepository": {
+        "catalog": 1.0,
+        "dealer": 0.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mock.MockDealersRepository": {
+        "catalog": 0.0,
+        "dealer": 1.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mock.MockOrderRepository": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 1.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mock.MockQuoteRepository": {
+        "catalog": 0.01,
+        "dealer": 0.04,
+        "sales": 0.94,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.repositories.mock.MockShipmentRepository": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.04,
+        "fulfillment": 0.95
+      },
+      "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository": {
+        "catalog": 1.0,
+        "dealer": 0.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mongodb.MongoDealersRepository": {
+        "catalog": 0.005,
+        "dealer": 0.98,
+        "sales": 0.01,
+        "fulfillment": 0.005
+      },
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+        "catalog": 0.08,
+        "dealer": 0.07,
+        "sales": 0.75,
+        "fulfillment": 0.1
+      },
+      "smpl.ordering.repositories.mongodb.MongoOrderRepository": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 1.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mongodb.MongoQuoteRepository": {
+        "catalog": 0.0,
+        "dealer": 0.05,
+        "sales": 0.95,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mongodb.MongoShipmentRepository": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 0.03,
+        "fulfillment": 0.97
+      },
+      "smpl.ordering.repositories.mongodb.models.CatalogItem": {
+        "catalog": 0.97,
+        "dealer": 0.01,
+        "sales": 0.01,
+        "fulfillment": 0.01
+      },
+      "smpl.ordering.repositories.mongodb.models.Dealer": {
+        "catalog": 0.0,
+        "dealer": 1.0,
+        "sales": 0.0,
+        "fulfillment": 0.0
+      },
+      "smpl.ordering.repositories.mongodb.models.OrderDetails": {
+        "catalog": 0.0,
+        "dealer": 0.0,
+        "sales": 0.97,
+        "fulfillment": 0.03
+      },
+      "smpl.ordering.repositories.mongodb.models.QuoteDetails": {
+        "catalog": 0.005,
+        "dealer": 0.005,
+        "sales": 0.97,
+        "fulfillment": 0.02
+      },
+      "smpl.ordering.repositories.mongodb.models.ShipmentDetails": {
+        "catalog": 0.0,
+        "dealer": 0.01,
+        "sales": 0.02,
+        "fulfillment": 0.97
+      }
+    }
+  }
+]

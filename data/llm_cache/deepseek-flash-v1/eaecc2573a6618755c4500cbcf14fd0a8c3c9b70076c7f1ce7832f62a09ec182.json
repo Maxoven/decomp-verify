@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"services\":[{\"name\":\"pet-owner-care\",\"description\":\"Owns the pet-owner care capability: owner profiles, pet registration and management, pet type reference handling, and visit recording for pets, including related web flows and persistence.\"},{\"name\":\"veterinarian-directory\",\"description\":\"Owns veterinarian and specialty data, vet listing and pagination, and vet-specific caching concerns.\"},{\"name\":\"application-shell\",\"description\":\"Provides application bootstrap, runtime hints, and generic user-facing entry points such as welcome and exception-demo pages; it owns no core pet-care or veterinarian domain data.\"}]}",
+ "prompt_tokens": 5282,
+ "completion_tokens": 2425,
+ "seconds": 15.409502541006077
+}

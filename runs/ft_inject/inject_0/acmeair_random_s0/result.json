@@ -1,0 +1,179 @@
+{
+  "app": "acmeair",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.0,
+  "injected": {},
+  "seconds_total": 0.0006003750022500753,
+  "service_list_attempts": [],
+  "history": [
+    {
+      "round": 1,
+      "checked": 31,
+      "rejected": 4,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "AuthService",
+        "description": "The AuthService microservice.",
+        "classes": [
+          "com.acmeair.loader.SessionLoader",
+          "com.acmeair.mongo.services.AuthServiceImpl",
+          "com.acmeair.service.AuthService",
+          "com.acmeair.service.KeyGenerator",
+          "com.acmeair.web.LoginREST",
+          "com.acmeair.web.RESTCookieSessionFilter"
+        ]
+      },
+      {
+        "name": "BookingService",
+        "description": "The BookingService microservice.",
+        "classes": [
+          "com.acmeair.config.AcmeAirConfiguration",
+          "com.acmeair.config.LoaderREST",
+          "com.acmeair.loader.BookingLoader",
+          "com.acmeair.loader.Loader",
+          "com.acmeair.mongo.services.BookingServiceImpl",
+          "com.acmeair.service.BookingService",
+          "com.acmeair.util.ServiceRegister",
+          "com.acmeair.util.Util",
+          "com.acmeair.web.AcmeAirApp",
+          "com.acmeair.web.BookingsREST"
+        ]
+      },
+      {
+        "name": "CustomerService",
+        "description": "The CustomerService microservice.",
+        "classes": [
+          "com.acmeair.AcmeAirConstants",
+          "com.acmeair.loader.CustomerLoader",
+          "com.acmeair.mongo.ConnectionManager",
+          "com.acmeair.mongo.MongoConstants",
+          "com.acmeair.mongo.services.CustomerServiceImpl",
+          "com.acmeair.service.CustomerService",
+          "com.acmeair.web.CustomerREST",
+          "com.acmeair.web.dto.AddressInfo",
+          "com.acmeair.web.dto.CustomerInfo"
+        ]
+      },
+      {
+        "name": "FlightService",
+        "description": "The FlightService microservice.",
+        "classes": [
+          "com.acmeair.AirportCodeMapping",
+          "com.acmeair.loader.FlightLoader",
+          "com.acmeair.mongo.services.FlightServiceImpl",
+          "com.acmeair.service.FlightService",
+          "com.acmeair.web.DateParam",
+          "com.acmeair.web.FlightsREST"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "AuthService",
+        "description": "The AuthService microservice.",
+        "classes": [
+          "com.acmeair.loader.SessionLoader",
+          "com.acmeair.mongo.services.AuthServiceImpl",
+          "com.acmeair.service.AuthService",
+          "com.acmeair.service.KeyGenerator",
+          "com.acmeair.web.LoginREST",
+          "com.acmeair.web.RESTCookieSessionFilter"
+        ]
+      },
+      {
+        "name": "BookingService",
+        "description": "The BookingService microservice.",
+        "classes": [
+          "com.acmeair.config.AcmeAirConfiguration",
+          "com.acmeair.config.LoaderREST",
+          "com.acmeair.loader.BookingLoader",
+          "com.acmeair.loader.Loader",
+          "com.acmeair.mongo.services.BookingServiceImpl",
+          "com.acmeair.service.BookingService",
+          "com.acmeair.util.ServiceRegister",
+          "com.acmeair.util.Util",
+          "com.acmeair.web.AcmeAirApp",
+          "com.acmeair.web.BookingsREST"
+        ]
+      },
+      {
+        "name": "CustomerService",
+        "description": "The CustomerService microservice.",
+        "classes": [
+          "com.acmeair.AcmeAirConstants",
+          "com.acmeair.loader.CustomerLoader",
+          "com.acmeair.mongo.ConnectionManager",
+          "com.acmeair.mongo.MongoConstants",
+          "com.acmeair.mongo.services.CustomerServiceImpl",
+          "com.acmeair.service.CustomerService",
+          "com.acmeair.web.CustomerREST",
+          "com.acmeair.web.dto.AddressInfo",
+          "com.acmeair.web.dto.CustomerInfo"
+        ]
+      },
+      {
+        "name": "FlightService",
+        "description": "The FlightService microservice.",
+        "classes": [
+          "com.acmeair.AirportCodeMapping",
+          "com.acmeair.loader.FlightLoader",
+          "com.acmeair.mongo.services.FlightServiceImpl",
+          "com.acmeair.service.FlightService",
+          "com.acmeair.web.DateParam",
+          "com.acmeair.web.FlightsREST"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 3206,
+      "completion_tokens": 9050,
+      "seconds": 44.80013020802289
+    },
+    "verifier": {
+      "decisions": 35
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 92.3076923076923,
+    "mojofm_unique_only": 100.0,
+    "c2c_50": 50.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 1.0,
+    "assignment_macro_f1": 0.7035469107551487,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 92.3076923076923,
+    "mojofm_unique_only": 100.0,
+    "c2c_50": 50.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 1.0,
+    "assignment_macro_f1": 0.7035469107551487,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

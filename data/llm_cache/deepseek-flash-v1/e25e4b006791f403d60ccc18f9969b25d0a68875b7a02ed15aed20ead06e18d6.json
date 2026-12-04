@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"services\":[{\"name\":\"authentication\",\"description\":\"Handles user registration, login, credential validation, and password-strength results.\"},{\"name\":\"library\",\"description\":\"Manages books, borrowers, loans, availability, registration, and lending workflows.\"},{\"name\":\"mathematics\",\"description\":\"Provides computational endpoints and algorithms for arithmetic, Fibonacci, Ackermann, and generic set calculations.\"},{\"name\":\"expenses\",\"description\":\"Calculates dinner and alcohol expense results from dinner price inputs.\"},{\"name\":\"platform-operations\",\"description\":\"Provides cross-cutting operational support such as database migration/admin endpoints, application lifecycle hooks, validation, and web-forwarding utilities; business data access remains owned by the relevant business service.\"}]}",
+ "prompt_tokens": 12790,
+ "completion_tokens": 3939,
+ "seconds": 23.34383566697943
+}

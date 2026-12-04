@@ -1,0 +1,23 @@
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.PetClinicApplication", "service": "clinic-web", "p_yes": 0.75, "seconds": 3.422136999986833, "raw": {"reply": "{\"probability_yes\": 0.75}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.PetClinicRuntimeHints", "service": "clinic-web", "p_yes": 0.82, "seconds": 3.0435161660134327, "raw": {"reply": "{\"probability_yes\": 0.82}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.model.BaseEntity", "service": "customers", "p_yes": 0.9, "seconds": 2.251905583019834, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.model.NamedEntity", "service": "customers", "p_yes": 0.5, "seconds": 5.451356457982911, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.model.Person", "service": "customers", "p_yes": 0.86, "seconds": 3.1135994590003975, "raw": {"reply": "{\"probability_yes\": 0.86}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.Owner", "service": "customers", "p_yes": 0.98, "seconds": 1.2805420419899747, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.OwnerController", "service": "clinic-web", "p_yes": 0.5, "seconds": 3.4076758340233937, "raw": {"reply": "{\"probability"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.OwnerRepository", "service": "customers", "p_yes": 0.99, "seconds": 2.2983929999754764, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.Pet", "service": "customers", "p_yes": 0.99, "seconds": 1.2520784579974134, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.PetController", "service": "clinic-web", "p_yes": 0.96, "seconds": 1.546455458010314, "raw": {"reply": "{\"probability_yes\": 0.96}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.PetType", "service": "customers", "p_yes": 0.98, "seconds": 0.9854479579953477, "raw": {"reply": "{\"probability_yes\": 0.98}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.PetTypeFormatter", "service": "clinic-web", "p_yes": 0.9, "seconds": 2.2677056249813177, "raw": {"reply": "{\"probability_yes\": 0.9}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.PetValidator", "service": "clinic-web", "p_yes": 0.91, "seconds": 2.391949165990809, "raw": {"reply": "{\"probability_yes\": 0.91}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.Visit", "service": "customers", "p_yes": 0.99, "seconds": 1.2511169589997735, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.owner.VisitController", "service": "clinic-web", "p_yes": 0.92, "seconds": 2.105128541996237, "raw": {"reply": "{\"probability_yes\": 0.92}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.system.CacheConfiguration", "service": "vets", "p_yes": 0.85, "seconds": 1.83483329199953, "raw": {"reply": "{\"probability_yes\":0.85}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.system.CrashController", "service": "clinic-web", "p_yes": 0.96, "seconds": 1.303084500017576, "raw": {"reply": "{\"probability_yes\": 0.96}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.system.WelcomeController", "service": "clinic-web", "p_yes": 1.0, "seconds": 1.4695504999835975, "raw": {"reply": "{\"probability_yes\": 1}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.vet.Specialty", "service": "vets", "p_yes": 1.0, "seconds": 1.2023065419925842, "raw": {"reply": "{\"probability_yes\": 1.0}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.vet.Vet", "service": "vets", "p_yes": 0.99, "seconds": 0.9456936659989879, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.vet.VetController", "service": "clinic-web", "p_yes": 0.5, "seconds": 3.4800447919988073, "raw": {"reply": ""}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.vet.VetRepository", "service": "vets", "p_yes": 0.99, "seconds": 1.1867498750216328, "raw": {"reply": "{\"probability_yes\": 0.99}"}}
+{"round": 1, "fqcn": "org.springframework.samples.petclinic.vet.Vets", "service": "vets", "p_yes": 0.95, "seconds": 1.3366694999858737, "raw": {"reply": "{\"probability_yes\": 0.95}"}}

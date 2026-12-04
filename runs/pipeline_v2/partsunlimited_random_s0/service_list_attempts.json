@@ -1,0 +1,314 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "catalog": "Owns product catalog data, including SKU-based item details, pricing, inventory, lead time, and catalog CRUD. It is independent of sales and fulfillment workflows.",
+      "sales": "Owns dealer, quote, and order management, including dealer records, quote creation and updates, order lifecycle, order events, and status transitions. Keeping these capabilities together avoids chatty calls between quote, order, and dealer workflows.",
+      "fulfillment": "Owns shipment records and delivery aggregation, including shipment events, delivery addresses, contact details, and delivery views. It consumes order and quote information from the sales service when building deliveries."
+    },
+    "p_list": 0.8789772014701512,
+    "mean_fit": 0.5214689381499894,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "smpl.ordering.models.OrderUpdateInfo": {
+        "service": "sales",
+        "p": 0.3494198740501769
+      },
+      "smpl.ordering.models.QuoteItemInfo": {
+        "service": "fulfillment",
+        "p": 0.3501506924222802
+      },
+      "smpl.ordering.repositories.DealersRepository": {
+        "service": "fulfillment",
+        "p": 0.36437873150155237
+      },
+      "smpl.ordering.OrderingInitializer": {
+        "service": "catalog",
+        "p": 0.3646471145303532
+      },
+      "smpl.ordering.repositories.mongodb.models.CatalogItem": {
+        "service": "fulfillment",
+        "p": 0.36910444572176765
+      },
+      "smpl.ordering.repositories.mock.MockOrderRepository": {
+        "service": "catalog",
+        "p": 0.3853435773213045
+      },
+      "smpl.ordering.models.PhoneInfo": {
+        "service": "sales",
+        "p": 0.39082934797239377
+      },
+      "smpl.ordering.models.DeliveryAddress": {
+        "service": "sales",
+        "p": 0.41810157307535384
+      }
+    },
+    "ranking": {
+      "smpl.ordering.AppInsightsFilter": {
+        "catalog": 0.3531950205298617,
+        "sales": 0.21743767586566026,
+        "fulfillment": 0.42936730360447806
+      },
+      "smpl.ordering.BadRequestException": {
+        "catalog": 0.2713953096672355,
+        "sales": 0.5253181711802695,
+        "fulfillment": 0.203286519152495
+      },
+      "smpl.ordering.ConflictingRequestException": {
+        "catalog": 0.24216194353477294,
+        "sales": 0.29642012441038473,
+        "fulfillment": 0.4614179320548423
+      },
+      "smpl.ordering.MongoDBProperties": {
+        "catalog": 0.3272238848693928,
+        "sales": 0.18273524152478507,
+        "fulfillment": 0.4900408736058221
+      },
+      "smpl.ordering.OrderingConfiguration": {
+        "catalog": 0.3476675413793715,
+        "sales": 0.14084296670192395,
+        "fulfillment": 0.5114894919187045
+      },
+      "smpl.ordering.OrderingInitializer": {
+        "catalog": 0.3646471145303532,
+        "sales": 0.3006183796123012,
+        "fulfillment": 0.33473450585734565
+      },
+      "smpl.ordering.OrderingServiceProperties": {
+        "catalog": 0.15996737854660426,
+        "sales": 0.3764313600426356,
+        "fulfillment": 0.4636012614107602
+      },
+      "smpl.ordering.PostgresqlProperties": {
+        "catalog": 0.544214490730902,
+        "sales": 0.3756621985130514,
+        "fulfillment": 0.08012331075604655
+      },
+      "smpl.ordering.PropertyHelper": {
+        "catalog": 0.22173459904799786,
+        "sales": 0.3119842582335707,
+        "fulfillment": 0.4662811427184314
+      },
+      "smpl.ordering.SimpleCORSFilter": {
+        "catalog": 0.41863894179935557,
+        "sales": 0.2065937851791408,
+        "fulfillment": 0.3747672730215036
+      },
+      "smpl.ordering.TestPath": {
+        "catalog": 0.16137354330687745,
+        "sales": 0.4987102781380244,
+        "fulfillment": 0.33991617855509815
+      },
+      "smpl.ordering.Utility": {
+        "catalog": 0.01239808754396171,
+        "sales": 0.6354615880231372,
+        "fulfillment": 0.35214032443290116
+      },
+      "smpl.ordering.controllers.CatalogController": {
+        "catalog": 0.5520529707469546,
+        "sales": 0.44718216147022094,
+        "fulfillment": 0.0007648677828244243
+      },
+      "smpl.ordering.controllers.DealerController": {
+        "catalog": 0.3075076160753127,
+        "sales": 0.5405316548525355,
+        "fulfillment": 0.1519607290721518
+      },
+      "smpl.ordering.controllers.OrderController": {
+        "catalog": 0.23450952093920405,
+        "sales": 0.6277092641543838,
+        "fulfillment": 0.13778121490641218
+      },
+      "smpl.ordering.controllers.PingController": {
+        "catalog": 0.3199646643984485,
+        "sales": 0.1345325475627556,
+        "fulfillment": 0.5455027880387959
+      },
+      "smpl.ordering.controllers.QuoteController": {
+        "catalog": 0.6031710492723685,
+        "sales": 0.33641581619847005,
+        "fulfillment": 0.06041313452916143
+      },
+      "smpl.ordering.controllers.ShipmentController": {
+        "catalog": 0.1817635853031129,
+        "sales": 0.28846675177025743,
+        "fulfillment": 0.5297696629266297
+      },
+      "smpl.ordering.models.CatalogItem": {
+        "catalog": 0.07978559049421313,
+        "sales": 0.403301404409945,
+        "fulfillment": 0.5169130050958418
+      },
+      "smpl.ordering.models.DealerInfo": {
+        "catalog": 0.2877948647876962,
+        "sales": 0.42817293301265325,
+        "fulfillment": 0.2840322021996506
+      },
+      "smpl.ordering.models.Delivery": {
+        "catalog": 0.44733133692223664,
+        "sales": 0.2799471287621266,
+        "fulfillment": 0.27272153431563684
+      },
+      "smpl.ordering.models.DeliveryAddress": {
+        "catalog": 0.312015279859087,
+        "sales": 0.41810157307535384,
+        "fulfillment": 0.26988314706555916
+      },
+      "smpl.ordering.models.Order": {
+        "catalog": 0.545448522422916,
+        "sales": 0.2750968807054966,
+        "fulfillment": 0.17945459687158738
+      },
+      "smpl.ordering.models.OrderEventInfo": {
+        "catalog": 0.1282340264459316,
+        "sales": 0.42081385088976153,
+        "fulfillment": 0.4509521226643069
+      },
+      "smpl.ordering.models.OrderStatus": {
+        "catalog": 0.35992873864484903,
+        "sales": 0.06784526055790384,
+        "fulfillment": 0.5722260007972472
+      },
+      "smpl.ordering.models.OrderUpdateInfo": {
+        "catalog": 0.3317817750969249,
+        "sales": 0.3494198740501769,
+        "fulfillment": 0.3187983508528982
+      },
+      "smpl.ordering.models.PhoneInfo": {
+        "catalog": 0.3802828439305591,
+        "sales": 0.39082934797239377,
+        "fulfillment": 0.2288878080970471
+      },
+      "smpl.ordering.models.Quote": {
+        "catalog": 0.2851568141682235,
+        "sales": 0.5139749482234905,
+        "fulfillment": 0.20086823760828593
+      },
+      "smpl.ordering.models.QuoteItemInfo": {
+        "catalog": 0.3175195322763954,
+        "sales": 0.3323297753013244,
+        "fulfillment": 0.3501506924222802
+      },
+      "smpl.ordering.models.ShipmentEventInfo": {
+        "catalog": 0.27830510961518024,
+        "sales": 0.4481585055512103,
+        "fulfillment": 0.2735363848336095
+      },
+      "smpl.ordering.models.ShipmentRecord": {
+        "catalog": 0.2138343258243967,
+        "sales": 0.31334817085335637,
+        "fulfillment": 0.472817503322247
+      },
+      "smpl.ordering.repositories.CatalogItemsRepository": {
+        "catalog": 0.5115034699884471,
+        "sales": 0.4425458529814908,
+        "fulfillment": 0.0459506770300621
+      },
+      "smpl.ordering.repositories.DealersRepository": {
+        "catalog": 0.3543379717584106,
+        "sales": 0.281283296740037,
+        "fulfillment": 0.36437873150155237
+      },
+      "smpl.ordering.repositories.OrderRepository": {
+        "catalog": 0.46442979338509693,
+        "sales": 0.13356523391427097,
+        "fulfillment": 0.40200497270063207
+      },
+      "smpl.ordering.repositories.QuoteRepository": {
+        "catalog": 0.10345927442956969,
+        "sales": 0.19472253998948472,
+        "fulfillment": 0.7018181855809456
+      },
+      "smpl.ordering.repositories.RepositoryFactory": {
+        "catalog": 0.26622981315255106,
+        "sales": 0.6532233904843766,
+        "fulfillment": 0.0805467963630723
+      },
+      "smpl.ordering.repositories.ShipmentRepository": {
+        "catalog": 0.16458399483682723,
+        "sales": 0.7845490977423087,
+        "fulfillment": 0.05086690742086408
+      },
+      "smpl.ordering.repositories.mock.MockCatalogItemsRepository": {
+        "catalog": 0.28436237974719875,
+        "sales": 0.45093158122613,
+        "fulfillment": 0.2647060390266712
+      },
+      "smpl.ordering.repositories.mock.MockDealersRepository": {
+        "catalog": 0.507037408286554,
+        "sales": 0.01988905407770813,
+        "fulfillment": 0.47307353763573795
+      },
+      "smpl.ordering.repositories.mock.MockOrderRepository": {
+        "catalog": 0.3853435773213045,
+        "sales": 0.3660328339486811,
+        "fulfillment": 0.24862358873001442
+      },
+      "smpl.ordering.repositories.mock.MockQuoteRepository": {
+        "catalog": 0.2668543358208264,
+        "sales": 0.7069086326991271,
+        "fulfillment": 0.026237031480046587
+      },
+      "smpl.ordering.repositories.mock.MockShipmentRepository": {
+        "catalog": 0.01853012553091645,
+        "sales": 0.8230546228008097,
+        "fulfillment": 0.1584152516682739
+      },
+      "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository": {
+        "catalog": 0.10913774817880624,
+        "sales": 0.18549429381516874,
+        "fulfillment": 0.7053679580060249
+      },
+      "smpl.ordering.repositories.mongodb.MongoDealersRepository": {
+        "catalog": 0.6763310701276851,
+        "sales": 0.016445113801210557,
+        "fulfillment": 0.3072238160711044
+      },
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+        "catalog": 0.1743243071670468,
+        "sales": 0.44640646802896694,
+        "fulfillment": 0.3792692248039862
+      },
+      "smpl.ordering.repositories.mongodb.MongoOrderRepository": {
+        "catalog": 0.5493885930788427,
+        "sales": 0.29748007269348276,
+        "fulfillment": 0.1531313342276746
+      },
+      "smpl.ordering.repositories.mongodb.MongoQuoteRepository": {
+        "catalog": 0.7821214362674559,
+        "sales": 0.06115309622277704,
+        "fulfillment": 0.15672546750976718
+      },
+      "smpl.ordering.repositories.mongodb.MongoShipmentRepository": {
+        "catalog": 0.6391602048488603,
+        "sales": 0.12893721554801466,
+        "fulfillment": 0.23190257960312505
+      },
+      "smpl.ordering.repositories.mongodb.models.CatalogItem": {
+        "catalog": 0.2940026795937253,
+        "sales": 0.336892874684507,
+        "fulfillment": 0.36910444572176765
+      },
+      "smpl.ordering.repositories.mongodb.models.Dealer": {
+        "catalog": 0.09367648376318781,
+        "sales": 0.37190939383108557,
+        "fulfillment": 0.5344141224057266
+      },
+      "smpl.ordering.repositories.mongodb.models.OrderDetails": {
+        "catalog": 0.03674860929768556,
+        "sales": 0.42806323460598006,
+        "fulfillment": 0.5351881560963343
+      },
+      "smpl.ordering.repositories.mongodb.models.QuoteDetails": {
+        "catalog": 0.28770806169442154,
+        "sales": 0.2106985865221433,
+        "fulfillment": 0.5015933517834351
+      },
+      "smpl.ordering.repositories.mongodb.models.ShipmentDetails": {
+        "catalog": 0.40625525079392955,
+        "sales": 0.16056766987748675,
+        "fulfillment": 0.4331770793285837
+      }
+    }
+  }
+]

@@ -1,0 +1,948 @@
+{
+  "com.acmeair.AcmeAirConstants": {
+    "fqcn": "com.acmeair.AcmeAirConstants",
+    "kind": "interface",
+    "path": "src/main/java/com/acmeair/AcmeAirConstants.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.AirportCodeMapping": {
+    "fqcn": "com.acmeair.AirportCodeMapping",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/AirportCodeMapping.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String _id",
+      "String airportName"
+    ],
+    "methods": [
+      "getAirportCode(): String",
+      "getAirportName(): String",
+      "setAirportCode(String): void",
+      "setAirportName(String): void",
+      "toJson(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.config.AcmeAirConfiguration": {
+    "fqcn": "com.acmeair.config.AcmeAirConfiguration",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/config/AcmeAirConfiguration.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Logger logger",
+      "BookingService bs",
+      "CustomerService customerService",
+      "AuthService authService",
+      "FlightService flightService"
+    ],
+    "methods": [
+      "countAirports(): Response",
+      "countBookings(): Response",
+      "countCustomer(): Response",
+      "countCustomerSessions(): Response",
+      "countFlightSegments(): Response",
+      "countFlights(): Response",
+      "getActiveDataServiceInfo(): Response",
+      "getRuntimeInfo(): String"
+    ],
+    "uses": [
+      "com.acmeair.service.AuthService",
+      "com.acmeair.service.BookingService",
+      "com.acmeair.service.CustomerService",
+      "com.acmeair.service.FlightService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.config.LoaderREST": {
+    "fqcn": "com.acmeair.config.LoaderREST",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/config/LoaderREST.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Loader loader"
+    ],
+    "methods": [
+      "loadDB(long): Response",
+      "queryLoader(): Response"
+    ],
+    "uses": [
+      "com.acmeair.loader.Loader"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.loader.BookingLoader": {
+    "fqcn": "com.acmeair.loader.BookingLoader",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/loader/BookingLoader.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "BookingService bookingService"
+    ],
+    "methods": [
+      "dropBookings(): void"
+    ],
+    "uses": [
+      "com.acmeair.service.BookingService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.loader.CustomerLoader": {
+    "fqcn": "com.acmeair.loader.CustomerLoader",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/loader/CustomerLoader.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "CustomerService customerService"
+    ],
+    "methods": [
+      "dropCustomers(): void",
+      "loadCustomers(long): void"
+    ],
+    "uses": [
+      "com.acmeair.service.CustomerService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.loader.FlightLoader": {
+    "fqcn": "com.acmeair.loader.FlightLoader",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/loader/FlightLoader.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "MAX_FLIGHTS_PER_SEGMENT"
+    ],
+    "fields": [
+      "FlightService flightService"
+    ],
+    "methods": [
+      "alreadyInCollection(String, ArrayList<AirportCodeMapping>): boolean",
+      "dropFlights(): void",
+      "getArrivalTime(Date, int): Date",
+      "loadFlights(): void"
+    ],
+    "uses": [
+      "com.acmeair.AirportCodeMapping",
+      "com.acmeair.service.FlightService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.loader.Loader": {
+    "fqcn": "com.acmeair.loader.Loader",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/loader/Loader.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "FlightLoader flightLoader",
+      "CustomerLoader customerLoader",
+      "SessionLoader sessionLoader",
+      "BookingLoader bookingLoader",
+      "String REPOSITORY_LOOKUP_KEY",
+      "Logger logger"
+    ],
+    "methods": [
+      "clearBookingDB(): String",
+      "clearSessionDB(): String",
+      "execute(): String",
+      "execute(long): String",
+      "executeBookingDB(): String",
+      "executeCustomerDB(long): String",
+      "executeFlightDB(): String",
+      "executeSessionDB(): String",
+      "getProperties(): Properties",
+      "loadCustomerDB(long): String",
+      "loadDB(long): String",
+      "loadFlightDB(): String",
+      "lookupDefaults(): void",
+      "main(String): void",
+      "queryLoader(): String"
+    ],
+    "uses": [
+      "com.acmeair.loader.BookingLoader",
+      "com.acmeair.loader.CustomerLoader",
+      "com.acmeair.loader.FlightLoader",
+      "com.acmeair.loader.SessionLoader"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.loader.SessionLoader": {
+    "fqcn": "com.acmeair.loader.SessionLoader",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/loader/SessionLoader.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "AuthService authService"
+    ],
+    "methods": [
+      "dropSessions(): void"
+    ],
+    "uses": [
+      "com.acmeair.service.AuthService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.ConnectionManager": {
+    "fqcn": "com.acmeair.mongo.ConnectionManager",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/mongo/ConnectionManager.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "MongoConstants"
+    ],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "AtomicReference<ConnectionManager> connectionManager",
+      "MongoClient mongoClient",
+      "MongoDatabase db"
+    ],
+    "methods": [
+      "getConnectionManager(): ConnectionManager",
+      "getDB(): MongoDatabase"
+    ],
+    "uses": [
+      "com.acmeair.mongo.MongoConstants"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.MongoConstants": {
+    "fqcn": "com.acmeair.mongo.MongoConstants",
+    "kind": "interface",
+    "path": "src/main/java/com/acmeair/mongo/MongoConstants.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "AcmeAirConstants"
+    ],
+    "constants": [
+      "JNDI_NAME",
+      "KEY",
+      "KEY_DESCRIPTION",
+      "HOSTNAME",
+      "PORT",
+      "DATABASE"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.acmeair.AcmeAirConstants"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.services.AuthServiceImpl": {
+    "fqcn": "com.acmeair.mongo.services.AuthServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/mongo/services/AuthServiceImpl.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [
+      "AuthService"
+    ],
+    "implements": [
+      "MongoConstants"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoCollection<Document> customerSession"
+    ],
+    "methods": [
+      "countSessions(): Long",
+      "createSession(String, String, Date, Date): String",
+      "dropSessions(): void",
+      "getSession(String): String",
+      "initialization(): void",
+      "invalidateSession(String): void",
+      "removeSession(String): void"
+    ],
+    "uses": [
+      "com.acmeair.mongo.ConnectionManager",
+      "com.acmeair.mongo.MongoConstants",
+      "com.acmeair.service.AuthService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.services.BookingServiceImpl": {
+    "fqcn": "com.acmeair.mongo.services.BookingServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/mongo/services/BookingServiceImpl.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [
+      "BookingService",
+      "MongoConstants"
+    ],
+    "constants": [],
+    "fields": [
+      "Logger logger",
+      "MongoCollection<Document> booking",
+      "KeyGenerator keyGenerator"
+    ],
+    "methods": [
+      "bookFlight(String, String): String",
+      "bookFlight(String, String, String): String",
+      "cancelBooking(String, String): void",
+      "count(): Long",
+      "dropBookings(): void",
+      "getBooking(String, String): String",
+      "getBookingsByUser(String): List<String>",
+      "getServiceType(): String",
+      "initialization(): void"
+    ],
+    "uses": [
+      "com.acmeair.mongo.ConnectionManager",
+      "com.acmeair.mongo.MongoConstants",
+      "com.acmeair.service.BookingService",
+      "com.acmeair.service.FlightService",
+      "com.acmeair.service.KeyGenerator"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.services.CustomerServiceImpl": {
+    "fqcn": "com.acmeair.mongo.services.CustomerServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/mongo/services/CustomerServiceImpl.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [
+      "CustomerService"
+    ],
+    "implements": [
+      "MongoConstants"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoCollection<Document> customer"
+    ],
+    "methods": [
+      "count(): Long",
+      "createAddress(String, String, String, String, String, String): String",
+      "createCustomer(String, String, String, int, int, String, String, String): void",
+      "dropCustomers(): void",
+      "getCustomer(String): String",
+      "getCustomerByUsername(String): String",
+      "initialization(): void",
+      "updateCustomer(String, CustomerInfo): void"
+    ],
+    "uses": [
+      "com.acmeair.mongo.ConnectionManager",
+      "com.acmeair.mongo.MongoConstants",
+      "com.acmeair.service.CustomerService",
+      "com.acmeair.web.dto.CustomerInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.mongo.services.FlightServiceImpl": {
+    "fqcn": "com.acmeair.mongo.services.FlightServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/mongo/services/FlightServiceImpl.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [
+      "FlightService"
+    ],
+    "implements": [
+      "MongoConstants"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoCollection<Document> flight",
+      "MongoCollection<Document> flightSegment",
+      "MongoCollection<Document> airportCodeMapping",
+      "KeyGenerator keyGenerator"
+    ],
+    "methods": [
+      "countAirports(): Long",
+      "countFlightSegments(): Long",
+      "countFlights(): Long",
+      "createAirportCodeMapping(String, String): AirportCodeMapping",
+      "createNewFlight(String, Date, Date, int, int, int, int, String): void",
+      "dropFlights(): void",
+      "getFlight(String, String): String",
+      "getFlightBySegment(String, Date): List<String>",
+      "getFlightSegment(String, String): String",
+      "initialization(): void",
+      "storeAirportMapping(AirportCodeMapping): void",
+      "storeFlightSegment(String): void",
+      "storeFlightSegment(String, String, String, int): void"
+    ],
+    "uses": [
+      "com.acmeair.AirportCodeMapping",
+      "com.acmeair.mongo.ConnectionManager",
+      "com.acmeair.mongo.MongoConstants",
+      "com.acmeair.service.FlightService",
+      "com.acmeair.service.KeyGenerator"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.service.AuthService": {
+    "fqcn": "com.acmeair.service.AuthService",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/service/AuthService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "DAYS_TO_ALLOW_SESSION"
+    ],
+    "fields": [
+      "KeyGenerator keyGenerator"
+    ],
+    "methods": [
+      "countSessions(): Long",
+      "createSession(String): JSONObject",
+      "createSession(String, String, Date, Date): String",
+      "dropSessions(): void",
+      "getSession(String): String",
+      "invalidateSession(String): void",
+      "removeSession(String): void",
+      "validateSession(String): JSONObject"
+    ],
+    "uses": [
+      "com.acmeair.service.KeyGenerator"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.service.BookingService": {
+    "fqcn": "com.acmeair.service.BookingService",
+    "kind": "interface",
+    "path": "src/main/java/com/acmeair/service/BookingService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "bookFlight(String, String, String): String",
+      "cancelBooking(String, String): void",
+      "count(): Long",
+      "dropBookings(): void",
+      "getBooking(String, String): String",
+      "getBookingsByUser(String): List<String>",
+      "getServiceType(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.service.CustomerService": {
+    "fqcn": "com.acmeair.service.CustomerService",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/service/CustomerService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "DAYS_TO_ALLOW_SESSION"
+    ],
+    "fields": [
+      "KeyGenerator keyGenerator"
+    ],
+    "methods": [
+      "count(): Long",
+      "createAddress(String, String, String, String, String, String): String",
+      "createCustomer(String, String, String, int, int, String, String, String): void",
+      "dropCustomers(): void",
+      "getCustomer(String): String",
+      "getCustomerByUsername(String): String",
+      "getCustomerByUsernameAndPassword(String, String): String",
+      "updateCustomer(String, CustomerInfo): void",
+      "validateCustomer(String, String): boolean"
+    ],
+    "uses": [
+      "com.acmeair.service.KeyGenerator",
+      "com.acmeair.web.dto.CustomerInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.service.FlightService": {
+    "fqcn": "com.acmeair.service.FlightService",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/service/FlightService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Logger logger",
+      "Boolean useFlightDataRelatedCaching",
+      "String acmeairDir",
+      "ConcurrentHashMap<String, String> originAndDestPortToSegmentCache",
+      "ConcurrentHashMap<String, List<String>> flightSegmentAndDataToFlightCache",
+      "ConcurrentHashMap<String, String> flightPKtoFlightCache"
+    ],
+    "methods": [
+      "countAirports(): Long",
+      "countFlightSegments(): Long",
+      "countFlights(): Long",
+      "createAirportCodeMapping(String, String): AirportCodeMapping",
+      "createNewFlight(String, Date, Date, int, int, int, int, String): void",
+      "dropFlights(): void",
+      "getFlight(String, String): String",
+      "getFlightByAirports(String, String): List<String>",
+      "getFlightByAirportsAndDepartureDate(String, String, Date): List<String>",
+      "getFlightByFlightId(String, String): String",
+      "getFlightBySegment(String, Date): List<String>",
+      "getFlightSegment(String, String): String",
+      "storeAirportMapping(AirportCodeMapping): void",
+      "storeFlightSegment(String): void",
+      "storeFlightSegment(String, String, String, int): void"
+    ],
+    "uses": [
+      "com.acmeair.AirportCodeMapping"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.service.KeyGenerator": {
+    "fqcn": "com.acmeair.service.KeyGenerator",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/service/KeyGenerator.java",
+    "annotations": [
+      "@ApplicationScoped"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "generate(): Object"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.util.ServiceRegister": {
+    "fqcn": "com.acmeair.util.ServiceRegister",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/util/ServiceRegister.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ServletContextListener"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "contextDestroyed(ServletContextEvent): void",
+      "contextInitialized(ServletContextEvent): void",
+      "run(): void"
+    ],
+    "uses": [
+      "com.acmeair.util.Util"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.util.Util": {
+    "fqcn": "com.acmeair.util.Util",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/util/Util.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getServiceProxy(): String",
+      "registerService(): void",
+      "sendHeartbeat(String, String, int): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.AcmeAirApp": {
+    "fqcn": "com.acmeair.web.AcmeAirApp",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/AcmeAirApp.java",
+    "annotations": [
+      "@ApplicationPath"
+    ],
+    "extends": [
+      "Application"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.BookingsREST": {
+    "fqcn": "com.acmeair.web.BookingsREST",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/BookingsREST.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "BookingService bs"
+    ],
+    "methods": [
+      "bookFlights(String, String, String, String, String, boolean): Response",
+      "cancelBookingsByNumber(String, String): Response",
+      "getBookingsByUser(String): Response",
+      "status(): Response"
+    ],
+    "uses": [
+      "com.acmeair.service.BookingService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.CustomerREST": {
+    "fqcn": "com.acmeair.web.CustomerREST",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/CustomerREST.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "CustomerService customerService",
+      "HttpServletRequest request",
+      "Logger logger"
+    ],
+    "methods": [
+      "getCustomer(String, String): Response",
+      "putCustomer(String, CustomerInfo): Response",
+      "validate(String): boolean"
+    ],
+    "uses": [
+      "com.acmeair.service.CustomerService",
+      "com.acmeair.service.FlightService",
+      "com.acmeair.web.dto.CustomerInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.DateParam": {
+    "fqcn": "com.acmeair.web.DateParam",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/DateParam.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "formatter"
+    ],
+    "fields": [
+      "int year",
+      "Date date"
+    ],
+    "methods": [
+      "getDate(): Date"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.FlightsREST": {
+    "fqcn": "com.acmeair.web.FlightsREST",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/FlightsREST.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "FlightService flightService"
+    ],
+    "methods": [
+      "getTripFlights(String, String, DateParam, DateParam, boolean): String"
+    ],
+    "uses": [
+      "com.acmeair.service.FlightService",
+      "com.acmeair.web.DateParam"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.LoginREST": {
+    "fqcn": "com.acmeair.web.LoginREST",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/LoginREST.java",
+    "annotations": [
+      "@Path"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String SESSIONID_COOKIE_NAME",
+      "AuthService authService",
+      "CustomerService customerService"
+    ],
+    "methods": [
+      "login(String, String): Response",
+      "logout(String, String): Response"
+    ],
+    "uses": [
+      "com.acmeair.service.AuthService",
+      "com.acmeair.service.CustomerService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.RESTCookieSessionFilter": {
+    "fqcn": "com.acmeair.web.RESTCookieSessionFilter",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/RESTCookieSessionFilter.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Filter"
+    ],
+    "constants": [
+      "LOGIN_USER",
+      "LOGIN_PATH",
+      "LOADDB_PATH",
+      "QUERY_PATH"
+    ],
+    "fields": [
+      "AuthService authService"
+    ],
+    "methods": [
+      "destroy(): void",
+      "doFilter(ServletRequest, ServletResponse, FilterChain): void",
+      "init(FilterConfig): void"
+    ],
+    "uses": [
+      "com.acmeair.service.AuthService"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.dto.AddressInfo": {
+    "fqcn": "com.acmeair.web.dto.AddressInfo",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/dto/AddressInfo.java",
+    "annotations": [
+      "@XmlAccessorType",
+      "@XmlRootElement"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String streetAddress1",
+      "String streetAddress2",
+      "String city",
+      "String stateProvince",
+      "String country",
+      "String postalCode"
+    ],
+    "methods": [
+      "equals(Object): boolean",
+      "getCity(): String",
+      "getCountry(): String",
+      "getPostalCode(): String",
+      "getStateProvince(): String",
+      "getStreetAddress1(): String",
+      "getStreetAddress2(): String",
+      "setCity(String): void",
+      "setCountry(String): void",
+      "setPostalCode(String): void",
+      "setStateProvince(String): void",
+      "setStreetAddress1(String): void",
+      "setStreetAddress2(String): void",
+      "toString(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.acmeair.web.dto.CustomerInfo": {
+    "fqcn": "com.acmeair.web.dto.CustomerInfo",
+    "kind": "class",
+    "path": "src/main/java/com/acmeair/web/dto/CustomerInfo.java",
+    "annotations": [
+      "@XmlAccessorType",
+      "@XmlRootElement"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String _id",
+      "String password",
+      "String status",
+      "int total_miles",
+      "int miles_ytd",
+      "AddressInfo address",
+      "String phoneNumber",
+      "String phoneNumberType"
+    ],
+    "methods": [
+      "equals(Object): boolean",
+      "getAddress(): AddressInfo",
+      "getMiles_ytd(): int",
+      "getPassword(): String",
+      "getPhoneNumber(): String",
+      "getPhoneNumberType(): String",
+      "getStatus(): String",
+      "getTotal_miles(): int",
+      "get_id(): String",
+      "setAddress(AddressInfo): void",
+      "setMiles_ytd(int): void",
+      "setPassword(String): void",
+      "setPhoneNumber(String): void",
+      "setPhoneNumberType(String): void",
+      "setStatus(String): void",
+      "setTotal_miles(int): void",
+      "set_id(String): void",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.acmeair.web.dto.AddressInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

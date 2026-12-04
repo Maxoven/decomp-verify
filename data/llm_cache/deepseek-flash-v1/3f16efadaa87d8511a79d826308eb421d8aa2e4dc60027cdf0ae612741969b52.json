@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 0,
+ "response": "{\"services\":[{\"name\":\"catalog\",\"description\":\"Owns product catalog data, including SKU-based item details, pricing, inventory, lead time, and catalog CRUD. It is independent of sales and fulfillment workflows.\"},{\"name\":\"sales\",\"description\":\"Owns dealer, quote, and order management, including dealer records, quote creation and updates, order lifecycle, order events, and status transitions. Keeping these capabilities together avoids chatty calls between quote, order, and dealer workflows.\"},{\"name\":\"fulfillment\",\"description\":\"Owns shipment records and delivery aggregation, including shipment events, delivery addresses, contact details, and delivery views. It consumes order and quote information from the sales service when building deliveries.\"}]}",
+ "prompt_tokens": 17127,
+ "completion_tokens": 3799,
+ "seconds": 22.162021291995188
+}

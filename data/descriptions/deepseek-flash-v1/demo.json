@@ -1,0 +1,453 @@
+{
+  "com.coveros.training.authentication.LoginServlet": {
+    "class": "LoginServlet handles POST requests at the /login endpoint to authenticate a user with a username and password. It stores submitted values and an authentication result as request attributes, then forwards to a result page.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads the username and password request parameters, makes them non-nullable, stores them as request attributes, reports missing username or password, otherwise calls loginUtils.isUserRegistered to set \"access granted\" or \"access denied\", stores the result and return_page attributes, and forwards to the result page via ServletUtils."
+    }
+  },
+  "com.coveros.training.authentication.LoginUtils": {
+    "class": "LoginUtils holds an IPersistenceLayer and uses it to check whether entered username and password credentials are valid for login. It can also be constructed with a default PersistenceLayer or created as an empty instance backed by PersistenceLayer.createEmpty().",
+    "methods": {
+      "createEmpty(): LoginUtils": "Returns a new LoginUtils that uses PersistenceLayer.createEmpty() as its persistence layer.",
+      "isEmpty(): boolean": "Returns the result of calling isEmpty() on the stored persistence layer.",
+      "isUserRegistered(String, String): boolean": "Checks that username and password are not null or empty, logs the check, calls persistenceLayer.areCredentialsValid(username, password), and returns true only when that call returns an optional containing true."
+    }
+  },
+  "com.coveros.training.authentication.RegisterServlet": {
+    "class": "A servlet mapped to /register that handles POST requests to register a new user by reading a username and password parameter and recording them via RegistrationUtils, placing result text and a return page into the request before forwarding.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads the username and password parameters, making them non-nullable and setting them as request attributes; sets the result to 'no username provided' if the username is empty, 'no password provided' if the password is empty, otherwise calls registrationUtils.processRegistration and uses its pretty-printed result; then sets the 'result' and 'return_page' ('library.html') attributes and calls forwardToResult.",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void": "Delegates to ServletUtils.forwardToResult, passing along the request, response and logger."
+    }
+  },
+  "com.coveros.training.authentication.RegistrationUtils": {
+    "class": "RegistrationUtils holds an IPersistenceLayer reference and provides registration logic: it validates username and password inputs, checks whether a username already exists, evaluates password strength, and saves new user credentials.",
+    "methods": {
+      "createEmpty(): RegistrationUtils": "Returns a new RegistrationUtils constructed with PersistenceLayer.createEmpty().",
+      "isEmpty(): boolean": "Returns the result of calling isEmpty() on the held IPersistenceLayer.",
+      "isPasswordGood(String): PasswordResult": "Checks the password for being empty, shorter than 10 characters, or longer than 100 characters, then uses Nbvcxz to estimate entropy and returns a PasswordResult with status, entropy, crack-time estimates, and suggestions.",
+      "isUserInDatabase(String): boolean": "Returns true when the held IPersistenceLayer finds a user with the given username.",
+      "processRegistration(String, String): RegistrationResult": "Checks that username and password are not null or empty, returns ALREADY_REGISTERED if the username exists, returns BAD_PASSWORD if the password check does not succeed, and otherwise saves the user and returns SUCCESSFULLY_REGISTERED.",
+      "saveToDatabase(String, String): void": "Saves a new user by calling saveNewUser(username), then calls updateUserWithPassword(userId, password) with the returned user id."
+    }
+  },
+  "com.coveros.training.authentication.domainobjects.PasswordResult": {
+    "class": "PasswordResult holds the result of checking a password's complexity and security, including a status, entropy, offline and online time-to-crack values, and a message. It also provides factory methods for default and empty results, comparison and hashing, and string representations.",
+    "methods": {
+      "createDefault(PasswordResultEnums): PasswordResult": "Creates a PasswordResult with the given status, entropy 0d, empty offline and online time-to-crack strings, and the message \"BASIC_PASSWORD_CHECKS_FAILED\".",
+      "createEmpty(): PasswordResult": "Creates a PasswordResult with status PasswordResultEnums.NULL, entropy 0d, and empty time-to-crack and message strings.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares status, entropy, timeToCrackOffline, timeToCrackOnline, and message using EqualsBuilder.",
+      "hashCode(): int": "Computes a hash code using HashCodeBuilder with seeds 15 and 33 over status, entropy, timeToCrackOffline, timeToCrackOnline, and message.",
+      "isEmpty(): boolean": "Returns whether this object equals the result returned by createEmpty().",
+      "toPrettyString(): String": "Returns a formatted multiline string showing status, entropy, offline time to crack, online time to crack, and the message labeled as \"Nbvcxz response\".",
+      "toString(): String": "Returns a string produced by ToStringBuilder.reflectionToString(this)."
+    }
+  },
+  "com.coveros.training.authentication.domainobjects.PasswordResultEnums": {
+    "class": "The enum lists the possible outcomes for assessing a potential password: too short, too long, empty password, insufficient entropy, success, or null. The source notes that extremely long passwords are rejected because processing them takes too long, and that NULL is only used for empty password results.",
+    "methods": {}
+  },
+  "com.coveros.training.authentication.domainobjects.RegistrationResult": {
+    "class": "Holds result data for a user registration attempt: a boolean indicating success, a registration status enum, and a message string.",
+    "methods": {
+      "createEmpty(): RegistrationResult": "Returns a new RegistrationResult with success set to false, status set to EMPTY, and an empty message.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares success, status, and message fields using EqualsBuilder.",
+      "hashCode(): int": "Returns a hash code built from the success, status, and message fields using HashCodeBuilder with initial values 15 and 33.",
+      "isEmpty(): boolean": "Returns whether this object equals the result returned by createEmpty().",
+      "toPrettyString(): String": "Returns a formatted string showing the success value, status, and message on separate labeled lines.",
+      "toString(): String": "Returns a string produced by ToStringBuilder.reflectionToString for this object."
+    }
+  },
+  "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums": {
+    "class": "This enum defines the possible values representing the result of an attempted registration: already registered, empty username, empty password, successfully registered, bad password, and empty for no status. It holds only these named constants and has no methods.",
+    "methods": {}
+  },
+  "com.coveros.training.authentication.domainobjects.User": {
+    "class": "Represents a user with a final name string and a final long id value, set through its constructor. Instances can be compared by both fields, hashed from both fields, converted to a reflective string, created as an empty user with name \"\" and id 0, and checked for emptiness by comparison with that empty user.",
+    "methods": {
+      "createEmpty(): User": "Returns a new User with an empty string name and id 0.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares this user's id and name with the other User's id and name.",
+      "hashCode(): int": "Builds and returns a hash code from the user's name and id using HashCodeBuilder with initial values 19 and 3.",
+      "isEmpty(): boolean": "Returns whether this user equals the User returned by createEmpty().",
+      "toString(): String": "Returns a string built by ToStringBuilder.reflectionToString for this object."
+    }
+  },
+  "com.coveros.training.cartesianproduct.CartesianProduct": {
+    "class": "A generic class with a single static method that accepts a Set<T> and returns a String. The method currently returns an empty string and performs no other operations.",
+    "methods": {
+      "calculate(Set<T>): String": "Takes a set and returns an empty string without reading or changing any data."
+    }
+  },
+  "com.coveros.training.expenses.AlcoholCalculator": {
+    "class": "A class that provides a calculation related to alcohol for a dinner, given the dinner prices. Its calculate method ignores the supplied DinnerPrices and returns an empty AlcoholResult.",
+    "methods": {
+      "calculate(DinnerPrices): AlcoholResult": "Takes a DinnerPrices object as input without reading it and returns the result of AlcoholResult.returnEmpty()."
+    }
+  },
+  "com.coveros.training.expenses.AlcoholResult": {
+    "class": "AlcoholResult holds three final Double values: foodPrice, alcoholPrice, and foodRatio, set by its constructor. It has no methods that read or change these values other than constructing a new instance.",
+    "methods": {
+      "returnEmpty(): AlcoholResult": "Creates and returns a new AlcoholResult with foodPrice, alcoholPrice, and foodRatio all set to 0d."
+    }
+  },
+  "com.coveros.training.expenses.DinnerPrices": {
+    "class": "Holds four immutable double values describing the costs of a dinner: subTotal, foodTotal, tip, and tax. Each value is assigned from the constructor parameters and stored in a private final field, with no methods to read or change them.",
+    "methods": {}
+  },
+  "com.coveros.training.helpers.AssertionException": {
+    "class": "AssertionException is a runtime exception representing a violated invariant, meaning something set to be true was not actually true. It stores the provided message by passing it to the RuntimeException constructor.",
+    "methods": {}
+  },
+  "com.coveros.training.helpers.CheckUtils": {
+    "class": "CheckUtils is a helper class with a private constructor and static methods that check conditions and throw exceptions when those conditions are not met.",
+    "methods": {
+      "IntParameterMustBePositive(long): void": "Checks that the received long value is greater than zero and throws an IllegalArgumentException with the message \"int value must be 1 or above.\" if it is not.",
+      "StringMustNotBeNullOrEmpty(): void": "Checks each provided string and throws an IllegalArgumentException with the message \"string must not be null or empty at this point\" if any string is null or empty.",
+      "mustBeTrueAtThisPoint(boolean, String): void": "Checks that the received boolean is true and throws an AssertionException containing the received message if it is false."
+    }
+  },
+  "com.coveros.training.helpers.ServletUtils": {
+    "class": "ServletUtils defines the JSP name constants RESTFUL_RESULT_JSP (\"restfulresult.jsp\") and RESULT_JSP (\"result.jsp\"), has a private constructor, and provides helper methods that forward HTTP requests to those JSPs and log exceptions from forwarding.",
+    "methods": {
+      "forwardToRestfulResult(HttpServletRequest, HttpServletResponse, Logger): void": "Tries to forward the request and response through the dispatcher for \"restfulresult.jsp\"; if an exception occurs, it logs an error message containing \"failed during forward: %s\".",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void": "Tries to forward the request and response through the dispatcher for \"result.jsp\"; if an exception occurs, it logs an error message containing \"failed during forward: %s\"."
+    }
+  },
+  "com.coveros.training.helpers.StringUtils": {
+    "class": "Provides static helper methods for strings and defines byte constants for characters such as quotes, backslash, new line, carriage return, tab, backspace, and form feed that may need escaping in JSON strings.",
+    "methods": {
+      "escapeForJson(String): String": "Creates a StringBuilder, calls JsonUtils.quoteAsString with the given value and that StringBuilder, and returns the resulting escaped string.",
+      "makeNotNullable(String): String": "Returns an empty string if the given string is null, otherwise returns the unchanged string."
+    }
+  },
+  "com.coveros.training.library.LibraryBookListAvailableServlet": {
+    "class": "A servlet mapped to /listavailable that retrieves all available books, formats them into a result string, and forwards the request to a result handler. It also logs that a request for all available books was received.",
+    "methods": {
+      "doGet(HttpServletRequest, HttpServletResponse): void": "Calls libraryUtils.listAvailableBooks(), logs the request, sets the request attribute \"result\" to either \"No books exist in the database\" when the list is empty or a bracketed comma-joined list of each book's toOutputString(), then calls ServletUtils.forwardToRestfulResult(request, response, logger)."
+    }
+  },
+  "com.coveros.training.library.LibraryBookListSearchServlet": {
+    "class": "A servlet handling GET requests to the /book URL that either lists all books or searches for a single book by id or title, placing the resulting text on the request and forwarding it to a RESTful result view. It uses a static LibraryUtils instance to perform the lookups and logs each incoming request.",
+    "methods": {
+      "doGet(HttpServletRequest, HttpServletResponse): void": "Reads the 'id' and 'title' request parameters (converting nulls to empty strings), calls listAllBooks when both are empty, searchById when only id is given, searchByTitle when only title is given, or produces an error message when both are given, then sets the result as a request attribute named 'result' and forwards to the RESTful result.",
+      "listAllBooks(): String": "Logs the request, gets all books from libraryUtils, joins each book's output string with commas, and returns 'No books exist in the database' if that joined string is empty, otherwise the joined text wrapped in square brackets.",
+      "searchById(String): String": "Logs the request, parses the given string to an integer (returning 'Error: could not parse the book id as an integer' on NumberFormatException), looks up the book by id through libraryUtils, and returns 'No books found with an id of <idString>' if the book is empty, otherwise the book's output string in square brackets.",
+      "searchByTitle(String): String": "Logs the request, looks up the book by title through libraryUtils, and returns 'No books found with a title of <title>' if the book is empty, otherwise the book's output string wrapped in square brackets."
+    }
+  },
+  "com.coveros.training.library.LibraryBorrowerListSearchServlet": {
+    "class": "This servlet handles GET requests at /borrower to list all borrowers or search for a borrower by id or name. It stores the result in the request attribute \"result\" and forwards it using ServletUtils.forwardToRestfulResult.",
+    "methods": {
+      "doGet(HttpServletRequest, HttpServletResponse): void": "Reads the id and name request parameters, makes them non-nullable, calls listAllBorrowers when both are empty, searchById when only id is present, searchByName when only name is present, or returns an error when both are present, then sets the result request attribute and forwards to the RESTful result.",
+      "listAllBorrowers(): String": "Calls libraryUtils.listAllBorrowers(), converts each Borrower with toOutputString(), joins them with commas, and returns \"No borrowers exist in the database\" if the joined string is empty, otherwise returns the joined strings inside brackets.",
+      "searchById(String): String": "Parses the id string as an integer, returning an error if parsing fails, calls libraryUtils.searchForBorrowerById(id), and returns \"No borrowers found with an id of ...\" if the borrower is empty, otherwise returns the borrower's toOutputString() inside brackets.",
+      "searchByName(String): String": "Calls libraryUtils.searchForBorrowerByName(name), returns \"No borrowers found with a name of ...\" if the borrower is empty, otherwise returns the borrower's toOutputString() inside brackets."
+    }
+  },
+  "com.coveros.training.library.LibraryLendServlet": {
+    "class": "LibraryLendServlet handles POST requests to /lend to lend a book to a borrower. It reads the book and borrower parameters, validates them, calls LibraryUtils to perform the lending, stores result details as request attributes, and forwards to a result page.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads and normalizes the book and borrower request parameters, sets them as request attributes, returns NO_BOOK_TITLE_PROVIDED or NO_BORROWER_PROVIDED when either is empty, otherwise gets the current date, sets a date attribute, logs the lending request, calls libraryUtils.lendBook(book, borrower, now), then sets result and return_page attributes and calls ServletUtils.forwardToResult.",
+      "getDateNow(): Date": "Returns a java.sql.Date created from LocalDate.now()."
+    }
+  },
+  "com.coveros.training.library.LibraryRegisterBookServlet": {
+    "class": "This servlet handles POST requests at /registerbook to register a book title with the library, using LibraryUtils to perform registration and forwarding to a result page.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads the \"book\" request parameter, makes it non-nullable, records NO_BOOK_TITLE_PROVIDED if empty or otherwise sets it as a request attribute and calls libraryUtils.registerBook(book), then sets return_page to library.html and result to the action result string, and forwards to the result page."
+    }
+  },
+  "com.coveros.training.library.LibraryRegisterBorrowerServlet": {
+    "class": "A servlet that handles POST requests to the /registerborrower URL by registering a library borrower through LibraryUtils and forwarding the request to a result page.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads the 'borrower' request parameter, makes it non-nullable, and if it is empty sets the result to NO_BORROWER_PROVIDED and logs it; otherwise stores the borrower as a request attribute, logs it, and calls libraryUtils.registerBorrower(borrower); then sets 'return_page' to library.html and 'result' to the action result string and forwards to the result page."
+    }
+  },
+  "com.coveros.training.library.LibraryUtils": {
+    "class": "LibraryUtils stores an IPersistenceLayer in a final field and a static logger; constructors set persistence to a supplied value or a new PersistenceLayer. Its methods log and delegate to persistence to search, register, delete, list, and create loans for books and borrowers.",
+    "methods": {
+      "createEmpty(): LibraryUtils": "Returns a new LibraryUtils constructed with PersistenceLayer.createEmpty().",
+      "createLoan(Book, Borrower, Date): void": "Logs the loan and calls persistence.createLoan(book, borrower, borrowDate).",
+      "deleteBook(Book): LibraryActionResults": "Searches for a book by book.title; if not found returns NON_REGISTERED_BOOK_CANNOT_BE_DELETED, otherwise calls persistence.deleteBook(book.id) and returns SUCCESS.",
+      "deleteBorrower(Borrower): LibraryActionResults": "Searches for a borrower by borrower.name; if not found returns NON_REGISTERED_BORROWER_CANNOT_BE_DELETED, otherwise calls persistence.deleteBorrower(borrower.id) and returns SUCCESS.",
+      "isEmpty(): boolean": "Returns persistence.isEmpty().",
+      "lendBook(Book, Borrower, Date): LibraryActionResults": "Returns BOOK_NOT_REGISTERED if book.id is 0, BORROWER_NOT_REGISTERED if borrower.id is 0, BOOK_CHECKED_OUT if searchForLoanByBook(book) is not empty; otherwise calls createLoan(book, borrower, borrowDate) and returns SUCCESS.",
+      "lendBook(String, String, Date): LibraryActionResults": "Looks up a book by title and a borrower by name, builds Book and Borrower using the found ids and supplied title/name, then delegates to lendBook(Book, Borrower, Date).",
+      "listAllBooks(): List<Book>": "Returns persistence.listAllBooks() or a new empty ArrayList if none is present.",
+      "listAllBorrowers(): List<Borrower>": "Returns persistence.listAllBorrowers() or a new empty ArrayList if none is present.",
+      "listAvailableBooks(): List<Book>": "Returns persistence.listAvailableBooks() or a new empty ArrayList if none is present.",
+      "registerBook(String): LibraryActionResults": "Throws IllegalArgumentException for an empty title; if searchForBookByTitle finds a book returns ALREADY_REGISTERED_BOOK, otherwise calls saveNewBook(bookTitle) and returns SUCCESS.",
+      "registerBorrower(String): LibraryActionResults": "Searches for a borrower by name; if the result differs from Borrower.createEmpty() returns ALREADY_REGISTERED_BORROWER, otherwise calls saveNewBorrower(borrower) and returns SUCCESS.",
+      "saveNewBook(String): void": "Logs the book title and calls persistence.saveNewBook(bookTitle).",
+      "saveNewBorrower(String): void": "Logs the borrower name and calls persistence.saveNewBorrower(borrower).",
+      "searchForBookById(long): Book": "Throws IllegalArgumentException if id is less than 1; otherwise returns persistence.searchBooksById(id) or Book.createEmpty() and logs whether found.",
+      "searchForBookByTitle(String): Book": "Throws IllegalArgumentException for an empty title; otherwise returns persistence.searchBooksByTitle(title) or Book.createEmpty() and logs whether found.",
+      "searchForBorrowerById(long): Borrower": "Throws IllegalArgumentException if id is less than 1; otherwise returns persistence.searchBorrowersById(id) or Borrower.createEmpty() and logs whether found.",
+      "searchForBorrowerByName(String): Borrower": "Returns persistence.searchBorrowerDataByName(borrowerName) or Borrower.createEmpty().",
+      "searchForLoanByBook(Book): Loan": "Returns persistence.searchForLoanByBook(book) or Loan.createEmpty().",
+      "searchForLoanByBorrower(Borrower): List<Loan>": "Returns persistence.searchForLoanByBorrower(borrower) or a new empty ArrayList."
+    }
+  },
+  "com.coveros.training.library.domainobjects.Book": {
+    "class": "Represents a library book with a final long id and a final String title, both set by its constructor.",
+    "methods": {
+      "createEmpty(): Book": "Returns a new Book with id 0 and an empty title string.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same instance, and otherwise compares id and title using EqualsBuilder.",
+      "hashCode(): int": "Builds and returns a hash code from id and title using HashCodeBuilder with initial values 13 and 33.",
+      "isEmpty(): boolean": "Returns whether this book equals a newly created empty book with id 0 and an empty title.",
+      "toOutputString(): String": "Returns a JSON-like string containing the JSON-escaped title and the id.",
+      "toString(): String": "Returns a string produced by ToStringBuilder.reflectionToString on this book."
+    }
+  },
+  "com.coveros.training.library.domainobjects.Borrower": {
+    "class": "An immutable data value representing a borrower, holding a public final long id and a public final String name for a person who borrows a book from a library.",
+    "methods": {
+      "createEmpty(): Borrower": "Returns a new Borrower with id 0 and name as an empty string.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares the id and name fields using EqualsBuilder.",
+      "hashCode(): int": "Returns a hash code built from the id and name fields using HashCodeBuilder with seed values 17 and 37.",
+      "isEmpty(): boolean": "Returns whether this borrower equals the borrower returned by createEmpty().",
+      "toOutputString(): String": "Returns a string in the form {\"Name\": \"...\", \"Id\": \"...\"}, with the name escaped for JSON and the id included as a string value.",
+      "toString(): String": "Returns a reflection-based string representation of this object using ToStringBuilder.reflectionToString."
+    }
+  },
+  "com.coveros.training.library.domainobjects.LibraryActionResults": {
+    "class": "This enum defines a set of possible result values for library-related business functions, such as already-registered book or borrower, book or borrower not registered, book checked out, success, missing book title or borrower, and a NULL initializer value. It holds only these named constants and does not define any methods.",
+    "methods": {}
+  },
+  "com.coveros.training.library.domainobjects.Loan": {
+    "class": "Represents a loan of a book to a borrower, holding the book, borrower, loan id, and checkout date as final fields. It provides equality, hash code, string representation, and empty-instance checks based on those fields.",
+    "methods": {
+      "createEmpty(): Loan": "Returns a new Loan using Book.createEmpty(), Borrower.createEmpty(), id 0, and a java.sql.Date set to 0.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares id, book, borrower, and checkoutDate using EqualsBuilder.",
+      "hashCode(): int": "Builds and returns a hash code from book, borrower, id, and checkoutDate using HashCodeBuilder initialized with 5 and 21.",
+      "isEmpty(): boolean": "Returns whether this Loan equals the result of createEmpty().",
+      "toString(): String": "Returns a string built by ToStringBuilder.reflectionToString(this)."
+    }
+  },
+  "com.coveros.training.mathematics.AckServlet": {
+    "class": "AckServlet is an HttpServlet mapped to /ackermann that reads integer parameters and an algorithm choice from a POST request, calculates an Ackermann value, stores the result in the request, and forwards to a result page.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads ack_param_m and ack_param_n as integers and ack_algorithm_choice, calls tailRecursive when the choice is \"tail_recursive\" otherwise regularRecursive, sets an error result for NumberFormatException, then calls forwardToResult.",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void": "Calls ServletUtils.forwardToRestfulResult with the request, response, and logger.",
+      "putNumberInRequest(String, HttpServletRequest): int": "Parses the named request parameter as an int, stores that int as a request attribute under the same name, and returns it.",
+      "regularRecursive(HttpServletRequest, int, int): void": "Calls Ackermann.calculate with the two integers, logs the resulting BigInteger, and stores it as the request attribute named RESULT.",
+      "tailRecursive(HttpServletRequest, int, int): void": "Calls AckermannIterative.calculate with the two integers, logs the resulting BigInteger, and stores it as the request attribute named RESULT."
+    }
+  },
+  "com.coveros.training.mathematics.Ackermann": {
+    "class": "Ackermann is a utility class with a private constructor that throws IllegalStateException, providing static methods that compute the Ackermann function using BigInteger arithmetic.",
+    "methods": {
+      "ack(BigInteger, BigInteger): BigInteger": "Computes the Ackermann function recursively: returns n plus one when m is zero, calls itself with m minus one and one when n is zero, and otherwise returns ack(m minus one, ack(m, n minus one)).",
+      "calculate(int, int): BigInteger": "Converts the two int arguments to BigInteger values with BigInteger.valueOf and passes them to ack, returning its result."
+    }
+  },
+  "com.coveros.training.mathematics.AckermannIterative": {
+    "class": "The AckermannIterative interface defines an iterative, tail-recursive Ackermann function using BigInteger values and a Deque<BigInteger> stack. It exposes accessors for two BigInteger numbers, the stack, and a boolean flag, and provides static calculate and nested $.main methods.",
+    "methods": {
+      "calculate(int, int): BigInteger": "Converts m and n to BigInteger and returns the result of calling $.main with those values.",
+      "flag(): boolean": "Returns the boolean flag stored in the implementing FunctionalAckermann.",
+      "main(BigInteger, BigInteger): BigInteger": "Applies the ACKERMANN BinaryOperator to the two BigInteger arguments and returns the resulting BigInteger.",
+      "number1(): BigInteger": "Returns the first BigInteger number stored in the implementing FunctionalAckermann.",
+      "number2(): BigInteger": "Returns the second BigInteger number stored in the implementing FunctionalAckermann.",
+      "stack(): Deque<BigInteger>": "Returns the Deque<BigInteger> stack stored in the implementing FunctionalAckermann.",
+      "tail(BigInteger, BigInteger, Deque<BigInteger>, boolean): AckermannIterative": "Creates and returns an AckermannIterative that answers number1, number2, stack, and flag from the supplied values."
+    }
+  },
+  "com.coveros.training.mathematics.Calculator": {
+    "class": "Calculator holds a final Baz instance, either newly created or supplied, and provides static arithmetic, pair addition, ordinal-string conversion, and methods that delegate to iFoo, iBar, or Baz.",
+    "methods": {
+      "add(Pair<Integer, Integer>, Pair<Integer, Integer>): Pair<Integer, Integer>": "Sums the left values and the right values of the two pairs and returns a new pair containing those sums.",
+      "add(double, double): double": "Returns the sum of the two double arguments.",
+      "add(int, int): int": "Returns the sum of the two int arguments.",
+      "calculateAndMore(int, int, iFoo, iBar): int": "Calls doComplexThing(a) on the iFoo argument, passes that result to doOtherComplexThing on the iBar argument, and returns a + b + c + d.",
+      "calculateAndMorePart2(int): int": "Calls doThirdPartyThing(a) on the held Baz instance and returns a plus that result.",
+      "calculateAndMorePart3(int): void": "Calls doThirdPartyThing(a) on the held Baz instance and returns nothing.",
+      "doComplexThing(int): int": "Returns the input int plus 1.",
+      "doOtherComplexThing(int): int": "Returns the input int minus 1.",
+      "doThirdPartyThing(int): int": "Returns 42.",
+      "toStringZeroToTen(int): String": "Returns the English word for integers 0 through 10, and returns \"dunno\" for any other value."
+    }
+  },
+  "com.coveros.training.mathematics.FibServlet": {
+    "class": "FibServlet is an HttpServlet mapped to /fibonacci that reads a requested Fibonacci index and algorithm choice from POST parameters, calculates a Fibonacci value, stores it as a request attribute named result, and forwards to a result handler. It also stores an error message in result if the index parameter is not an integer.",
+    "methods": {
+      "defaultRecursiveCalculation(HttpServletRequest, int): void": "Calls Fibonacci.calculate with the given integer, logs the result, and sets the request attribute result to that long value.",
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads fib_param_n as an integer, reads fib_algorithm_choice, logs the request, calls tailRecursiveAlgo1Calc, tailRecursiveAlgo2Calc, or defaultRecursiveCalculation based on the choice, sets result to an integer-only error on NumberFormatException, and forwards to the result handler.",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void": "Calls ServletUtils.forwardToRestfulResult with the request, response, and logger.",
+      "putNumberInRequest(String, HttpServletRequest): int": "Parses the named request parameter as an integer, sets a request attribute with the same name to that integer, and returns the integer.",
+      "tailRecursiveAlgo1Calc(HttpServletRequest, int): void": "Calls FibonacciIterative.fibAlgo1 with the given integer, logs the resulting BigInteger, and sets the request attribute result to it.",
+      "tailRecursiveAlgo2Calc(HttpServletRequest, int): void": "Calls FibonacciIterative.fibAlgo2 with the given integer, logs the resulting BigInteger, and sets the request attribute result to it."
+    }
+  },
+  "com.coveros.training.mathematics.Fibonacci": {
+    "class": "The Fibonacci class is a static utility class with a private constructor, so instances are not created. It provides a recursive calculation of Fibonacci numbers.",
+    "methods": {
+      "calculate(long): long": "Takes a long n and returns n when n is 1 or less; otherwise it returns the sum of calculate(n - 1) and calculate(n - 2)."
+    }
+  },
+  "com.coveros.training.mathematics.FibonacciIterative": {
+    "class": "A utility class with a private constructor that throws IllegalStateException and two static methods for computing Fibonacci numbers using BigInteger arithmetic.",
+    "methods": {
+      "fibAlgo1(long): BigInteger": "Returns BigInteger.ZERO when n is not positive; otherwise uses a loop over BigInteger values, conditionally updating a and b, squaring and updating c and d, and halving the counter before returning a.add(b).",
+      "fibAlgo2(int): BigInteger": "Returns BigInteger.valueOf(n) when n is less than 2; otherwise iteratively adds two BigInteger values, shifts them, and returns the accumulated Fibonacci value."
+    }
+  },
+  "com.coveros.training.mathematics.FunctionalField": {
+    "class": "FunctionalField is a functional interface parameterized by an enum type F. It defines one abstract method that returns an Object for an F value and one default method that returns that result cast to a generic type V.",
+    "methods": {
+      "field(F): V": "Calls untypedField with the given enum value and casts the returned Object to V.",
+      "untypedField(F): Object": "Returns an Object associated with the given enum value; its implementation is not defined in this interface."
+    }
+  },
+  "com.coveros.training.mathematics.MathServlet": {
+    "class": "MathServlet is an HTTP servlet mapped to /math with multipart configuration and a static logger. It handles POST requests by reading two integer parameters, computing their sum, storing the result in the request, and forwarding to a result view, or storing an error message if parsing fails.",
+    "methods": {
+      "doPost(HttpServletRequest, HttpServletResponse): void": "Reads item_a and item_b as integers, logs them, sets the request result to their sum, catches NumberFormatException by setting result to an error message, and forwards to the result.",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void": "Calls ServletUtils.forwardToRestfulResult with the request, response, and logger.",
+      "putNumberInRequest(String, HttpServletRequest): int": "Parses the named request parameter as an integer, sets a request attribute with the same name and integer value, and returns the integer.",
+      "setResultToSum(HttpServletRequest, int, int): void": "Calls Calculator.add on the two integers and sets the request attribute result to the returned sum."
+    }
+  },
+  "com.coveros.training.mathematics.TailRecursive": {
+    "class": "TailRecursive is an interface that defines a static generic tailie method and contains a nested enum $ with a private static epsilon method.",
+    "methods": {
+      "epsilon(Stream<I>, Predicate<I>, Function<I, O>): O": "Filters the stream by the predicate, maps matching elements through the function, and returns any resulting value, throwing a RuntimeException if none is found.",
+      "tailie(BiFunction<M, N, I>, UnaryOperator<I>, Predicate<I>, Function<I, O>): BiFunction<M, N, O>": "Returns a BiFunction that applies the first function to its two inputs, creates an infinite stream by repeatedly applying the unary operator, and passes that stream with the predicate and output function to epsilon."
+    }
+  },
+  "com.coveros.training.persistence.DbServlet": {
+    "class": "DbServlet is a servlet mapped to /flyway that holds an IPersistenceLayer, created by default as a PersistenceLayer unless supplied through a constructor, and handles database clean/migrate requests.",
+    "methods": {
+      "doGet(HttpServletRequest, HttpServletResponse): void": "Reads the action request parameter, calls cleanDatabase, migrateDatabase, or cleanAndMigrateDatabase depending on whether it is \"clean\", \"migrate\", or any other value, sets the result attribute to \"cleaned\", \"migrated\", or \"cleaned and migrated\", sets return_page to \"library.html\", and forwards to the result page."
+    }
+  },
+  "com.coveros.training.persistence.EmptyDataSource": {
+    "class": "An empty implementation of DataSource, defined so an \"empty\" non-null DataSource can exist; it stores no data and every implemented DataSource method throws NotImplementedException.",
+    "methods": {
+      "getConnection(): Connection": "Throws NotImplementedException and returns no Connection.",
+      "getConnection(String, String): Connection": "Throws NotImplementedException and returns no Connection for the given username and password.",
+      "getLogWriter(): PrintWriter": "Throws NotImplementedException and returns no PrintWriter.",
+      "getLoginTimeout(): int": "Throws NotImplementedException and returns no int value.",
+      "getParentLogger(): Logger": "Throws NotImplementedException and returns no Logger.",
+      "isWrapperFor(Class<?>): boolean": "Throws NotImplementedException and returns no boolean value.",
+      "setLogWriter(PrintWriter): void": "Throws NotImplementedException and does not set a log writer.",
+      "setLoginTimeout(int): void": "Throws NotImplementedException and does not set a login timeout.",
+      "unwrap(Class<T>): T": "Throws NotImplementedException and returns no unwrapped object."
+    }
+  },
+  "com.coveros.training.persistence.IPersistenceLayer": {
+    "class": "IPersistenceLayer is an interface declaring the only operations allowed to speak directly to the database, covering library persistence, authentication persistence, and general database utility functions.",
+    "methods": {
+      "areCredentialsValid(String, String): Optional<Boolean>": "Checks whether the given username and password match stored credentials, returning true if they match and empty otherwise.",
+      "cleanAndMigrateDatabase(): void": "Cleans the database and runs scripts to update it to the most current version.",
+      "cleanDatabase(): void": "Per its documentation, cleans the database and runs scripts to update it to the most current version.",
+      "createLoan(Book, Borrower, Date): long": "Creates a new loan of a book to a borrower with a borrow date and returns the database-generated loan id.",
+      "deleteBook(long): void": "Deletes the book identified by the given id from the database.",
+      "deleteBorrower(long): void": "Deletes the borrower identified by the given id from the database.",
+      "getBorrowerName(long): Optional<String>": "Returns the name of the borrower with the given id, or empty if not found.",
+      "isEmpty(): boolean": "Indicates whether the persistence layer object is using an empty datasource, returning true if it is empty.",
+      "listAllBooks(): Optional<List<Book>>": "Lists all books in the library, returning all books or empty.",
+      "listAllBorrowers(): Optional<List<Borrower>>": "Lists all borrowers registered in the library, returning the list or empty.",
+      "listAvailableBooks(): Optional<List<Book>>": "Lists all books currently available for borrowing, returning the list or empty.",
+      "migrateDatabase(): void": "Per its documentation, cleans the database and runs scripts to update it to the most current version.",
+      "runBackup(String): void": "Records the current state of the database as a SQL script at the given path for later restore.",
+      "runRestore(String): void": "Runs a database restore script from the given path.",
+      "saveNewBook(String): long": "Creates a new book with the given title and returns the database-generated book id.",
+      "saveNewBorrower(String): long": "Creates a new borrower with the given name and returns the database-generated borrower id.",
+      "saveNewUser(String): long": "Saves a new user with the given username to the database and returns the database-generated user id.",
+      "searchBooksById(long): Optional<Book>": "Finds a book by its database id, returning the book or empty.",
+      "searchBooksByTitle(String): Optional<Book>": "Finds a book by its title, returning the book or empty.",
+      "searchBorrowerDataByName(String): Optional<Borrower>": "Searches for a borrower by name and returns full borrower details or empty.",
+      "searchBorrowersById(long): Optional<Borrower>": "Finds a borrower by database id, returning the borrower or empty.",
+      "searchForLoanByBook(Book): Optional<Loan>": "Finds the loan for a given book, since a book can only be loaned to one person, returning the loan or empty.",
+      "searchForLoanByBorrower(Borrower): Optional<List<Loan>>": "Searches for loans by borrower, returning a list of loans because a borrower may have more than one, or empty.",
+      "searchForUserByName(String): Optional<User>": "Searches the database for a user by name, returning the user or empty.",
+      "updateBorrower(long, String): void": "Changes the name of the borrower with the given id while leaving the id unchanged.",
+      "updateUserWithPassword(long, String): void": "Hashes the given password first and then stores that hash for the user with the given id."
+    }
+  },
+  "com.coveros.training.persistence.NotImplementedException": {
+    "class": "This class is a runtime exception type that extends RuntimeException and declares a fixed serialVersionUID of -7063829616868098428L. It adds no fields, constructors, or methods beyond that inherited behavior.",
+    "methods": {}
+  },
+  "com.coveros.training.persistence.ParameterObject": {
+    "class": "ParameterObject is a final container that holds an injected data object and its Class type, such as Integer or String. It provides equality, hash code, emptiness checking, and string representation based on those two fields.",
+    "methods": {
+      "createEmpty(): ParameterObject<Void>": "Returns a new ParameterObject whose data is the empty string and whose type is Void.class.",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same instance, and otherwise compares both data and type using EqualsBuilder.",
+      "hashCode(): int": "Returns a hash code built by HashCodeBuilder with initial values 63 and 7 from the data and type fields.",
+      "isEmpty(): boolean": "Returns whether this object equals a newly created empty ParameterObject.",
+      "toString(): String": "Returns a string representation of this object produced by ToStringBuilder.reflectionToString(this)."
+    }
+  },
+  "com.coveros.training.persistence.PersistenceLayer": {
+    "class": "Implements IPersistenceLayer and holds a DataSource; it runs SQL inserts, updates, queries, backups and restores, and Flyway clean/migrate operations for library and authentication data.",
+    "methods": {
+      "apply(ResultSet): R": "Declares a functional-interface method that receives a ResultSet and returns a value of type R, allowing a checked exception.",
+      "areCredentialsValid(String, String): Optional<Boolean>": "Hashes the password, queries auth.user for matching name and password_hash, and returns Optional.of(true) if a row is found.",
+      "bytesToHex(byte[]): String": "Converts each byte to hex, adding a leading zero for single-digit hex values, and returns the concatenated string.",
+      "cleanAndMigrateDatabase(): void": "Calls cleanDatabase() and then migrateDatabase().",
+      "cleanDatabase(): void": "Configures Flyway and calls flyway.clean().",
+      "configureFlyway(): Flyway": "Returns Flyway configured with schemas ADMINISTRATIVE, LIBRARY, and AUTH using this dataSource.",
+      "createEmpty(): IPersistenceLayer": "Returns a new PersistenceLayer backed by an EmptyDataSource.",
+      "createExtractor(ThrowingFunction<Optional<T>, Exception>): Function<ResultSet, Optional<T>>": "Returns a function that uses throwingFunctionWrapper, calls rs.next(), and either applies the extractorFunction or returns Optional.empty().",
+      "createHashedValueFromPassword(String): String": "Checks the password is not null or empty, computes a SHA-256 digest over its UTF-8 bytes, and returns the hex string.",
+      "createLoan(Book, Borrower, Date): long": "Inserts book.id, borrower.id, and borrowDate into library.loan and returns the generated key.",
+      "deleteBook(long): void": "Checks the id is positive and executes a delete from library.book for that id.",
+      "deleteBorrower(long): void": "Checks the id is positive and executes a delete from library.borrower for that id.",
+      "executeInsertOnPreparedStatement(SqlData<T>, PreparedStatement): long": "Applies SqlData parameters to the prepared statement, executes the update, reads the first generated key, and returns it or throws SqlRuntimeException.",
+      "executeInsertTemplate(String, String): long": "Builds SqlData, opens a connection and prepared statement with generated keys, and returns executeInsertOnPreparedStatement's result.",
+      "executeUpdateOnPreparedStatement(SqlData<T>, PreparedStatement): void": "Applies SqlData parameters to the prepared statement and calls st.executeUpdate().",
+      "executeUpdateTemplate(String, String): void": "Builds SqlData, opens a connection and prepared statement with generated keys, and calls executeUpdateOnPreparedStatement.",
+      "getBorrowerName(long): Optional<String>": "Checks the id is positive, queries library.borrower name by id, and returns the name made not nullable in an Optional.",
+      "isEmpty(): boolean": "Returns true when this dataSource's class equals EmptyDataSource.class.",
+      "listAllBooks(): Optional<List<Book>>": "Calls listBooks with SQL selecting id and title from library.book.",
+      "listAllBorrowers(): Optional<List<Borrower>>": "Queries all id and name rows from library.borrower and returns them as a list of Borrower objects in an Optional.",
+      "listAvailableBooks(): Optional<List<Book>>": "Calls listBooks with SQL that left joins library.loan and keeps books where borrow_date is null.",
+      "listBooks(String, String): Optional<List<Book>>": "Creates an extractor that loops over id and title rows, builds a List<Book>, and runs the query with that extractor.",
+      "migrateDatabase(): void": "Configures Flyway and calls flyway.migrate().",
+      "obtainConnectionPool(): JdbcConnectionPool": "Creates and returns a JdbcConnectionPool for jdbc:h2:mem:training;MODE=PostgreSQL with empty username and password.",
+      "prepareStatementWithKeys(SqlData<T>, Connection): PreparedStatement": "Returns connection.prepareStatement(sqlData.preparedStatement, Statement.RETURN_GENERATED_KEYS).",
+      "runBackup(String): void": "Opens a connection and prepared statement for \"SCRIPT TO ?\", sets the backup file name, and executes it.",
+      "runQuery(SqlData<R>): Optional<R>": "Opens a connection, prepares the SqlData statement, applies parameters, executes the query, and returns sqlData.extractor applied to the ResultSet.",
+      "runRestore(String): void": "Drops ADMINISTRATIVE, AUTH, and LIBRARY schemas cascade, then runs \"RUNSCRIPT FROM ?\" using src/integration_test/resources/db_sample_files/ plus the backup file name.",
+      "saveNewBook(String): long": "Checks the title is not null or empty and inserts it into library.book, returning the generated key.",
+      "saveNewBorrower(String): long": "Checks the borrower name is not null or empty and inserts it into library.borrower, returning the generated key.",
+      "saveNewUser(String): long": "Checks the username is not null or empty and inserts it into auth.user, returning the generated key.",
+      "searchBooksById(long): Optional<Book>": "Checks the id is positive, queries library.book id and title by id, and returns a Book in an Optional.",
+      "searchBooksByTitle(String): Optional<Book>": "Checks the title is not null or empty, queries library.book id by title, and returns a Book using that id and the given title.",
+      "searchBorrowerDataByName(String): Optional<Borrower>": "Checks the name is not null or empty, queries library.borrower id and name by name, and returns a Borrower in an Optional.",
+      "searchBorrowersById(long): Optional<Borrower>": "Checks the id is positive, queries library.borrower id and name by id, and returns a Borrower in an Optional.",
+      "searchForLoanByBook(Book): Optional<Loan>": "Queries a loan joined to its borrower by book.id and returns a Loan containing the book and borrower details.",
+      "searchForLoanByBorrower(Borrower): Optional<List<Loan>>": "Queries loans joined to books by borrower.id and returns a list of Loan objects for that borrower.",
+      "searchForUserByName(String): Optional<User>": "Checks the username is not null or empty, queries auth.user id by name, and returns a User with that username and id.",
+      "throwingFunctionWrapper(ThrowingFunction<R, Exception>): Function<ResultSet, R>": "Returns a Function<ResultSet, R> that calls the throwingFunction and wraps any exception in SqlRuntimeException.",
+      "updateBorrower(long, String): void": "Checks the id is positive and the name is not null or empty, then updates library.borrower name for that id.",
+      "updateUserWithPassword(long, String): void": "Checks the id is positive, hashes the password, and updates auth.user password_hash for that id."
+    }
+  },
+  "com.coveros.training.persistence.SqlData": {
+    "class": "SqlData holds a description, a prepared SQL statement string, a list of parameter objects, and an extractor function that converts a ResultSet into Optional<R>. It creates parameter objects from supplied values, can apply those parameters to a PreparedStatement, and provides equality, hashing, string output, empty-instance creation, and emptiness checking.",
+    "methods": {
+      "addParameter(Object, Class<T>): void": "Adds a new ParameterObject holding the given data and class to the internal params list.",
+      "applyParametersToPreparedStatement(PreparedStatement): void": "Loops through the stored parameters in order and sets each on the PreparedStatement as a String, Integer, Long, or java.sql.Date based on its stored type, wrapping any SQLException in SqlRuntimeException.",
+      "createEmpty(): SqlData<T>": "Returns a new SqlData with empty description and preparedStatement strings, no parameters, and the default extractor returning Optional.empty().",
+      "equals(Object): boolean": "Returns false for null or a different class, true for the same object, and otherwise compares description, preparedStatement, params, and extractor with EqualsBuilder.",
+      "generateParams(Object[]): void": "Loops over the given objects and calls addParameter for each one using that object's runtime class.",
+      "hashCode(): int": "Computes a hash code with HashCodeBuilder using seeds 53 and 97 over description, preparedStatement, params, and extractor.",
+      "isEmpty(): boolean": "Returns true when this object equals a newly created empty SqlData, meaning empty description and preparedStatement, no params, and the default extractor.",
+      "toString(): String": "Builds a string containing each parameter object and returns a ToStringBuilder representation with description, params, and prepared statement."
+    }
+  },
+  "com.coveros.training.persistence.SqlRuntimeException": {
+    "class": "SqlRuntimeException is a runtime exception class that can be constructed from an existing Exception or from a String message. Each constructor passes its argument to the superclass RuntimeException.",
+    "methods": {}
+  },
+  "com.coveros.training.tomcat.WebAppListener": {
+    "class": "WebAppListener is a ServletContextListener that holds an IPersistenceLayer, created as a new PersistenceLayer by default or supplied through a constructor, and is intended to run commands when the application starts.",
+    "methods": {
+      "contextDestroyed(ServletContextEvent): void": "Does nothing when the servlet context is destroyed.",
+      "contextInitialized(ServletContextEvent): void": "Calls cleanAndMigrateDatabase on the held IPersistenceLayer to clean and migrate the database using Flyway when the servlet context is initialized."
+    }
+  }
+}

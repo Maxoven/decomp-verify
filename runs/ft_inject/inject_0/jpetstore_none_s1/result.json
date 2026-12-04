@@ -1,0 +1,143 @@
+{
+  "app": "jpetstore",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.0,
+  "injected": {},
+  "seconds_total": 34.58757508301642,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "account",
+        "description": "The account microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService",
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "The catalog microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "The order microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "account",
+        "description": "The account microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService",
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean"
+        ]
+      },
+      {
+        "name": "catalog",
+        "description": "The catalog microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean"
+        ]
+      },
+      {
+        "name": "order",
+        "description": "The order microservice.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 3801,
+      "completion_tokens": 6209,
+      "seconds": 34.585609957925044
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 95.23809523809523,
+    "mojofm_unique_only": 95.0,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9583333333333334,
+    "assignment_macro_f1": 0.9326599326599326,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 95.23809523809523,
+    "mojofm_unique_only": 95.0,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9583333333333334,
+    "assignment_macro_f1": 0.9326599326599326,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

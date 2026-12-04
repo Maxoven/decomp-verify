@@ -1,0 +1,206 @@
+{
+  "app": "spring-petclinic",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 0.001746458001434803,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "owners": "Manages owners, their pets, pet types, and visits, including owner/pet/visit forms and related validation and formatting. This service owns the owner-pet-visit business capability and its data.",
+        "vets": "Manages the veterinarian directory and specialties, including paginated vet listings and vet-specific caching. This service owns veterinarian-related data and queries.",
+        "web": "Provides the application shell and generic web endpoints such as welcome and demo error pages, plus cross-cutting runtime/configuration concerns. It acts as the presentation entry point and can compose data from the owner and vet services."
+      },
+      "p_list": 0.9739137435296747,
+      "mean_fit": 0.5039842650712365,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.springframework.samples.petclinic.model.BaseEntity": {
+          "service": "vets",
+          "p": 0.33824898235353135
+        },
+        "org.springframework.samples.petclinic.model.Person": {
+          "service": "vets",
+          "p": 0.3729789474565406
+        },
+        "org.springframework.samples.petclinic.owner.PetValidator": {
+          "service": "vets",
+          "p": 0.37713751867486384
+        },
+        "org.springframework.samples.petclinic.system.CacheConfiguration": {
+          "service": "owners",
+          "p": 0.4189731797799885
+        },
+        "org.springframework.samples.petclinic.owner.Pet": {
+          "service": "vets",
+          "p": 0.4238627246649081
+        },
+        "org.springframework.samples.petclinic.system.WelcomeController": {
+          "service": "web",
+          "p": 0.4268486599564543
+        },
+        "org.springframework.samples.petclinic.PetClinicRuntimeHints": {
+          "service": "owners",
+          "p": 0.4294282676889921
+        },
+        "org.springframework.samples.petclinic.vet.Vet": {
+          "service": "owners",
+          "p": 0.4319356446994904
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 23,
+      "rejected": 5,
+      "moved": 1,
+      "moves": {
+        "org.springframework.samples.petclinic.owner.Owner": [
+          "owners",
+          "web"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 1,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "owners",
+        "description": "Manages owners, their pets, pet types, and visits, including owner/pet/visit forms and related validation and formatting. This service owns the owner-pet-visit business capability and its data.",
+        "classes": [
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "Manages the veterinarian directory and specialties, including paginated vet listings and vet-specific caching. This service owns veterinarian-related data and queries.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "web",
+        "description": "Provides the application shell and generic web endpoints such as welcome and demo error pages, plus cross-cutting runtime/configuration concerns. It acts as the presentation entry point and can compose data from the owner and vet services.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "owners",
+        "description": "Manages owners, their pets, pet types, and visits, including owner/pet/visit forms and related validation and formatting. This service owns the owner-pet-visit business capability and its data.",
+        "classes": [
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "Manages the veterinarian directory and specialties, including paginated vet listings and vet-specific caching. This service owns veterinarian-related data and queries.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "web",
+        "description": "Provides the application shell and generic web endpoints such as welcome and demo error pages, plus cross-cutting runtime/configuration concerns. It acts as the presentation entry point and can compose data from the owner and vet services.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 10300,
+      "completion_tokens": 4940,
+      "seconds": 28.693462625989923
+    },
+    "verifier": {
+      "decisions": 53
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 78.94736842105263,
+    "mojofm_unique_only": 83.33333333333334,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8947368421052632,
+    "assignment_macro_f1": 0.6350931677018633,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 73.6842105263158,
+    "mojofm_unique_only": 75.0,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8421052631578947,
+    "assignment_macro_f1": 0.6060606060606061,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

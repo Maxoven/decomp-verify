@@ -1,0 +1,1377 @@
+{
+  "com.coveros.training.authentication.LoginServlet": {
+    "fqcn": "com.coveros.training.authentication.LoginServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/LoginServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger"
+    ],
+    "fields": [
+      "LoginUtils loginUtils"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.LoginUtils",
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils"
+    ],
+    "tables": [],
+    "doc": "Provides an API endpoint for login.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.LoginUtils": {
+    "fqcn": "com.coveros.training.authentication.LoginUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/LoginUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "IPersistenceLayer persistenceLayer"
+    ],
+    "methods": [
+      "createEmpty(): LoginUtils",
+      "isEmpty(): boolean",
+      "isUserRegistered(String, String): boolean"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.CheckUtils",
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.PersistenceLayer"
+    ],
+    "tables": [],
+    "doc": "Provides business-layer for determining if entered credentials qualify for authentication",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.RegisterServlet": {
+    "fqcn": "com.coveros.training.authentication.RegisterServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/RegisterServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "PASSWORD_PARAM",
+      "logger",
+      "USERNAME_PARAM"
+    ],
+    "fields": [
+      "RegistrationUtils registrationUtils"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.RegistrationUtils",
+      "com.coveros.training.authentication.domainobjects.RegistrationResult",
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils"
+    ],
+    "tables": [],
+    "doc": "Provides an API endpoint to register a new user, recording their username and (a hash of their) password",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.RegistrationUtils": {
+    "fqcn": "com.coveros.training.authentication.RegistrationUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/RegistrationUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "IPersistenceLayer persistenceLayer"
+    ],
+    "methods": [
+      "createEmpty(): RegistrationUtils",
+      "isEmpty(): boolean",
+      "isPasswordGood(String): PasswordResult",
+      "isUserInDatabase(String): boolean",
+      "processRegistration(String, String): RegistrationResult",
+      "saveToDatabase(String, String): void"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.domainobjects.PasswordResult",
+      "com.coveros.training.authentication.domainobjects.RegistrationResult",
+      "com.coveros.training.helpers.CheckUtils",
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.PersistenceLayer"
+    ],
+    "tables": [],
+    "doc": "Provides logic for registering a new user",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.domainobjects.PasswordResult": {
+    "fqcn": "com.coveros.training.authentication.domainobjects.PasswordResult",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/domainobjects/PasswordResult.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "BASIC_PASSWORD_CHECKS_FAILED"
+    ],
+    "fields": [
+      "PasswordResultEnums status",
+      "Double entropy",
+      "String timeToCrackOffline",
+      "String timeToCrackOnline",
+      "String message"
+    ],
+    "methods": [
+      "createDefault(PasswordResultEnums): PasswordResult",
+      "createEmpty(): PasswordResult",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toPrettyString(): String",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.domainobjects.PasswordResultEnums"
+    ],
+    "tables": [],
+    "doc": "This contains the results of checking the complexity of a given password - that is, how good of a password, how secure, is it? See {@link com.coveros.training.authentication.RegistrationUtils#isPasswordGood} for the calculation that generat",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.domainobjects.PasswordResultEnums": {
+    "fqcn": "com.coveros.training.authentication.domainobjects.PasswordResultEnums",
+    "kind": "enum",
+    "path": "src/main/java/com/coveros/training/authentication/domainobjects/PasswordResultEnums.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "TOO_SHORT",
+      "TOO_LONG",
+      "EMPTY_PASSWORD",
+      "INSUFFICIENT_ENTROPY",
+      "SUCCESS",
+      "NULL"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "All the values currently possible for our assessment of a potential password",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.domainobjects.RegistrationResult": {
+    "fqcn": "com.coveros.training.authentication.domainobjects.RegistrationResult",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/domainobjects/RegistrationResult.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "boolean wasSuccessfullyRegistered",
+      "RegistrationStatusEnums status",
+      "String message"
+    ],
+    "methods": [
+      "createEmpty(): RegistrationResult",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toPrettyString(): String",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums"
+    ],
+    "tables": [],
+    "doc": "This class holds detailed data on the results of trying to register a new user.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums": {
+    "fqcn": "com.coveros.training.authentication.domainobjects.RegistrationStatusEnums",
+    "kind": "enum",
+    "path": "src/main/java/com/coveros/training/authentication/domainobjects/RegistrationStatusEnums.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "ALREADY_REGISTERED",
+      "EMPTY_USERNAME",
+      "EMPTY_PASSWORD",
+      "SUCCESSFULLY_REGISTERED",
+      "BAD_PASSWORD",
+      "EMPTY"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "All the values possible for the results of an attempted registration",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.authentication.domainobjects.User": {
+    "fqcn": "com.coveros.training.authentication.domainobjects.User",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/authentication/domainobjects/User.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String name",
+      "long id"
+    ],
+    "methods": [
+      "createEmpty(): User",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toString(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Represents the data that we consider full and complete to define a particular user.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.cartesianproduct.CartesianProduct": {
+    "fqcn": "com.coveros.training.cartesianproduct.CartesianProduct",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/cartesianproduct/CartesianProduct.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "calculate(Set<T>): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.expenses.AlcoholCalculator": {
+    "fqcn": "com.coveros.training.expenses.AlcoholCalculator",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/expenses/AlcoholCalculator.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "calculate(DinnerPrices): AlcoholResult"
+    ],
+    "uses": [
+      "com.coveros.training.expenses.AlcoholResult",
+      "com.coveros.training.expenses.DinnerPrices"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.expenses.AlcoholResult": {
+    "fqcn": "com.coveros.training.expenses.AlcoholResult",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/expenses/AlcoholResult.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Double foodPrice",
+      "Double alcoholPrice",
+      "Double foodRatio"
+    ],
+    "methods": [
+      "returnEmpty(): AlcoholResult"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.expenses.DinnerPrices": {
+    "fqcn": "com.coveros.training.expenses.DinnerPrices",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/expenses/DinnerPrices.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "double subTotal",
+      "double foodTotal",
+      "double tip",
+      "double tax"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.helpers.AssertionException": {
+    "fqcn": "com.coveros.training.helpers.AssertionException",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/helpers/AssertionException.java",
+    "annotations": [],
+    "extends": [
+      "RuntimeException"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "This exception is thrown whenever something is set to be true as an invariant, but isn't actually true.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.helpers.CheckUtils": {
+    "fqcn": "com.coveros.training.helpers.CheckUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/helpers/CheckUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "IntParameterMustBePositive(long): void",
+      "StringMustNotBeNullOrEmpty(): void",
+      "mustBeTrueAtThisPoint(boolean, String): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.AssertionException"
+    ],
+    "tables": [],
+    "doc": "helper methods to assert that certain things in our code are true, or else we throw an exception.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.helpers.ServletUtils": {
+    "fqcn": "com.coveros.training.helpers.ServletUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/helpers/ServletUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "RESTFUL_RESULT_JSP",
+      "RESULT_JSP"
+    ],
+    "fields": [],
+    "methods": [
+      "forwardToRestfulResult(HttpServletRequest, HttpServletResponse, Logger): void",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "These helper methods help to remove duplication in the servlets.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.helpers.StringUtils": {
+    "fqcn": "com.coveros.training.helpers.StringUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/helpers/StringUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SINGLE_QUOTE",
+      "DOUBLE_QUOTE",
+      "BACKSLASH",
+      "NEW_LINE",
+      "CARRIAGE_RETURN",
+      "TAB",
+      "BACKSPACE",
+      "FORM_FEED"
+    ],
+    "fields": [],
+    "methods": [
+      "escapeForJson(String): String",
+      "makeNotNullable(String): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Some simple helper methods for Strings.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryBookListAvailableServlet": {
+    "fqcn": "com.coveros.training.library.LibraryBookListAvailableServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryBookListAvailableServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger",
+      "RESULT"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doGet(HttpServletRequest, HttpServletResponse): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.Book"
+    ],
+    "tables": [],
+    "doc": "Web API to list books available for borrowing.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryBookListSearchServlet": {
+    "fqcn": "com.coveros.training.library.LibraryBookListSearchServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryBookListSearchServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger",
+      "RESULT"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doGet(HttpServletRequest, HttpServletResponse): void",
+      "listAllBooks(): String",
+      "searchById(String): String",
+      "searchByTitle(String): String"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.Book"
+    ],
+    "tables": [],
+    "doc": "Web API to list all books or search books by id / title",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryBorrowerListSearchServlet": {
+    "fqcn": "com.coveros.training.library.LibraryBorrowerListSearchServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryBorrowerListSearchServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger",
+      "RESULT"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doGet(HttpServletRequest, HttpServletResponse): void",
+      "listAllBorrowers(): String",
+      "searchById(String): String",
+      "searchByName(String): String"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.Borrower"
+    ],
+    "tables": [],
+    "doc": "Web API to list all borrowers or search borrowers by id / name",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryLendServlet": {
+    "fqcn": "com.coveros.training.library.LibraryLendServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryLendServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void",
+      "getDateNow(): Date"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.LibraryActionResults"
+    ],
+    "tables": [],
+    "doc": "Web API to lend a book to a borrower",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryRegisterBookServlet": {
+    "fqcn": "com.coveros.training.library.LibraryRegisterBookServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryRegisterBookServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.LibraryActionResults"
+    ],
+    "tables": [],
+    "doc": "Web API to register a new book with the library",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryRegisterBorrowerServlet": {
+    "fqcn": "com.coveros.training.library.LibraryRegisterBorrowerServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryRegisterBorrowerServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "logger"
+    ],
+    "fields": [
+      "LibraryUtils libraryUtils"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.LibraryUtils",
+      "com.coveros.training.library.domainobjects.LibraryActionResults"
+    ],
+    "tables": [],
+    "doc": "Web API to register a new borrower with the library",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.LibraryUtils": {
+    "fqcn": "com.coveros.training.library.LibraryUtils",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/LibraryUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "logger"
+    ],
+    "fields": [
+      "IPersistenceLayer persistence"
+    ],
+    "methods": [
+      "createEmpty(): LibraryUtils",
+      "createLoan(Book, Borrower, Date): void",
+      "deleteBook(Book): LibraryActionResults",
+      "deleteBorrower(Borrower): LibraryActionResults",
+      "isEmpty(): boolean",
+      "lendBook(Book, Borrower, Date): LibraryActionResults",
+      "lendBook(String, String, Date): LibraryActionResults",
+      "listAllBooks(): List<Book>",
+      "listAllBorrowers(): List<Borrower>",
+      "listAvailableBooks(): List<Book>",
+      "registerBook(String): LibraryActionResults",
+      "registerBorrower(String): LibraryActionResults",
+      "saveNewBook(String): void",
+      "saveNewBorrower(String): void",
+      "searchForBookById(long): Book",
+      "searchForBookByTitle(String): Book",
+      "searchForBorrowerById(long): Borrower",
+      "searchForBorrowerByName(String): Borrower",
+      "searchForLoanByBook(Book): Loan",
+      "searchForLoanByBorrower(Borrower): List<Loan>"
+    ],
+    "uses": [
+      "com.coveros.training.library.domainobjects.Book",
+      "com.coveros.training.library.domainobjects.Borrower",
+      "com.coveros.training.library.domainobjects.LibraryActionResults",
+      "com.coveros.training.library.domainobjects.Loan",
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.PersistenceLayer"
+    ],
+    "tables": [],
+    "doc": "Business logic for handling library needs.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.domainobjects.Book": {
+    "fqcn": "com.coveros.training.library.domainobjects.Book",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/domainobjects/Book.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String title",
+      "long id"
+    ],
+    "methods": [
+      "createEmpty(): Book",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toOutputString(): String",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.StringUtils"
+    ],
+    "tables": [],
+    "doc": "Represents the data that we consider full and complete to define a particular book in the library.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.domainobjects.Borrower": {
+    "fqcn": "com.coveros.training.library.domainobjects.Borrower",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/domainobjects/Borrower.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "long id",
+      "String name"
+    ],
+    "methods": [
+      "createEmpty(): Borrower",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toOutputString(): String",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.StringUtils"
+    ],
+    "tables": [],
+    "doc": "An immutable data value representing the data for a borrower.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.domainobjects.LibraryActionResults": {
+    "fqcn": "com.coveros.training.library.domainobjects.LibraryActionResults",
+    "kind": "enum",
+    "path": "src/main/java/com/coveros/training/library/domainobjects/LibraryActionResults.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "ALREADY_REGISTERED_BOOK",
+      "NON_REGISTERED_BOOK_CANNOT_BE_DELETED",
+      "NON_REGISTERED_BORROWER_CANNOT_BE_DELETED",
+      "ALREADY_REGISTERED_BORROWER",
+      "BOOK_NOT_REGISTERED",
+      "BORROWER_NOT_REGISTERED",
+      "BOOK_CHECKED_OUT",
+      "SUCCESS",
+      "NO_BOOK_TITLE_PROVIDED",
+      "NO_BORROWER_PROVIDED",
+      "NULL"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "These are the possible results of business functions related to the library.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.library.domainobjects.Loan": {
+    "fqcn": "com.coveros.training.library.domainobjects.Loan",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/library/domainobjects/Loan.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "java.sql.Date checkoutDate",
+      "Book book",
+      "Borrower borrower",
+      "long id"
+    ],
+    "methods": [
+      "createEmpty(): Loan",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.library.domainobjects.Book",
+      "com.coveros.training.library.domainobjects.Borrower"
+    ],
+    "tables": [],
+    "doc": "Represents the data that we consider full and complete to define a particular loan of a book to a borrower in the library.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.AckServlet": {
+    "fqcn": "com.coveros.training.mathematics.AckServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/AckServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "RESULT"
+    ],
+    "fields": [
+      "Logger logger"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void",
+      "putNumberInRequest(String, HttpServletRequest): int",
+      "regularRecursive(HttpServletRequest, int, int): void",
+      "tailRecursive(HttpServletRequest, int, int): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.mathematics.Ackermann",
+      "com.coveros.training.mathematics.AckermannIterative"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.Ackermann": {
+    "fqcn": "com.coveros.training.mathematics.Ackermann",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/Ackermann.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "ack(BigInteger, BigInteger): BigInteger",
+      "calculate(int, int): BigInteger"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.AckermannIterative": {
+    "fqcn": "com.coveros.training.mathematics.AckermannIterative",
+    "kind": "interface",
+    "path": "src/main/java/com/coveros/training/mathematics/AckermannIterative.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "calculate(int, int): BigInteger",
+      "flag(): boolean",
+      "main(BigInteger, BigInteger): BigInteger",
+      "number1(): BigInteger",
+      "number2(): BigInteger",
+      "stack(): Deque<BigInteger>",
+      "tail(BigInteger, BigInteger, Deque<BigInteger>, boolean): AckermannIterative"
+    ],
+    "uses": [
+      "com.coveros.training.mathematics.FunctionalField",
+      "com.coveros.training.mathematics.TailRecursive"
+    ],
+    "tables": [],
+    "doc": "From https://rosettacode.org/wiki/Ackermann_function#Java",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.Calculator": {
+    "fqcn": "com.coveros.training.mathematics.Calculator",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/Calculator.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Baz baz"
+    ],
+    "methods": [
+      "add(Pair<Integer, Integer>, Pair<Integer, Integer>): Pair<Integer, Integer>",
+      "add(double, double): double",
+      "add(int, int): int",
+      "calculateAndMore(int, int, iFoo, iBar): int",
+      "calculateAndMorePart2(int): int",
+      "calculateAndMorePart3(int): void",
+      "doComplexThing(int): int",
+      "doOtherComplexThing(int): int",
+      "doThirdPartyThing(int): int",
+      "toStringZeroToTen(int): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "A simple class to do simple things.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.FibServlet": {
+    "fqcn": "com.coveros.training.mathematics.FibServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/FibServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "RESULT",
+      "FIBONACCI_VALUE_IS"
+    ],
+    "fields": [
+      "Logger logger"
+    ],
+    "methods": [
+      "defaultRecursiveCalculation(HttpServletRequest, int): void",
+      "doPost(HttpServletRequest, HttpServletResponse): void",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void",
+      "putNumberInRequest(String, HttpServletRequest): int",
+      "tailRecursiveAlgo1Calc(HttpServletRequest, int): void",
+      "tailRecursiveAlgo2Calc(HttpServletRequest, int): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.mathematics.Fibonacci",
+      "com.coveros.training.mathematics.FibonacciIterative"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.Fibonacci": {
+    "fqcn": "com.coveros.training.mathematics.Fibonacci",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/Fibonacci.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "calculate(long): long"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.FibonacciIterative": {
+    "fqcn": "com.coveros.training.mathematics.FibonacciIterative",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/FibonacciIterative.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "fibAlgo1(long): BigInteger",
+      "fibAlgo2(int): BigInteger"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "From https://rosettacode.org/wiki/Fibonacci_sequence#Iterative_35",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.FunctionalField": {
+    "fqcn": "com.coveros.training.mathematics.FunctionalField",
+    "kind": "interface",
+    "path": "src/main/java/com/coveros/training/mathematics/FunctionalField.java",
+    "annotations": [
+      "@FunctionalInterface"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "field(F): V",
+      "untypedField(F): Object"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.MathServlet": {
+    "fqcn": "com.coveros.training.mathematics.MathServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/mathematics/MathServlet.java",
+    "annotations": [
+      "@MultipartConfig",
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "org.slf4j.Logger logger"
+    ],
+    "methods": [
+      "doPost(HttpServletRequest, HttpServletResponse): void",
+      "forwardToResult(HttpServletRequest, HttpServletResponse, Logger): void",
+      "putNumberInRequest(String, HttpServletRequest): int",
+      "setResultToSum(HttpServletRequest, int, int): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.mathematics.Calculator"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.mathematics.TailRecursive": {
+    "fqcn": "com.coveros.training.mathematics.TailRecursive",
+    "kind": "interface",
+    "path": "src/main/java/com/coveros/training/mathematics/TailRecursive.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "epsilon(Stream<I>, Predicate<I>, Function<I, O>): O",
+      "tailie(BiFunction<M, N, I>, UnaryOperator<I>, Predicate<I>, Function<I, O>): BiFunction<M, N, O>"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.DbServlet": {
+    "fqcn": "com.coveros.training.persistence.DbServlet",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/DbServlet.java",
+    "annotations": [
+      "@WebServlet"
+    ],
+    "extends": [
+      "HttpServlet"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID",
+      "RESULT",
+      "logger"
+    ],
+    "fields": [
+      "IPersistenceLayer pl"
+    ],
+    "methods": [
+      "doGet(HttpServletRequest, HttpServletResponse): void"
+    ],
+    "uses": [
+      "com.coveros.training.helpers.ServletUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.PersistenceLayer"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.EmptyDataSource": {
+    "fqcn": "com.coveros.training.persistence.EmptyDataSource",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/EmptyDataSource.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "DataSource"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getConnection(): Connection",
+      "getConnection(String, String): Connection",
+      "getLogWriter(): PrintWriter",
+      "getLoginTimeout(): int",
+      "getParentLogger(): Logger",
+      "isWrapperFor(Class<?>): boolean",
+      "setLogWriter(PrintWriter): void",
+      "setLoginTimeout(int): void",
+      "unwrap(Class<T>): T"
+    ],
+    "uses": [
+      "com.coveros.training.persistence.NotImplementedException"
+    ],
+    "tables": [],
+    "doc": "This class only exists because we want no nulls in our system.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.IPersistenceLayer": {
+    "fqcn": "com.coveros.training.persistence.IPersistenceLayer",
+    "kind": "interface",
+    "path": "src/main/java/com/coveros/training/persistence/IPersistenceLayer.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "areCredentialsValid(String, String): Optional<Boolean>",
+      "cleanAndMigrateDatabase(): void",
+      "cleanDatabase(): void",
+      "createLoan(Book, Borrower, Date): long",
+      "deleteBook(long): void",
+      "deleteBorrower(long): void",
+      "getBorrowerName(long): Optional<String>",
+      "isEmpty(): boolean",
+      "listAllBooks(): Optional<List<Book>>",
+      "listAllBorrowers(): Optional<List<Borrower>>",
+      "listAvailableBooks(): Optional<List<Book>>",
+      "migrateDatabase(): void",
+      "runBackup(String): void",
+      "runRestore(String): void",
+      "saveNewBook(String): long",
+      "saveNewBorrower(String): long",
+      "saveNewUser(String): long",
+      "searchBooksById(long): Optional<Book>",
+      "searchBooksByTitle(String): Optional<Book>",
+      "searchBorrowerDataByName(String): Optional<Borrower>",
+      "searchBorrowersById(long): Optional<Borrower>",
+      "searchForLoanByBook(Book): Optional<Loan>",
+      "searchForLoanByBorrower(Borrower): Optional<List<Loan>>",
+      "searchForUserByName(String): Optional<User>",
+      "updateBorrower(long, String): void",
+      "updateUserWithPassword(long, String): void"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.domainobjects.User",
+      "com.coveros.training.library.domainobjects.Book",
+      "com.coveros.training.library.domainobjects.Borrower",
+      "com.coveros.training.library.domainobjects.Loan"
+    ],
+    "tables": [
+      "BOOK",
+      "BORROWER",
+      "LOAN",
+      "USER"
+    ],
+    "doc": "This is the only place in our application allowed to speak directly to the database.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.NotImplementedException": {
+    "fqcn": "com.coveros.training.persistence.NotImplementedException",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/NotImplementedException.java",
+    "annotations": [],
+    "extends": [
+      "RuntimeException"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.ParameterObject": {
+    "fqcn": "com.coveros.training.persistence.ParameterObject",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/ParameterObject.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Object data",
+      "Class<T> type"
+    ],
+    "methods": [
+      "createEmpty(): ParameterObject<Void>",
+      "equals(Object): boolean",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toString(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "a POJO container for the parameters for the {@link SqlData} object.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.PersistenceLayer": {
+    "fqcn": "com.coveros.training.persistence.PersistenceLayer",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/PersistenceLayer.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IPersistenceLayer"
+    ],
+    "constants": [],
+    "fields": [
+      "DataSource dataSource"
+    ],
+    "methods": [
+      "apply(ResultSet): R",
+      "areCredentialsValid(String, String): Optional<Boolean>",
+      "bytesToHex(byte[]): String",
+      "cleanAndMigrateDatabase(): void",
+      "cleanDatabase(): void",
+      "configureFlyway(): Flyway",
+      "createEmpty(): IPersistenceLayer",
+      "createExtractor(ThrowingFunction<Optional<T>, Exception>): Function<ResultSet, Optional<T>>",
+      "createHashedValueFromPassword(String): String",
+      "createLoan(Book, Borrower, Date): long",
+      "deleteBook(long): void",
+      "deleteBorrower(long): void",
+      "executeInsertOnPreparedStatement(SqlData<T>, PreparedStatement): long",
+      "executeInsertTemplate(String, String): long",
+      "executeUpdateOnPreparedStatement(SqlData<T>, PreparedStatement): void",
+      "executeUpdateTemplate(String, String): void",
+      "getBorrowerName(long): Optional<String>",
+      "isEmpty(): boolean",
+      "listAllBooks(): Optional<List<Book>>",
+      "listAllBorrowers(): Optional<List<Borrower>>",
+      "listAvailableBooks(): Optional<List<Book>>",
+      "listBooks(String, String): Optional<List<Book>>",
+      "migrateDatabase(): void",
+      "obtainConnectionPool(): JdbcConnectionPool",
+      "prepareStatementWithKeys(SqlData<T>, Connection): PreparedStatement",
+      "runBackup(String): void",
+      "runQuery(SqlData<R>): Optional<R>",
+      "runRestore(String): void",
+      "saveNewBook(String): long",
+      "saveNewBorrower(String): long",
+      "saveNewUser(String): long",
+      "searchBooksById(long): Optional<Book>",
+      "searchBooksByTitle(String): Optional<Book>",
+      "searchBorrowerDataByName(String): Optional<Borrower>",
+      "searchBorrowersById(long): Optional<Borrower>",
+      "searchForLoanByBook(Book): Optional<Loan>",
+      "searchForLoanByBorrower(Borrower): Optional<List<Loan>>",
+      "searchForUserByName(String): Optional<User>",
+      "throwingFunctionWrapper(ThrowingFunction<R, Exception>): Function<ResultSet, R>",
+      "updateBorrower(long, String): void",
+      "updateUserWithPassword(long, String): void"
+    ],
+    "uses": [
+      "com.coveros.training.authentication.domainobjects.User",
+      "com.coveros.training.helpers.CheckUtils",
+      "com.coveros.training.helpers.StringUtils",
+      "com.coveros.training.library.domainobjects.Book",
+      "com.coveros.training.library.domainobjects.Borrower",
+      "com.coveros.training.library.domainobjects.Loan",
+      "com.coveros.training.persistence.EmptyDataSource",
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.SqlData",
+      "com.coveros.training.persistence.SqlRuntimeException"
+    ],
+    "tables": [
+      "BOOK",
+      "BORROWER",
+      "LOAN",
+      "USER"
+    ],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.SqlData": {
+    "fqcn": "com.coveros.training.persistence.SqlData",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/SqlData.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String description",
+      "String preparedStatement",
+      "List<ParameterObject<?>> params",
+      "Function<ResultSet, Optional<R>> extractor"
+    ],
+    "methods": [
+      "addParameter(Object, Class<T>): void",
+      "applyParametersToPreparedStatement(PreparedStatement): void",
+      "createEmpty(): SqlData<T>",
+      "equals(Object): boolean",
+      "generateParams(Object[]): void",
+      "hashCode(): int",
+      "isEmpty(): boolean",
+      "toString(): String"
+    ],
+    "uses": [
+      "com.coveros.training.persistence.ParameterObject",
+      "com.coveros.training.persistence.SqlRuntimeException"
+    ],
+    "tables": [],
+    "doc": "This class encapsulates some of the actions related to injecting data into a prepared SQL statement, so that we are able to summarize what we want done without all the annoying boilerplate.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.persistence.SqlRuntimeException": {
+    "fqcn": "com.coveros.training.persistence.SqlRuntimeException",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/persistence/SqlRuntimeException.java",
+    "annotations": [],
+    "extends": [
+      "RuntimeException"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.coveros.training.tomcat.WebAppListener": {
+    "fqcn": "com.coveros.training.tomcat.WebAppListener",
+    "kind": "class",
+    "path": "src/main/java/com/coveros/training/tomcat/WebAppListener.java",
+    "annotations": [
+      "@WebListener"
+    ],
+    "extends": [],
+    "implements": [
+      "ServletContextListener"
+    ],
+    "constants": [],
+    "fields": [
+      "IPersistenceLayer pl"
+    ],
+    "methods": [
+      "contextDestroyed(ServletContextEvent): void",
+      "contextInitialized(ServletContextEvent): void"
+    ],
+    "uses": [
+      "com.coveros.training.persistence.IPersistenceLayer",
+      "com.coveros.training.persistence.PersistenceLayer"
+    ],
+    "tables": [],
+    "doc": "The purpose of this class is to run certain commands at the start-up of the application.",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

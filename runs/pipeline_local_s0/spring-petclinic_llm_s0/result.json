@@ -1,0 +1,196 @@
+{
+  "app": "spring-petclinic",
+  "verifier": "llm:deepseek-flash",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "context": "description+members"
+  },
+  "seconds_total": 108.35574958301731,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "customers": "Manages owners, their pets, pet types, and visit records as one cohesive clinic customer domain. Keeps owner, pet, and visit data together to avoid cross-service calls for core clinic workflows.",
+        "vets": "Manages veterinarian profiles, specialties, and vet directory queries. Owns vet-related caching and reference data for specialties.",
+        "clinic-web": "Provides the user-facing web entry points, welcome and demo error endpoints, and view orchestration for clinic pages. Acts as the edge/UI service that presents owner and vet capabilities to users."
+      },
+      "p_list": 0.68,
+      "mean_fit": 0.8214492753623189,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.springframework.samples.petclinic.model.NamedEntity": {
+          "service": "customers",
+          "p": 0.3333333333333333
+        },
+        "org.springframework.samples.petclinic.model.Person": {
+          "service": "customers",
+          "p": 0.3333333333333333
+        },
+        "org.springframework.samples.petclinic.owner.PetController": {
+          "service": "customers",
+          "p": 0.3333333333333333
+        },
+        "org.springframework.samples.petclinic.vet.VetController": {
+          "service": "customers",
+          "p": 0.3333333333333333
+        },
+        "org.springframework.samples.petclinic.model.BaseEntity": {
+          "service": "customers",
+          "p": 0.6
+        },
+        "org.springframework.samples.petclinic.PetClinicRuntimeHints": {
+          "service": "clinic-web",
+          "p": 0.8
+        },
+        "org.springframework.samples.petclinic.owner.OwnerController": {
+          "service": "clinic-web",
+          "p": 0.81
+        },
+        "org.springframework.samples.petclinic.owner.VisitController": {
+          "service": "customers",
+          "p": 0.86
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 23,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "customers",
+        "description": "Manages owners, their pets, pet types, and visit records as one cohesive clinic customer domain. Keeps owner, pet, and visit data together to avoid cross-service calls for core clinic workflows.",
+        "classes": [
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.Visit"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "Manages veterinarian profiles, specialties, and vet directory queries. Owns vet-related caching and reference data for specialties.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "clinic-web",
+        "description": "Provides the user-facing web entry points, welcome and demo error endpoints, and view orchestration for clinic pages. Acts as the edge/UI service that presents owner and vet capabilities to users.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.VisitController",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController",
+          "org.springframework.samples.petclinic.vet.VetController"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "customers",
+        "description": "Manages owners, their pets, pet types, and visit records as one cohesive clinic customer domain. Keeps owner, pet, and visit data together to avoid cross-service calls for core clinic workflows.",
+        "classes": [
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.Visit"
+        ]
+      },
+      {
+        "name": "vets",
+        "description": "Manages veterinarian profiles, specialties, and vet directory queries. Owns vet-related caching and reference data for specialties.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "clinic-web",
+        "description": "Provides the user-facing web entry points, welcome and demo error endpoints, and view orchestration for clinic pages. Acts as the edge/UI service that presents owner and vet capabilities to users.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.VisitController",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController",
+          "org.springframework.samples.petclinic.vet.VetController"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 3,
+      "prompt_tokens": 15486,
+      "completion_tokens": 16925,
+      "seconds": 91.44112224999117
+    },
+    "verifier": {
+      "calls": 47,
+      "prompt_tokens": 22190,
+      "completion_tokens": 8678,
+      "seconds": 93.68289521007682,
+      "unparseable_replies": 7
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 63.1578947368421,
+    "mojofm_unique_only": 66.66666666666667,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7368421052631579,
+    "assignment_macro_f1": 0.5789473684210525,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 63.1578947368421,
+    "mojofm_unique_only": 66.66666666666667,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7368421052631579,
+    "assignment_macro_f1": 0.5789473684210525,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

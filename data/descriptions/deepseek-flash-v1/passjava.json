@@ -1,0 +1,436 @@
+{
+  "com.passjava.config.PassJavaElasticsearchConfig": {
+    "class": "PassJavaElasticsearchConfig is only active when the property elasticsearch.enabled is true; it reads an Elasticsearch host (default localhost) and port (default 9200) from properties. It defines a bean that provides a RestHighLevelClient connected to that HTTP host and port.",
+    "methods": {
+      "restHighLevelClient(): RestHighLevelClient": "Creates and returns a RestHighLevelClient built from RestClient.builder using an HttpHost with the configured host, port, and the \"http\" scheme."
+    }
+  },
+  "com.passjava.constant.Constants": {
+    "class": "This class holds public static final constant values, including character set names (UTF-8, GBK), remote lookup and HTTP/HTTPS prefixes, success and failure codes, login status and action strings, pagination and sorting parameter names, a captcha expiration of 2 minutes, and the resource path prefix \"/profile\". It declares no methods.",
+    "methods": {}
+  },
+  "com.passjava.controller.AccessTokenController": {
+    "class": "Handles access-token records by calling AccessTokenService for listing, retrieving, saving, updating, and deleting them, returning results wrapped in R.",
+    "methods": {
+      "delete(Long[]): R": "Converts the Long array to a list, passes it to accessTokenService.removeByIds, and returns R.ok().",
+      "info(Long): R": "Gets an AccessTokenEntity by id from accessTokenService.getById and returns R.ok().put(\"accessToken\", accessToken).",
+      "list(Map<String, Object>): R": "Calls accessTokenService.queryPage(params) to get a PageUtils value and returns R.ok().put(\"page\", page).",
+      "save(AccessTokenEntity): R": "Passes the AccessTokenEntity to accessTokenService.save and returns R.ok().",
+      "update(AccessTokenEntity): R": "Passes the AccessTokenEntity to accessTokenService.updateById and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.BannerController": {
+    "class": "BannerController handles requests under content/banner by calling a BannerService to list, retrieve, save, update, and delete banner entities, returning R response objects.",
+    "methods": {
+      "delete(Long[]): R": "Takes an array of IDs from the request body, converts it to a list, calls bannerService.removeByIds on that list, and returns R.ok().",
+      "info(Long): R": "Takes an ID from the path, calls bannerService.getById(id), and returns R.ok() with the retrieved BannerEntity stored under \"banner\".",
+      "list(Map<String, Object>): R": "Takes request parameters as a map, calls bannerService.queryPage(params), and returns R.ok() with the resulting PageUtils stored under \"page\".",
+      "save(BannerEntity): R": "Takes a BannerEntity from the request body, calls bannerService.save(banner), and returns R.ok().",
+      "update(BannerEntity): R": "Takes a BannerEntity from the request body, calls bannerService.updateById(banner), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.ChannelController": {
+    "class": "Mapped at channel/channel, it exposes endpoints that read, save, update, and delete ChannelEntity records and return R responses.",
+    "methods": {
+      "delete(Long[]): R": "Takes an array of Long ids from the request body, converts it to a list, calls removeByIds with that list, and returns R.ok().",
+      "info(Long): R": "Takes an id path variable, calls getById(id), and returns R.ok() with the resulting ChannelEntity under key \"channel\".",
+      "list(Map<String, Object>): R": "Takes request parameters as a Map, calls queryPage(params), and returns R.ok() with the resulting PageUtils under key \"page\".",
+      "save(ChannelEntity): R": "Takes a ChannelEntity from the request body, calls save(channel), and returns R.ok().",
+      "update(ChannelEntity): R": "Takes a ChannelEntity from the request body, calls updateById(channel), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.GrowthChangeHistoryController": {
+    "class": "Handles requests under member/growthchangehistory for membership points/growth value change history records, using an autowired growthChangeHistoryService to page, fetch, save, update, and remove records and returning R responses.",
+    "methods": {
+      "delete(Long[]): R": "Converts the Long[] ids to a list with Arrays.asList(ids), calls growthChangeHistoryService.removeByIds(list), and returns R.ok().",
+      "info(Long): R": "Calls growthChangeHistoryService.getById(id), gets a GrowthChangeHistoryEntity, and returns R.ok().put(\"growthChangeHistory\", growthChangeHistory).",
+      "list(Map<String, Object>): R": "Calls growthChangeHistoryService.queryPage(params), gets a PageUtils page, and returns R.ok().put(\"page\", page).",
+      "save(GrowthChangeHistoryEntity): R": "Calls growthChangeHistoryService.save(growthChangeHistory) with the request body entity and returns R.ok().",
+      "update(GrowthChangeHistoryEntity): R": "Calls growthChangeHistoryService.updateById(growthChangeHistory) with the request body entity and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.MemberController": {
+    "class": "MemberController handles requests under member/member to retrieve member information, list members, save, update and delete members, create a member by sending a coupon, and return a test member study-time response using MemberService and StudyTimeService.",
+    "methods": {
+      "createMember(MemberEntity): R": "Calls memberService.sendCoupon(1) and returns R.ok(); it does not save or otherwise use the provided MemberEntity.",
+      "delete(Long[]): R": "Converts the Long[] ids to a list, calls memberService.removeByIds(...), and returns R.ok().",
+      "getMemberStudyTimeListTest(Long): R": "Creates a MemberEntity with the given id and nickname \"悟空聊架构\", calls studyTimeService.queryPage(null), and returns R.ok() with \"member\" and \"studytime\" values.",
+      "info(): R": "Returns R.ok() without adding any data.",
+      "info(Long): R": "Calls memberService.getById(id) and returns R.ok() with the resulting MemberEntity under \"member\".",
+      "list(Map<String, Object>): R": "Calls memberService.queryPage(params) and returns R.ok() with the resulting PageUtils under \"page\".",
+      "save(MemberEntity): R": "Calls memberService.save(member) and returns R.ok().",
+      "update(MemberEntity): R": "Calls memberService.updateById(member) and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.NewsController": {
+    "class": "NewsController handles requests under content/news to list news, get one news item by id, save a news item, update a news item, and delete news items, returning R responses. It delegates those operations to the injected newsService field.",
+    "methods": {
+      "delete(Long[]): R": "Takes an array of ids from the request body, converts it with Arrays.asList, calls newsService.removeByIds on that list, and returns R.ok().",
+      "info(Long): R": "Takes an id path variable, calls newsService.getById(id), and returns R.ok().put(\"news\", news) with the retrieved NewsEntity.",
+      "list(Map<String, Object>): R": "Takes request parameters as a map, calls newsService.queryPage(params), and returns R.ok().put(\"page\", page) with the resulting PageUtils.",
+      "save(NewsEntity): R": "Takes a NewsEntity from the request body, calls newsService.save(news), and returns R.ok().",
+      "update(NewsEntity): R": "Takes a NewsEntity from the request body, calls newsService.updateById(news), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.QuestionAppController": {
+    "class": "Handles requests mapped under \"question/v1/app/question\"; it holds an injected IQuestionService and uses it to fetch question data, returning results wrapped in R responses and logging elapsed time.",
+    "methods": {
+      "info(Long): R": "Calls questionService.info(id) to retrieve a QuestionEntity and returns R.ok() with that question stored under the key \"question\".",
+      "list(String): R": "Records the current time, calls questionService.list(type) to get a List<QuestionEntity>, logs the elapsed milliseconds, and returns R.ok() with the list stored under the key \"list\"."
+    }
+  },
+  "com.passjava.controller.QuestionController": {
+    "class": "Handles HTTP requests under question/v1/admin/question for question data and uses an autowired IQuestionService to query, save, update, delete, and remove questions, returning R responses; some methods also log timing or use the hot cache.",
+    "methods": {
+      "create(QuestionEntity): R": "Takes a validated request-body QuestionEntity, calls questionService.createQuestion(question), and returns R.ok().",
+      "delete(Long[]): R": "Evicts the hot cache, converts the Long[] ids to a list, calls questionService.removeByIds(list), and returns R.ok().",
+      "info(Long): R": "Calls questionService.info(id) and returns R.ok().put(\"question\", question).",
+      "list(Page<QuestionEntity>, Map<String, Object>): R": "Records the start time, calls questionService.queryPage1(page, params), logs the elapsed time, and returns R.ok().put(\"page\", page1).",
+      "remove(Long): R": "Evicts the hot cache, calls questionService.removeById(id), and returns R.ok().",
+      "save(QuestionEntity): R": "Takes a validated request-body QuestionEntity, calls questionService.saveQuestion(question), and returns R.ok().",
+      "test(): int": "Returns 222 and is annotated with @Cacheable(value = \"hot\", key = \"#root.method.name\").",
+      "update(QuestionEntity): R": "Takes a request-body QuestionEntity, calls questionService.updateQuestion(question), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.SearchController": {
+    "class": "This class handles HTTP requests under the \"search\" path, receiving a question model or search parameters and passing them to a SearchService, returning its results.",
+    "methods": {
+      "saveQuestion(QuestionEsModel): R": "Receives a QuestionEsModel in the request body via POST /search/question/save and returns the result of calling searchService.saveQuestion with that model.",
+      "search(String, Long, Integer): Object": "Handles GET /search/question/search, taking optional keyword and id parameters and an optional pageNum defaulting to 1, and returns whatever searchService.search(keyword, id, pageNum) returns."
+    }
+  },
+  "com.passjava.controller.StudyTimeController": {
+    "class": "StudyTimeController handles requests under \"study/studytime\" for study-time records, using a StudyTimeService to page, retrieve, save, update, and delete StudyTimeEntity data and returning R responses.",
+    "methods": {
+      "delete(Long[]): R": "Takes an array of Long ids, converts it to a list with Arrays.asList, calls studyTimeService.removeByIds on that list, and returns R.ok().",
+      "getMemberStudyTimeListTest(Long): R": "Takes a Long id but does not use it, creates a new StudyTimeEntity, sets its totalTime to 100 and quesTypeId to 1L, and returns R.ok() with that entity under \"studytime\".",
+      "info(Long): R": "Takes a Long id, calls studyTimeService.getById(id) to retrieve a StudyTimeEntity, and returns R.ok() with it under \"studyTime\".",
+      "list(Map<String, Object>): R": "Takes a parameter map, calls studyTimeService.queryPage(params) to get a PageUtils page, and returns R.ok() with the page under \"page\".",
+      "save(StudyTimeEntity): R": "Takes a StudyTimeEntity, calls studyTimeService.save(studyTime), and returns R.ok().",
+      "update(StudyTimeEntity): R": "Takes a StudyTimeEntity, calls studyTimeService.updateById(studyTime), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.TypeController": {
+    "class": "TypeController handles requests under question/type using its autowired typeService field to read, save, update, and delete TypeEntity data, returning R responses.",
+    "methods": {
+      "delete(Long[]): R": "Converts the Long[] ids to a list with Arrays.asList, calls typeService.removeByIds on it, and returns R.ok().",
+      "getAll(): R": "Calls typeService.getTypeEntityList and returns R.ok() with the resulting list under \"data\".",
+      "getAllWithLock(): R": "Calls typeService.getTypeEntityListWithLock and returns R.ok() with the resulting list under \"data\".",
+      "info(Long): R": "Takes an id path variable, calls typeService.getById(id), and returns R.ok() with the resulting TypeEntity under \"type\".",
+      "list(Map<String, Object>): R": "Takes request parameters as a map, calls typeService.queryPage(params), and returns R.ok() with the resulting PageUtils under \"page\".",
+      "save(TypeEntity): R": "Takes a TypeEntity request body, calls typeService.save(type), and returns R.ok().",
+      "update(TypeEntity): R": "Takes a TypeEntity request body, calls typeService.updateById(type), and returns R.ok()."
+    }
+  },
+  "com.passjava.controller.ViewLogController": {
+    "class": "Handles requests mapped under study/viewlog for learning user view log records, using ViewLogEntity data and a query parameter map, and returns R responses that contain a page or a viewLog where applicable.",
+    "methods": {
+      "delete(Long[]): R": "Takes an array of Long ids from the request body, calls removeByIds(Arrays.asList(ids)), and returns R.ok().",
+      "info(Long): R": "Takes an id path variable, calls getById(id), and returns R.ok() with the found ViewLogEntity under key viewLog.",
+      "list(Map<String, Object>): R": "Takes request parameters as a Map, calls queryPage(params), and returns R.ok() with the resulting page under key page.",
+      "save(ViewLogEntity): R": "Takes a ViewLogEntity from the request body, calls save(viewLog), and returns R.ok().",
+      "update(ViewLogEntity): R": "Takes a ViewLogEntity from the request body, calls updateById(viewLog), and returns R.ok()."
+    }
+  },
+  "com.passjava.dao.AccessTokenDao": {
+    "class": "This interface is annotated with @Mapper and extends BaseMapper<AccessTokenEntity>, tying it to the AccessTokenEntity channel-authentication table so that standard MyBatis-Plus mapper operations for that entity are available through it. It declares no fields and no methods of its own.",
+    "methods": {}
+  },
+  "com.passjava.dao.BannerDao": {
+    "class": "BannerDao is a MyBatis mapper interface for the content banner advertisement table; it extends BaseMapper<BannerEntity>, so it inherits generic CRUD operations for BannerEntity records without declaring any methods of its own.",
+    "methods": {}
+  },
+  "com.passjava.dao.ChannelDao": {
+    "class": "This is a mapper interface for the channel table (渠道-渠道表). It is annotated with @Mapper and extends BaseMapper<ChannelEntity>, so it is tied to the ChannelEntity type and inherits the base mapper's data access behaviour rather than declaring any methods of its own.",
+    "methods": {}
+  },
+  "com.passjava.dao.GrowthChangeHistoryDao": {
+    "class": "This is a MyBatis mapper interface for the member growth (points) value change history table, extending BaseMapper<GrowthChangeHistoryEntity> so that it is bound to the GrowthChangeHistoryEntity type and inherits its base data access operations. It declares no methods of its own and only carries the @Mapper annotation.",
+    "methods": {}
+  },
+  "com.passjava.dao.MemberDao": {
+    "class": "MemberDao is a MyBatis mapper interface for the member table, extending BaseMapper<MemberEntity> to provide base data access operations for MemberEntity. It also declares one method for retrieving a member by user ID.",
+    "methods": {
+      "getMemberByUserId(String): MemberEntity": "Returns the MemberEntity associated with the given userId string."
+    }
+  },
+  "com.passjava.dao.NewsDao": {
+    "class": "NewsDao is a MyBatis mapper interface for the content/news table. It extends BaseMapper<NewsEntity>, inheriting generic CRUD operations for NewsEntity records without declaring any methods of its own.",
+    "methods": {}
+  },
+  "com.passjava.dao.QuestionDao": {
+    "class": "An interface for the question table that extends BaseMapper<QuestionEntity> and declares two methods returning question entities.",
+    "methods": {
+      "listForApp(String): List<QuestionEntity>": "Returns a list of QuestionEntity for the given type string; the implementation is not shown.",
+      "selectPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>": "Returns an IPage of QuestionEntity using the supplied page object and parameter map; the implementation is not shown."
+    }
+  },
+  "com.passjava.dao.StudyTimeDao": {
+    "class": "StudyTimeDao is a mapper interface for the user study-time table. By extending BaseMapper<StudyTimeEntity>, it inherits CRUD operations for reading and writing StudyTimeEntity records through MyBatis-Plus, and it is marked with @Mapper for MyBatis scanning.",
+    "methods": {}
+  },
+  "com.passjava.dao.TypeDao": {
+    "class": "This interface is annotated with @Mapper and extends BaseMapper<TypeEntity>, tying it to the TypeEntity record for the question-question type table. It declares no methods of its own, so the data it reads and writes comes from the inherited BaseMapper operations on TypeEntity.",
+    "methods": {}
+  },
+  "com.passjava.dao.ViewLogDao": {
+    "class": "This is a MyBatis mapper interface annotated with @Mapper that extends BaseMapper<ViewLogEntity>, tying it to the ViewLogEntity type, which the Javadoc describes as the study/user study browsing record table. It declares no methods of its own and therefore only inherits the data access operations provided by BaseMapper for reading and changing ViewLogEntity records.",
+    "methods": {}
+  },
+  "com.passjava.dto.QuestionEsModel": {
+    "class": "Holds a question record for ES with four fields: a Long id, a String title, a String answer, and a String typeName. It is annotated with Lombok's @Data, which generates getters, setters, and related methods at compile time.",
+    "methods": {}
+  },
+  "com.passjava.entity.AccessTokenEntity": {
+    "class": "This class is a serializable Lombok @Data entity mapped to the chms_access_token table, holding an id, an access token string, an expiration date, a channel id, a deletion flag, and creation and update timestamps.",
+    "methods": {}
+  },
+  "com.passjava.entity.BannerEntity": {
+    "class": "BannerEntity represents a content banner advertising record mapped to the cms_banner table, holding the banner ID, image path, title, display order, enable flag, render type, render URL, deletion flag, creation time, and update time. It implements Serializable and uses Lombok @Data to generate accessors for these fields.",
+    "methods": {}
+  },
+  "com.passjava.entity.ChannelEntity": {
+    "class": "A serializable entity mapped to the database table chms_channel that holds channel data: a Long id, the channel name, appid, appsecret, an Integer delete flag (0 = normal, 1 = deleted), and the creation and update timestamps. It uses Lombok's @Data to generate getters, setters, and other standard methods, with @TableId marking id as the table's primary key.",
+    "methods": {}
+  },
+  "com.passjava.entity.GrowthChangeHistoryEntity": {
+    "class": "This class represents a membership growth/points value change history record and is mapped to the table ums_growth_change_history. It holds an id, member id, changed count, note, source type, deletion flag, creation time, and update time, and it is serializable.",
+    "methods": {}
+  },
+  "com.passjava.entity.MemberEntity": {
+    "class": "MemberEntity is a serializable class mapped to the ums_member table that holds member data such as id, WeChat openids and unionid, level id, username, password, nickname, phone, email, avatar, gender, birth date, city, source type, points, registration time, deletion flag, creation and update times, and user id. Its fields are private, and the class uses Lombok @Data.",
+    "methods": {}
+  },
+  "com.passjava.entity.NewsEntity": {
+    "class": "NewsEntity is a serializable data holder mapped to the database table cms_news that represents a content/news record. It stores an id plus fields for image path, title, sort order, jump/render path, whether it is shown, a deletion flag (0 normal, 1 deleted), and creation and update timestamps.",
+    "methods": {}
+  },
+  "com.passjava.entity.QuestionEntity": {
+    "class": "QuestionEntity is a serializable data holder mapped to the qms_question table that represents a question record, storing its id, title, answer, difficulty level, display order, subtitle, type, type comments (a non-persistent field), enable flag, delete flag, and creation/update timestamps. The level and displayOrder fields carry a @Positive validation constraint, and Lombok's @Data generates getters and setters for all fields.",
+    "methods": {}
+  },
+  "com.passjava.entity.StudyTimeEntity": {
+    "class": "StudyTimeEntity is a serializable data holder mapped to the sms_study_time table; it stores an id, question type id, member id, total study time in minutes, deletion flag, creation time, and update time. It uses Lombok @Data and declares a fixed serialVersionUID.",
+    "methods": {}
+  },
+  "com.passjava.entity.TypeEntity": {
+    "class": "TypeEntity is a serializable data class mapped to the qms_type table. It holds an id marked as the table id, plus type name, comments, logo URL, delete flag, creation time, and update time values.",
+    "methods": {}
+  },
+  "com.passjava.entity.ViewLogEntity": {
+    "class": "Represents a user study view-log record stored in the table sms_view_log, holding an id, the question id (quesId), question type id (quesType), user id (memberId), a delete flag (delFlag, 0 = normal, 1 = deleted), and creation and update timestamps; it is serializable and uses Lombok-generated accessors.",
+    "methods": {}
+  },
+  "com.passjava.exception.PassjavaExceptionControllerAdvice": {
+    "class": "This class defines exception-handling methods that log errors and return R response objects for exceptions from controllers in com.passjava.controller. It handles validation errors by collecting field names and default messages into a map placed under \"data\" in the returned R.",
+    "methods": {
+      "handleException(Throwable): R": "Logs the Throwable and returns an R error using the UNKNOWN_EXCEPTION code and message.",
+      "handleValidException(MethodArgumentNotValidException): R": "Logs the validation exception, reads its BindingResult, builds a map of field names to default messages, and returns an R error using the VALID_EXCEPTION code and message with that map under \"data\"."
+    }
+  },
+  "com.passjava.service.AccessTokenService": {
+    "class": "This interface represents access-token operations and extends IService for AccessTokenEntity.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Takes a map of parameters and returns a PageUtils result."
+    }
+  },
+  "com.passjava.service.BannerService": {
+    "class": "BannerService is an interface associated with BannerEntity that extends IService<BannerEntity> and declares one queryPage method.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Takes a Map<String, Object> of parameters and returns a PageUtils; the source shows only the declaration, not an implementation."
+    }
+  },
+  "com.passjava.service.ChannelService": {
+    "class": "Declares an interface that extends IService<ChannelEntity>, associating it with ChannelEntity data, and defines a paged query method.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Takes a parameter map and returns a PageUtils result for a paged query."
+    }
+  },
+  "com.passjava.service.GrowthChangeHistoryService": {
+    "class": "This is a service interface for points (growth) change history that extends IService<GrowthChangeHistoryEntity>, so it inherits the standard persistence operations for GrowthChangeHistoryEntity records and adds one paged query method.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Takes a map of query parameters and returns a PageUtils object, providing a paged result for growth change history records."
+    }
+  },
+  "com.passjava.service.IQuestionService": {
+    "class": "IQuestionService is an interface for question operations that extends IService<QuestionEntity> and declares methods to retrieve, list, page, create, save, and update QuestionEntity objects.",
+    "methods": {
+      "createQuestion(QuestionEntity): boolean": "Declares an operation that accepts a QuestionEntity and returns a boolean.",
+      "info(Long): QuestionEntity": "Declares an operation that accepts a Long id and returns a QuestionEntity.",
+      "list(String): List<QuestionEntity>": "Declares an operation that accepts a String type and returns a List of QuestionEntity objects.",
+      "queryPage(Map<String, Object>): PageUtils": "Declares an operation that accepts a Map of parameters and returns a PageUtils object.",
+      "queryPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>": "Declares an operation that accepts an IPage of QuestionEntity and a Map of parameters and returns an IPage of QuestionEntity.",
+      "saveQuestion(QuestionEntity): boolean": "Declares an operation that accepts a QuestionEntity and returns a boolean.",
+      "updateQuestion(QuestionEntity): boolean": "Declares an operation that accepts a QuestionEntity and returns a boolean."
+    }
+  },
+  "com.passjava.service.ITypeService": {
+    "class": "This interface extends IService<TypeEntity> and defines operations for question type data, including paged querying and cached list retrieval.",
+    "methods": {
+      "getTypeEntityList(): List<TypeEntity>": "Returns the list of TypeEntity question types and is documented as using a cache.",
+      "getTypeEntityListWithLock(): List<TypeEntity>": "Returns the TypeEntity list while using a local lock to protect the cache, replacing a distributed lock in a single-node application.",
+      "queryPage(Map<String, Object>): PageUtils": "Returns a PageUtils result for the supplied query parameters."
+    }
+  },
+  "com.passjava.service.MemberService": {
+    "class": "MemberService is an interface for member records that extends IService<MemberEntity>. It declares methods to retrieve a member by user ID, query a page using parameters, and send coupons by number.",
+    "methods": {
+      "getMemberByUserId(String): MemberEntity": "Declares a method that returns a MemberEntity for the given userId.",
+      "queryPage(Map<String, Object>): PageUtils": "Declares a method that returns a PageUtils using the given parameter map.",
+      "sendCoupon(int): String": "Declares a method that returns a String for the given num and can throw an Exception."
+    }
+  },
+  "com.passjava.service.NewsService": {
+    "class": "Represents an interface for news information, extending IService<NewsEntity> to provide operations for NewsEntity objects and declaring a page-query method.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Accepts query parameters in a Map and returns a PageUtils object."
+    }
+  },
+  "com.passjava.service.SearchService": {
+    "class": "SearchService declares two operations: saving a QuestionEsModel to ES and searching for questions using a keyword, an id, and a page number.",
+    "methods": {
+      "saveQuestion(QuestionEsModel): R": "Declares an operation that saves the given QuestionEsModel to ES and returns an R.",
+      "search(String, Long, Integer): Object": "Declares an operation that searches questions using the given keyword, id, and page number and returns an Object."
+    }
+  },
+  "com.passjava.service.StudyTimeService": {
+    "class": "This is an interface for study-time data that extends IService<StudyTimeEntity>, so it inherits the standard service operations for the StudyTimeEntity type. It declares one method that returns a PageUtils object.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Takes a map of parameters and returns a PageUtils result; the source shows only the declaration, with no implementation details."
+    }
+  },
+  "com.passjava.service.ViewLogService": {
+    "class": "This interface is for browsing-record functionality and extends IService<ViewLogEntity>, inheriting its methods for ViewLogEntity.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Declares a method that takes a map of parameters and returns a PageUtils object."
+    }
+  },
+  "com.passjava.service.impl.AccessTokenServiceImpl": {
+    "class": "Uses AccessTokenDao and AccessTokenEntity to access access-token records and provides a paged query operation.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page from the given parameters, queries AccessTokenEntity records with an empty QueryWrapper, and returns the result wrapped in a PageUtils object."
+    }
+  },
+  "com.passjava.service.impl.BannerServiceImpl": {
+    "class": "BannerServiceImpl extends ServiceImpl<BannerDao, BannerEntity> and implements BannerService; it provides a paged query for BannerEntity records using parameters supplied in a Map.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Creates a page from the given params with Query<BannerEntity>, calls this.page with that page and an empty QueryWrapper<BannerEntity>, then returns a PageUtils built from the resulting IPage<BannerEntity>."
+    }
+  },
+  "com.passjava.service.impl.ChannelServiceImpl": {
+    "class": "It is a Spring-managed implementation tied to ChannelEntity and ChannelDao that supports paged queries over channel records, extending MyBatis-Plus ServiceImpl and implementing ChannelService.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a MyBatis-Plus page object from the supplied params, runs a paged query over ChannelEntity with an empty QueryWrapper, and returns the result wrapped in a PageUtils object."
+    }
+  },
+  "com.passjava.service.impl.GrowthChangeHistoryServiceImpl": {
+    "class": "This class is a Spring service for GrowthChangeHistoryEntity that extends MyBatis-Plus ServiceImpl with GrowthChangeHistoryDao and implements GrowthChangeHistoryService. It provides a paged query over growth change history records.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page request from the given parameter map and an empty query wrapper, calls page(...) to retrieve a page of GrowthChangeHistoryEntity records, and returns it wrapped in a PageUtils object."
+    }
+  },
+  "com.passjava.service.impl.MemberServiceImpl": {
+    "class": "MemberServiceImpl is annotated @Service(\"memberService\"), implements MemberService, and extends ServiceImpl<MemberDao, MemberEntity>; it provides member lookup by user ID, paged member queries, and coupon-sending validation.",
+    "methods": {
+      "getMemberByUserId(String): MemberEntity": "Calls baseMapper.getMemberByUserId(userId) and returns the resulting MemberEntity.",
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page from params with new Query<MemberEntity>().getPage(params), calls this.page with that page and an empty QueryWrapper<MemberEntity>, and returns new PageUtils(page).",
+      "sendCoupon(int): String": "If num is less than or equal to 0, throws new Exception(\"发放的优惠券数量必须大于 0\"); otherwise returns the string \"success\"."
+    }
+  },
+  "com.passjava.service.impl.NewsServiceImpl": {
+    "class": "NewsServiceImpl is a Spring service implementation for NewsEntity that extends ServiceImpl<NewsDao, NewsEntity> and implements NewsService, using NewsDao for data access.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page from the given params using Query<NewsEntity>, queries NewsEntity with an empty QueryWrapper via this.page, and returns the result wrapped in PageUtils."
+    }
+  },
+  "com.passjava.service.impl.QuestionServiceImpl": {
+    "class": "Provides question operations for QuestionEntity using inherited persistence methods and QuestionDao, with an injected ITypeService and an optional SearchService; it can query, save, update, and also copy questions into QuestionEsModel and submit them to search when available.",
+    "methods": {
+      "createQuestion(QuestionEntity): boolean": "Calls save(question) and returns its boolean result.",
+      "info(Long): QuestionEntity": "Returns the QuestionEntity from getById(id).",
+      "list(String): List<QuestionEntity>": "Returns the result of baseMapper.listForApp(type).",
+      "queryPage(Map<String, Object>): PageUtils": "Reads key and type from params, builds a QueryWrapper matching id/title/answer for key and type for type, pages with Query and this.page, and returns a new PageUtils wrapping the page.",
+      "queryPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>": "Returns baseMapper.selectPage1(page, params).",
+      "saveEs(QuestionEntity): void": "Creates a QuestionEsModel, copies properties from the question, looks up its type via typeService.getById(question.getType()), sets typeName when a TypeEntity is found, and calls searchService.saveQuestion(esModel).",
+      "saveQuestion(QuestionEntity): boolean": "Calls save(question), stores the result, calls saveEs(question) when searchService is non-null, and returns the save result.",
+      "updateQuestion(QuestionEntity): boolean": "Calls updateById(question), calls saveEs(question) when searchService is non-null, and returns true."
+    }
+  },
+  "com.passjava.service.impl.SearchServiceImpl": {
+    "class": "Implements a search service that writes question documents into the Elasticsearch index named \"question\" and queries that index, using an injected RestHighLevelClient that may be absent, in which case saves are skipped and searches return an error. Results are wrapped in R responses, with errors returned on IO failures.",
+    "methods": {
+      "saveQuestion(QuestionEsModel): R": "If the Elasticsearch client is null, logs a warning and returns R.ok() without calling it; otherwise builds an IndexRequest on the \"question\" index with the model's id as document id and the model serialized to JSON as source, calls client.index, logs the returned id, and returns R.ok(), or returns R.error(\"保存到ES失败\") if an IOException occurs.",
+      "search(String, Long, Integer): Object": "If the client is null, logs a warning and returns R.error(\"搜索服务不可用\"); otherwise builds a bool query that must multi-match the keyword against title, answer and typeName when the keyword is non-empty and filters by a term query on id when id is non-null, pages from (pageNum or 1 minus one) times 10 with size 10, searches the \"question\" index, parses each hit's source JSON into QuestionEsModel, computes total hits and total pages, and returns R.ok().put(\"data\", result) with questionList, total, pageNum and totalPages, or R.error(\"搜索失败\") on IOException."
+    }
+  },
+  "com.passjava.service.impl.StudyTimeServiceImpl": {
+    "class": "A service implementation for study time records that extends ServiceImpl<StudyTimeDao, StudyTimeEntity>, giving it paging over StudyTimeEntity data accessed through StudyTimeDao. It provides a single queryPage method that returns paginated study time records.",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page object from the given params via new Query<StudyTimeEntity>().getPage(params) and retrieves a page of StudyTimeEntity using an empty QueryWrapper, then wraps the resulting IPage in a PageUtils and returns it."
+    }
+  },
+  "com.passjava.service.impl.TypeServiceImpl": {
+    "class": "Handles TypeEntity records using MyBatis-Plus CRUD/page methods and a Redis string cache keyed by \"typeEntityList\"; it provides paged queries and cached list retrieval, with one variant using a synchronized block and double-checked cache lookup.",
+    "methods": {
+      "getDataFromDbWithCache(): List<TypeEntity>": "Rechecks the Redis key \"typeEntityList\", returns the parsed list if present; otherwise reads all TypeEntity records with this.list(), stores their JSON under that key for 1 day, and returns the database list.",
+      "getTypeEntityList(): List<TypeEntity>": "Returns the parsed list from Redis key \"typeEntityList\" if non-empty; otherwise prints a cache-empty message, reads all TypeEntity records with this.list(), stores their JSON for 1 day, and returns the database list.",
+      "getTypeEntityListWithLock(): List<TypeEntity>": "Tries Redis key \"typeEntityList\" without locking and returns the parsed list if present; otherwise enters synchronized(this), prints the current thread id, and returns getDataFromDbWithCache().",
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page using new Query<TypeEntity>().getPage(params) and an empty QueryWrapper<TypeEntity>, calls this.page(...), and wraps the result in PageUtils."
+    }
+  },
+  "com.passjava.service.impl.ViewLogServiceImpl": {
+    "class": "A class named ViewLogServiceImpl that extends ServiceImpl<ViewLogDao, ViewLogEntity>, implements ViewLogService, and is annotated @Service(\"viewLogService\").",
+    "methods": {
+      "queryPage(Map<String, Object>): PageUtils": "Builds a page from the given parameter map and an empty QueryWrapper<ViewLogEntity>, calls this.page(...), and returns a new PageUtils wrapping the resulting page."
+    }
+  },
+  "com.passjava.utils.Constant": {
+    "class": "Holds constant values used across the code: a super administrator ID (1), string keys for paging and sorting parameters (page, limit, sidx, order, asc), and three enums (MenuType, ScheduleStatus, CloudService) whose constants each store an associated integer.",
+    "methods": {
+      "getValue(): int": "Returns the integer value stored in the enum constant (0/1/2 for MenuType, 0/1 for ScheduleStatus, 1/2/3 for CloudService)."
+    }
+  },
+  "com.passjava.utils.PageUtils": {
+    "class": "PageUtils is a serializable pagination data holder that stores a list of records along with total record count, page size, total page count, and current page number. It can be constructed from a list and counts, computing total pages from totalCount divided by pageSize, or from an IPage by copying its records, total, size, current page, and pages.",
+    "methods": {
+      "getCurrPage(): int": "Returns the stored current page number.",
+      "getList(): List<?>": "Returns the stored list of records.",
+      "getPageSize(): int": "Returns the stored number of records per page.",
+      "getTotalCount(): int": "Returns the stored total record count.",
+      "getTotalPage(): int": "Returns the stored total page count.",
+      "setCurrPage(int): void": "Sets the current page number to the given value.",
+      "setList(List<?>): void": "Sets the stored list of records to the given list.",
+      "setPageSize(int): void": "Sets the number of records per page to the given value.",
+      "setTotalCount(int): void": "Sets the total record count to the given value.",
+      "setTotalPage(int): void": "Sets the total page count to the given value."
+    }
+  },
+  "com.passjava.utils.Query": {
+    "class": "A generic query helper that builds a MyBatis-Plus Page object from a map of request parameters, reading the page number (Constant.PAGE) and limit (Constant.LIMIT) as strings defaulting to 1 and 10, storing the created Page back into the map under Constant.PAGE, and applying an ascending or descending order on an order field read from Constant.ORDER_FIELD and Constant.ORDER after passing the field through SQLFilter.sqlInject.",
+    "methods": {
+      "getPage(Map<String, Object>): IPage<T>": "Calls the three-argument getPage with a null default order field and false, so no default ordering is applied.",
+      "getPage(Map<String, Object>, String, boolean): IPage<T>": "Reads page and limit from the map (defaults 1 and 10), creates a Page, puts it into the map under Constant.PAGE, cleans the order field with SQLFilter.sqlInject, returns the page ordered by the map's order field when both order field and order are non-empty (ascending if order equals ASC ignoring case, else descending), otherwise returns the page ordered by the given default order field (ascending if the boolean is true) or unordered if that field is blank."
+    }
+  },
+  "com.passjava.utils.R": {
+    "class": "R is a HashMap<String, Object> subclass that holds response data; its constructor sets \"code\" to 0 and \"msg\" to \"success\". It provides static methods to build error or success response maps and a fluent put method.",
+    "methods": {
+      "put(String, Object): R": "Calls the HashMap put method with the key and value, then returns this R."
+    }
+  },
+  "com.passjava.utils.RRException": {
+    "class": "RRException is a custom runtime exception that stores a message string and an integer code defaulting to 500. Its constructors set the message and optionally the code and cause, passing the message and throwable to the RuntimeException superclass.",
+    "methods": {
+      "getCode(): int": "Returns the stored integer code.",
+      "getMsg(): String": "Returns the stored message string.",
+      "setCode(int): void": "Sets the stored integer code to the given value.",
+      "setMsg(String): void": "Sets the stored message string to the given value."
+    }
+  },
+  "com.passjava.xss.SQLFilter": {
+    "class": "SQLFilter provides a static method that filters a string for SQL injection by removing certain characters, lowercasing the text, and rejecting strings containing listed keywords. It returns the modified string or throws an RRException when a keyword is found.",
+    "methods": {
+      "sqlInject(String): String": "If the input is blank it returns null; otherwise it removes single quotes, double quotes, semicolons, and backslashes, converts the string to lowercase, throws RRException(\"包含非法字符\") if it contains any of the keywords master, truncate, insert, select, delete, update, declare, alter, or drop, and returns the resulting string."
+    }
+  }
+}

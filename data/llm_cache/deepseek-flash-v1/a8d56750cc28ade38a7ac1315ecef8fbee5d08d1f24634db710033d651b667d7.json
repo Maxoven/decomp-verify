@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"services\":[{\"name\":\"catalog\",\"description\":\"Owns product catalog master data, including catalog items, SKU details, pricing, inventory, and lead times.\"},{\"name\":\"dealer\",\"description\":\"Owns dealer master data, including dealer contact, address, email, and phone information used when creating and updating quotes.\"},{\"name\":\"ordering\",\"description\":\"Owns the transactional order lifecycle from quotes through orders to shipments and deliveries, including order events, status changes, shipment records, and delivery aggregation.\"}]}",
+ "prompt_tokens": 17127,
+ "completion_tokens": 4599,
+ "seconds": 27.715453417011304
+}

@@ -1,0 +1,2412 @@
+{
+  "com.central.constant.CommonConstant": {
+    "fqcn": "com.central.constant.CommonConstant",
+    "kind": "interface",
+    "path": "src/main/java/com/central/constant/CommonConstant.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "PROJECT_VERSION",
+      "TOKEN_HEADER",
+      "ACCESS_TOKEN",
+      "BEARER_TYPE",
+      "STATUS_DEL",
+      "STATUS_NORMAL",
+      "STATUS_LOCK",
+      "CATALOG",
+      "MENU",
+      "PERMISSION",
+      "DEL_FLAG",
+      "ADMIN_USER_NAME",
+      "MONTH_FORMAT",
+      "DATE_FORMAT",
+      "DATETIME_FORMAT",
+      "SIMPLE_MONTH_FORMAT",
+      "SIMPLE_DATE_FORMAT",
+      "SIMPLE_DATETIME_FORMAT",
+      "TIME_ZONE_GMT8",
+      "DEF_USER_PASSWORD",
+      "LOCK_KEY_PREFIX",
+      "TENANT_ID_PARAM",
+      "TRACE_ID_HEADER",
+      "LOG_TRACE_ID",
+      "PATH_SPLIT"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5168\u5c40\u516c\u5171\u5e38\u91cf",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.AuditLogController": {
+    "fqcn": "com.central.controller.AuditLogController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/AuditLogController.java",
+    "annotations": [
+      "@Tag",
+      "@Slf4j",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SysLoggerMapper sysLoggerMapper"
+    ],
+    "methods": [
+      "convertToMap(SysLogger): Map<String, Object>",
+      "getPage(String, Integer, Integer): PageResult<Map<String, Object>>"
+    ],
+    "uses": [
+      "com.central.entity.SysLogger",
+      "com.central.mapper.SysLoggerMapper",
+      "com.central.model.PageResult"
+    ],
+    "tables": [],
+    "doc": "\u5ba1\u8ba1\u65e5\u5fd7\u63a7\u5236\u5668 \u4ece\u6570\u636e\u5e93\u67e5\u8be2\u5ba1\u8ba1\u65e5\u5fd7",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.ClientController": {
+    "fqcn": "com.central.controller.ClientController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/ClientController.java",
+    "annotations": [
+      "@Tag",
+      "@RestController",
+      "@RequestMapping",
+      "@RequiredArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IClientService clientService"
+    ],
+    "methods": [
+      "allClient(): Result<List<Client>>",
+      "delete(Long): Result<String>",
+      "get(Long): Client",
+      "list(Map<String, Object>): PageResult<Client>",
+      "saveOrUpdate(Client): Result<String>"
+    ],
+    "uses": [
+      "com.central.entity.Client",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.service.IClientService"
+    ],
+    "tables": [],
+    "doc": "\u5e94\u7528\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-uaa",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.FileController": {
+    "fqcn": "com.central.controller.FileController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/FileController.java",
+    "annotations": [
+      "@Tag",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IFileService fileService"
+    ],
+    "methods": [
+      "delete(String): Result",
+      "findFiles(Map<String, Object>): PageResult<FileInfo>",
+      "upload(MultipartFile): FileInfo"
+    ],
+    "uses": [
+      "com.central.entity.FileInfo",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.service.IFileService"
+    ],
+    "tables": [],
+    "doc": "\u6587\u4ef6\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-file",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.IndexController": {
+    "fqcn": "com.central.controller.IndexController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/IndexController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IIndexService indexService",
+      "String indexShow"
+    ],
+    "methods": [
+      "createIndex(IndexDto): Result",
+      "deleteIndex(String): Result",
+      "list(String): PageResult<Map<String, String>>",
+      "showIndex(String): Result<Map<String, Object>>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.model.dto.IndexDto",
+      "com.central.service.IIndexService"
+    ],
+    "tables": [],
+    "doc": "\u7d22\u5f15\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-search",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.LogAggregationController": {
+    "fqcn": "com.central.controller.LogAggregationController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/LogAggregationController.java",
+    "annotations": [
+      "@Tag",
+      "@Slf4j",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IAggregationService aggregationService"
+    ],
+    "methods": [
+      "requestStatAgg(): Map<String, Object>"
+    ],
+    "uses": [
+      "com.central.service.IAggregationService"
+    ],
+    "tables": [],
+    "doc": "\u65e5\u5fd7\u8bbf\u95ee\u7edf\u8ba1\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-log",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.OAuthController": {
+    "fqcn": "com.central.controller.OAuthController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/OAuthController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "CODE_PREFIX",
+      "TOKEN_PREFIX"
+    ],
+    "fields": [
+      "ISysUserService sysUserService",
+      "PasswordEncoder passwordEncoder",
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "login(String, String, String, String, String, HttpServletRequest): Map<String, Object>",
+      "logout(String): Result<String>"
+    ],
+    "uses": [
+      "com.central.entity.SysUser",
+      "com.central.model.Result",
+      "com.central.service.ISysUserService"
+    ],
+    "tables": [],
+    "doc": "OAuth \u8ba4\u8bc1\u63a7\u5236\u5668 \u5bf9\u5e94\u5fae\u670d\u52a1 zlt-uaa \u7684 OAuth2 \u7aef\u70b9\uff08\u7b80\u5316\u5b9e\u73b0\uff09 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-uaa",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SearchAggregationController": {
+    "fqcn": "com.central.controller.SearchAggregationController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SearchAggregationController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IAggregationService aggregationService"
+    ],
+    "methods": [
+      "requestStatAgg(String, String): Map<String, Object>"
+    ],
+    "uses": [
+      "com.central.service.IAggregationService"
+    ],
+    "tables": [],
+    "doc": "\u641c\u7d22\u805a\u5408\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-search",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SearchController": {
+    "fqcn": "com.central.controller.SearchController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SearchController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ISearchService searchService"
+    ],
+    "methods": [
+      "strQuery(String, SearchDto): PageResult<JsonNode>",
+      "strQueryGet(String, SearchDto): PageResult<JsonNode>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.dto.SearchDto",
+      "com.central.service.ISearchService"
+    ],
+    "tables": [],
+    "doc": "\u641c\u7d22\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-search",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SlowQueryLogController": {
+    "fqcn": "com.central.controller.SlowQueryLogController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SlowQueryLogController.java",
+    "annotations": [
+      "@Tag",
+      "@Slf4j",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getPage(String, Integer, Integer): PageResult<Map<String, Object>>"
+    ],
+    "uses": [
+      "com.central.model.PageResult"
+    ],
+    "tables": [],
+    "doc": "\u6162\u67e5\u8be2\u65e5\u5fd7\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-log \u5355\u4f53\u7248\u7b80\u5316\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SysLogController": {
+    "fqcn": "com.central.controller.SysLogController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SysLogController.java",
+    "annotations": [
+      "@Tag",
+      "@Slf4j",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SYS_LOG_INDEX",
+      "HIGHLIGHTER_PRE_TAGS",
+      "HIGHLIGHTER_POST_TAGS"
+    ],
+    "fields": [
+      "RestHighLevelClient esClient"
+    ],
+    "methods": [
+      "concat(Text[]): String",
+      "sysLog(String, String, String, Boolean, Integer, Integer): PageResult<Map<String, Object>>",
+      "traceLog(String, String, Integer, Integer): PageResult<Map<String, Object>>"
+    ],
+    "uses": [
+      "com.central.model.PageResult"
+    ],
+    "tables": [],
+    "doc": "\u7cfb\u7edf\u65e5\u5fd7\u63a7\u5236\u5668 \u4ece Elasticsearch \u67e5\u8be2\u7cfb\u7edf\u65e5\u5fd7",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SysMenuController": {
+    "fqcn": "com.central.controller.SysMenuController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SysMenuController.java",
+    "annotations": [
+      "@RestController",
+      "@Tag",
+      "@Slf4j",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ISysMenuService menuService"
+    ],
+    "methods": [
+      "delete(Long): Result",
+      "findAlls(): PageResult<SysMenu>",
+      "findMenuByRoles(String): List<SysMenu>",
+      "findMenusByRoleId(Long): List<Map<String, Object>>",
+      "findOnes(): PageResult<SysMenu>",
+      "saveOrUpdate(SysMenu): Result",
+      "setMenuToRole(SysMenu): Result",
+      "treeBuilder(List<SysMenu>): List<SysMenu>"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.security.LoginAppUser",
+      "com.central.security.LoginUserContextHolder",
+      "com.central.service.ISysMenuService"
+    ],
+    "tables": [],
+    "doc": "\u83dc\u5355\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-user",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SysRoleController": {
+    "fqcn": "com.central.controller.SysRoleController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SysRoleController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ISysRoleService sysRoleService"
+    ],
+    "methods": [
+      "deleteRole(Long): Result",
+      "findAll(): Result<List<SysRole>>",
+      "findRoles(Map<String, Object>): PageResult<SysRole>",
+      "saveOrUpdate(SysRole): Result"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.service.ISysRoleService"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-user",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.SysUserController": {
+    "fqcn": "com.central.controller.SysUserController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/SysUserController.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestController",
+      "@Tag",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "ADMIN_CHANGE_MSG",
+      "SYS_USER_INDEX",
+      "TOKEN_PREFIX",
+      "SEARCH_LOGIC_DEL_DTO"
+    ],
+    "fields": [
+      "ISysUserService appUserService",
+      "ISysMenuService sysMenuService",
+      "ISearchService searchService",
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "buildMenuTree(List<SysMenu>): List<Map<String, Object>>",
+      "checkAdmin(long): boolean",
+      "convertMenu(SysMenu): Map<String, Object>",
+      "currentMenus(String): List<Map<String, Object>>",
+      "currentUser(String): Result<?>",
+      "delete(Long): Result",
+      "exportUser(Map<String, Object>, HttpServletResponse): void",
+      "findByMobile(String): SysUser",
+      "findByOpenId(String): SysUser",
+      "findByUsername(String): SysUser",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findUserById(Long): SysUser",
+      "findUsers(Map<String, Object>): PageResult<SysUser>",
+      "getDefaultMenus(): List<Map<String, Object>>",
+      "getUserFromToken(String): SysUser",
+      "importExcel(MultipartFile): Result<?>",
+      "resetPassword(Long): Result",
+      "resetPassword(SysUser): Result",
+      "saveOrUpdate(SysUser): Result",
+      "search(SearchDto): PageResult<JsonNode>",
+      "selectByUsername(String): SysUser",
+      "setRoleToUser(Long, Set<Long>): void",
+      "updateEnabled(Map<String, Object>): Result",
+      "updateSysUser(SysUser): void"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRole",
+      "com.central.entity.SysUser",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.model.SysUserExcel",
+      "com.central.model.dto.LogicDelDto",
+      "com.central.model.dto.SearchDto",
+      "com.central.service.ISearchService",
+      "com.central.service.ISysMenuService",
+      "com.central.service.ISysUserService",
+      "com.central.util.ExcelUtil"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-user",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.TokensController": {
+    "fqcn": "com.central.controller.TokensController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/TokensController.java",
+    "annotations": [
+      "@Tag",
+      "@Slf4j",
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ITokensService tokensService"
+    ],
+    "methods": [
+      "list(Map<String, Object>, String): PageResult<TokenVo>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.vo.TokenVo",
+      "com.central.service.ITokensService"
+    ],
+    "tables": [],
+    "doc": "Token\u7ba1\u7406\u63a7\u5236\u5668 \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-uaa",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.controller.ValidateCodeController": {
+    "fqcn": "com.central.controller.ValidateCodeController",
+    "kind": "class",
+    "path": "src/main/java/com/central/controller/ValidateCodeController.java",
+    "annotations": [
+      "@Slf4j",
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "CODE_PREFIX"
+    ],
+    "fields": [
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "captcha(String, HttpServletResponse): void",
+      "createImage(String): BufferedImage",
+      "generateCode(int): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u9a8c\u8bc1\u7801\u63a7\u5236\u5668 \u5bf9\u5e94\u5fae\u670d\u52a1 zlt-uaa \u7684 com.central.oauth.controller.ValidateCodeController \u6a21\u62df\u7f51\u5173\u8def\u7531\u524d\u7f00 /api-uaa",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.Client": {
+    "fqcn": "com.central.entity.Client",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/Client.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "SuperEntity"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String clientId",
+      "String clientName",
+      "String resourceIds",
+      "String clientSecret",
+      "String clientSecretStr",
+      "String scope",
+      "String authorizedGrantTypes",
+      "String webServerRedirectUri",
+      "String authorities",
+      "Integer accessTokenValiditySeconds",
+      "Integer refreshTokenValiditySeconds",
+      "String additionalInformation",
+      "String autoapprove",
+      "String tokenFormat",
+      "Long creatorId"
+    ],
+    "methods": [],
+    "uses": [
+      "com.central.entity.SuperEntity"
+    ],
+    "tables": [],
+    "doc": "OAuth2 \u5ba2\u6237\u7aef\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.FileInfo": {
+    "fqcn": "com.central.entity.FileInfo",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/FileInfo.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "Model<FileInfo>"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String id",
+      "String name",
+      "Boolean isImg",
+      "String contentType",
+      "long size",
+      "String path",
+      "String url",
+      "String source",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u6587\u4ef6\u4fe1\u606f\u5b9e\u4f53\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SuperEntity": {
+    "fqcn": "com.central.entity.SuperEntity",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SuperEntity.java",
+    "annotations": [
+      "@Setter",
+      "@Getter"
+    ],
+    "extends": [
+      "Model<T>"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Long id",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5b9e\u4f53\u7236\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysLogger": {
+    "fqcn": "com.central.entity.SysLogger",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysLogger.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String applicationName",
+      "String className",
+      "String methodName",
+      "Long userId",
+      "String userName",
+      "String clientId",
+      "String operation",
+      "String timestamp"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5ba1\u8ba1\u65e5\u5fd7\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysMenu": {
+    "fqcn": "com.central.entity.SysMenu",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysMenu.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "SuperEntity<SysMenu>"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long parentId",
+      "String name",
+      "String css",
+      "String url",
+      "String path",
+      "Integer sort",
+      "Integer type",
+      "Boolean hidden",
+      "String pathMethod",
+      "Long creatorId",
+      "List<SysMenu> subMenus",
+      "Long roleId",
+      "Set<Long> menuIds"
+    ],
+    "methods": [],
+    "uses": [
+      "com.central.entity.SuperEntity"
+    ],
+    "tables": [],
+    "doc": "\u83dc\u5355\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysRole": {
+    "fqcn": "com.central.entity.SysRole",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysRole.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "SuperEntity<SysRole>"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String code",
+      "String name",
+      "Long userId",
+      "DataScope dataScope",
+      "Long creatorId"
+    ],
+    "methods": [],
+    "uses": [
+      "com.central.entity.SuperEntity",
+      "com.central.enums.DataScope"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysRoleMenu": {
+    "fqcn": "com.central.entity.SysRoleMenu",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysRoleMenu.java",
+    "annotations": [
+      "@Setter",
+      "@Getter",
+      "@NoArgsConstructor",
+      "@AllArgsConstructor",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "Model<SysRoleMenu>"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Long roleId",
+      "Long menuId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u89d2\u8272\u83dc\u5355\u5173\u8054",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysRoleUser": {
+    "fqcn": "com.central.entity.SysRoleUser",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysRoleUser.java",
+    "annotations": [
+      "@Setter",
+      "@Getter",
+      "@NoArgsConstructor",
+      "@AllArgsConstructor",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "Model<SysRoleUser>"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Long userId",
+      "Long roleId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u89d2\u8272\u7528\u6237\u5173\u8054",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.entity.SysUser": {
+    "fqcn": "com.central.entity.SysUser",
+    "kind": "class",
+    "path": "src/main/java/com/central/entity/SysUser.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode",
+      "@TableName"
+    ],
+    "extends": [
+      "SuperEntity<SysUser>"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String username",
+      "String password",
+      "String nickname",
+      "String headImgUrl",
+      "String mobile",
+      "Integer sex",
+      "Boolean enabled",
+      "String type",
+      "String openId",
+      "Long creatorId",
+      "boolean isDel",
+      "List<SysRole> roles",
+      "String roleId",
+      "String oldPassword",
+      "String newPassword",
+      "Set<String> permissions"
+    ],
+    "methods": [],
+    "uses": [
+      "com.central.entity.SuperEntity",
+      "com.central.entity.SysRole"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u5b9e\u4f53",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.enums.CodeEnum": {
+    "fqcn": "com.central.enums.CodeEnum",
+    "kind": "enum",
+    "path": "src/main/java/com/central/enums/CodeEnum.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SUCCESS",
+      "ERROR"
+    ],
+    "fields": [
+      "Integer code"
+    ],
+    "methods": [
+      "getCode(): Integer"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u72b6\u6001\u7801\u679a\u4e3e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.enums.DataScope": {
+    "fqcn": "com.central.enums.DataScope",
+    "kind": "enum",
+    "path": "src/main/java/com/central/enums/DataScope.java",
+    "annotations": [
+      "@Getter"
+    ],
+    "extends": [],
+    "implements": [
+      "ZltEnum"
+    ],
+    "constants": [
+      "ALL",
+      "CREATOR"
+    ],
+    "fields": [
+      "Integer id",
+      "String content"
+    ],
+    "methods": [],
+    "uses": [
+      "com.central.enums.ZltEnum"
+    ],
+    "tables": [],
+    "doc": "\u6570\u636e\u6743\u9650\u679a\u4e3e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.enums.UserType": {
+    "fqcn": "com.central.enums.UserType",
+    "kind": "enum",
+    "path": "src/main/java/com/central/enums/UserType.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "APP",
+      "BACKEND"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u7528\u6237\u7c7b\u578b\u679a\u4e3e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.enums.ZltEnum": {
+    "fqcn": "com.central.enums.ZltEnum",
+    "kind": "interface",
+    "path": "src/main/java/com/central/enums/ZltEnum.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getContent(): String",
+      "getId(): Integer"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u679a\u4e3e\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.lock.KeyedLock": {
+    "fqcn": "com.central.lock.KeyedLock",
+    "kind": "interface",
+    "path": "src/main/java/com/central/lock/KeyedLock.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "lock(String): ZLock",
+      "lock(String, boolean): ZLock",
+      "lock(String, long, TimeUnit): ZLock",
+      "lock(String, long, TimeUnit, boolean): ZLock",
+      "tryLock(String, long, TimeUnit): ZLock",
+      "tryLock(String, long, TimeUnit, boolean): ZLock",
+      "tryLock(String, long, long, TimeUnit): ZLock",
+      "tryLock(String, long, long, TimeUnit, boolean): ZLock",
+      "unlock(Object): void",
+      "unlock(ZLock): void"
+    ],
+    "uses": [
+      "com.central.lock.ZLock"
+    ],
+    "tables": [],
+    "doc": "\u57fa\u4e8e key \u7684\u9501\u9876\u7ea7\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.lock.ReentrantKeyedLock": {
+    "fqcn": "com.central.lock.ReentrantKeyedLock",
+    "kind": "class",
+    "path": "src/main/java/com/central/lock/ReentrantKeyedLock.java",
+    "annotations": [
+      "@Slf4j",
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [
+      "KeyedLock"
+    ],
+    "constants": [],
+    "fields": [
+      "ConcurrentHashMap<String, ReentrantLock> lockMap"
+    ],
+    "methods": [
+      "getKey(): String",
+      "getLock(): ReentrantLock",
+      "lock(String, long, TimeUnit, boolean): ZLock",
+      "scheduleUnlock(ReentrantLock, long, TimeUnit): void",
+      "tryLock(String, long, long, TimeUnit, boolean): ZLock",
+      "unlock(Object): void"
+    ],
+    "uses": [
+      "com.central.lock.KeyedLock",
+      "com.central.lock.ZLock"
+    ],
+    "tables": [],
+    "doc": "\u57fa\u4e8e ReentrantLock \u7684\u672c\u5730\u9501\u5b9e\u73b0 \u9002\u7528\u4e8e\u5355\u5b9e\u4f8b\u90e8\u7f72\u573a\u666f",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.lock.ZLock": {
+    "fqcn": "com.central.lock.ZLock",
+    "kind": "class",
+    "path": "src/main/java/com/central/lock/ZLock.java",
+    "annotations": [
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "AutoCloseable"
+    ],
+    "constants": [],
+    "fields": [
+      "Object lock",
+      "KeyedLock locker"
+    ],
+    "methods": [
+      "close(): void"
+    ],
+    "uses": [
+      "com.central.lock.KeyedLock"
+    ],
+    "tables": [],
+    "doc": "\u9501\u5bf9\u8c61\u62bd\u8c61",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.log.annotation.AuditLog": {
+    "fqcn": "com.central.log.annotation.AuditLog",
+    "kind": "annotation",
+    "path": "src/main/java/com/central/log/annotation/AuditLog.java",
+    "annotations": [
+      "@Target",
+      "@Retention",
+      "@Documented"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5ba1\u8ba1\u65e5\u5fd7\u6ce8\u89e3 \u7528\u4e8e\u6807\u8bb0\u9700\u8981\u8bb0\u5f55\u5ba1\u8ba1\u65e5\u5fd7\u7684\u65b9\u6cd5",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.ClientMapper": {
+    "fqcn": "com.central.mapper.ClientMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/ClientMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<Client>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findList(Page<Client>, Map<String, Object>): List<Client>"
+    ],
+    "uses": [
+      "com.central.entity.Client",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "OAuth2 \u5ba2\u6237\u7aef Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.FileMapper": {
+    "fqcn": "com.central.mapper.FileMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/FileMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<FileInfo>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findList(Page<FileInfo>, Map<String, Object>): List<FileInfo>"
+    ],
+    "uses": [
+      "com.central.entity.FileInfo",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u6587\u4ef6\u4fe1\u606f Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SuperMapper": {
+    "fqcn": "com.central.mapper.SuperMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SuperMapper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "BaseMapper<T>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "mapper \u7236\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysLoggerMapper": {
+    "fqcn": "com.central.mapper.SysLoggerMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysLoggerMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<SysLogger>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.central.entity.SysLogger"
+    ],
+    "tables": [],
+    "doc": "\u5ba1\u8ba1\u65e5\u5fd7 Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysMenuMapper": {
+    "fqcn": "com.central.mapper.SysMenuMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysMenuMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<SysMenu>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findByUserId(Long, Integer): List<SysMenu>"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u83dc\u5355 Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysRoleMapper": {
+    "fqcn": "com.central.mapper.SysRoleMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysRoleMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<SysRole>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findAll(): List<SysRole>",
+      "findList(Page<SysRole>, Map<String, Object>): List<SysRole>"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272 Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysRoleMenuMapper": {
+    "fqcn": "com.central.mapper.SysRoleMenuMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysRoleMenuMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<SysRoleMenu>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delete(Long, Long): int",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>",
+      "save(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRoleMenu",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u83dc\u5355 Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysUserMapper": {
+    "fqcn": "com.central.mapper.SysUserMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysUserMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<SysUser>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findList(Page<SysUser>, Map<String, Object>): List<SysUser>"
+    ],
+    "uses": [
+      "com.central.entity.SysUser",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u8868 Mapper \u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.mapper.SysUserRoleMapper": {
+    "fqcn": "com.central.mapper.SysUserRoleMapper",
+    "kind": "interface",
+    "path": "src/main/java/com/central/mapper/SysUserRoleMapper.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "SuperMapper<SysRoleUser>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "deleteUserRole(Long, Long): int",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findRolesByUserIds(List<Long>): List<SysRole>",
+      "saveUserRoles(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.entity.SysRoleUser",
+      "com.central.mapper.SuperMapper"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u89d2\u8272\u5173\u7cfb Mapper",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.PageResult": {
+    "fqcn": "com.central.model.PageResult",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/PageResult.java",
+    "annotations": [
+      "@Data",
+      "@Builder",
+      "@NoArgsConstructor",
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long count",
+      "int code",
+      "List<T> data"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5206\u9875\u5b9e\u4f53\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.Result": {
+    "fqcn": "com.central.model.Result",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/Result.java",
+    "annotations": [
+      "@Data",
+      "@NoArgsConstructor",
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "T datas",
+      "Integer resp_code",
+      "String resp_msg"
+    ],
+    "methods": [
+      "failed(String): Result<T>",
+      "failed(T, String): Result<T>",
+      "of(T, Integer, String): Result<T>",
+      "succeed(String): Result<T>",
+      "succeed(T): Result<T>",
+      "succeed(T, String): Result<T>"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u7edf\u4e00\u8fd4\u56de\u7ed3\u679c",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.SysUserExcel": {
+    "fqcn": "com.central.model.SysUserExcel",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/SysUserExcel.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String username",
+      "String nickname",
+      "String mobile",
+      "Integer sex",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u7528\u6237\u5bfc\u51fa\u5b9e\u4f8b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.dto.IndexDto": {
+    "fqcn": "com.central.model.dto.IndexDto",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/dto/IndexDto.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String indexName",
+      "Integer numberOfShards",
+      "Integer numberOfReplicas",
+      "String type",
+      "String mappingsSource"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "ES \u7d22\u5f15DTO",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.dto.LogicDelDto": {
+    "fqcn": "com.central.model.dto.LogicDelDto",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/dto/LogicDelDto.java",
+    "annotations": [
+      "@Setter",
+      "@Getter",
+      "@NoArgsConstructor",
+      "@AllArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String logicDelField",
+      "String logicNotDelValue"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u903b\u8f91\u5220\u9664\u6761\u4ef6\u5bf9\u8c61 \u7528\u4e8e ES \u641c\u7d22\u65f6\u8fc7\u6ee4\u5df2\u903b\u8f91\u5220\u9664\u7684\u8bb0\u5f55",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.dto.SearchDto": {
+    "fqcn": "com.central.model.dto.SearchDto",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/dto/SearchDto.java",
+    "annotations": [
+      "@Data",
+      "@EqualsAndHashCode"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String queryStr",
+      "Integer page",
+      "Integer limit",
+      "String sortCol",
+      "String sortOrder",
+      "Boolean isHighlighter",
+      "String routing"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u641c\u7d22DTO",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.vo.AggItemVo": {
+    "fqcn": "com.central.model.vo.AggItemVo",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/vo/AggItemVo.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String name",
+      "Long value"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u805a\u5408\u7edf\u8ba1\u9879",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.model.vo.TokenVo": {
+    "fqcn": "com.central.model.vo.TokenVo",
+    "kind": "class",
+    "path": "src/main/java/com/central/model/vo/TokenVo.java",
+    "annotations": [
+      "@Getter",
+      "@Setter"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String tokenValue",
+      "Date expiration",
+      "String username",
+      "String clientId",
+      "String grantType",
+      "String accountType"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "Token \u89c6\u56fe\u5bf9\u8c61",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.security.LoginAppUser": {
+    "fqcn": "com.central.security.LoginAppUser",
+    "kind": "class",
+    "path": "src/main/java/com/central/security/LoginAppUser.java",
+    "annotations": [
+      "@Getter",
+      "@Setter"
+    ],
+    "extends": [
+      "User"
+    ],
+    "implements": [
+      "OAuth2AuthenticatedPrincipal"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String mobile",
+      "Collection<String> permissions",
+      "Map<String, Object> attributes"
+    ],
+    "methods": [
+      "getAttributes(): Map<String, Object>",
+      "getName(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u7528\u6237\u5b9e\u4f53\u7ed1\u5b9aspring security",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.security.LoginUserContextHolder": {
+    "fqcn": "com.central.security.LoginUserContextHolder",
+    "kind": "class",
+    "path": "src/main/java/com/central/security/LoginUserContextHolder.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "CONTEXT"
+    ],
+    "fields": [],
+    "methods": [
+      "clear(): void",
+      "getUser(): LoginAppUser",
+      "setUser(LoginAppUser): void"
+    ],
+    "uses": [
+      "com.central.security.LoginAppUser"
+    ],
+    "tables": [],
+    "doc": "\u767b\u5f55\u7528\u6237holder",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.IAggregationService": {
+    "fqcn": "com.central.service.IAggregationService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/IAggregationService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getDefaultStatData(): Map<String, Object>",
+      "requestStatAgg(String, String): Map<String, Object>"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u805a\u5408\u7edf\u8ba1\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.IClientService": {
+    "fqcn": "com.central.service.IClientService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/IClientService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<Client>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delClient(long): void",
+      "listClient(Map<String, Object>, boolean): PageResult<Client>",
+      "loadClientByClientId(String): Client",
+      "saveClient(Client): void"
+    ],
+    "uses": [
+      "com.central.entity.Client",
+      "com.central.model.PageResult",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u5e94\u7528\u7ba1\u7406\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.IFileService": {
+    "fqcn": "com.central.service.IFileService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/IFileService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<FileInfo>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delete(String): void",
+      "findList(Map<String, Object>): PageResult<FileInfo>",
+      "out(String, OutputStream): void",
+      "upload(MultipartFile): FileInfo"
+    ],
+    "uses": [
+      "com.central.entity.FileInfo",
+      "com.central.model.PageResult",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u6587\u4ef6\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.IIndexService": {
+    "fqcn": "com.central.service.IIndexService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/IIndexService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "create(IndexDto): boolean",
+      "delete(String): boolean",
+      "list(String, String): PageResult<Map<String, String>>",
+      "show(String): Map<String, Object>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.dto.IndexDto"
+    ],
+    "tables": [],
+    "doc": "ES\u7d22\u5f15\u7ba1\u7406\u670d\u52a1\u63a5\u53e3 \u5b8c\u5168\u53c2\u8003\u5fae\u670d\u52a1\u7248\u672c",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISearchService": {
+    "fqcn": "com.central.service.ISearchService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISearchService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "strQuery(String, SearchDto): PageResult<JsonNode>",
+      "strQuery(String, SearchDto, LogicDelDto): PageResult<JsonNode>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.dto.LogicDelDto",
+      "com.central.model.dto.SearchDto"
+    ],
+    "tables": [],
+    "doc": "ES\u641c\u7d22\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISuperService": {
+    "fqcn": "com.central.service.ISuperService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISuperService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<T>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>): boolean",
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>): boolean",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean"
+    ],
+    "uses": [
+      "com.central.lock.KeyedLock"
+    ],
+    "tables": [],
+    "doc": "service\u63a5\u53e3\u7236\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISysMenuService": {
+    "fqcn": "com.central.service.ISysMenuService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISysMenuService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<SysMenu>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findAll(): List<SysMenu>",
+      "findByRoleCodes(Set<String>, Integer): List<SysMenu>",
+      "findByRoles(Set<Long>): List<SysMenu>",
+      "findByRoles(Set<Long>, Integer): List<SysMenu>",
+      "findByUserId(Long, Integer): List<SysMenu>",
+      "findOnes(): List<SysMenu>",
+      "setMenuToRole(Long, Set<Long>): void"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u83dc\u5355\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISysRoleMenuService": {
+    "fqcn": "com.central.service.ISysRoleMenuService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISysRoleMenuService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<SysRoleMenu>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delete(Long, Long): int",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>",
+      "save(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRoleMenu",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u83dc\u5355\u5173\u8054\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISysRoleService": {
+    "fqcn": "com.central.service.ISysRoleService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISysRoleService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<SysRole>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "deleteRole(Long): void",
+      "findAll(): List<SysRole>",
+      "findRoles(Map<String, Object>): PageResult<SysRole>",
+      "saveOrUpdateRole(SysRole): Result",
+      "saveRole(SysRole): void"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISysRoleUserService": {
+    "fqcn": "com.central.service.ISysRoleUserService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISysRoleUserService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<SysRoleUser>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "deleteUserRole(Long, Long): int",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findRolesByUserIds(List<Long>): List<SysRole>",
+      "saveUserRoles(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.entity.SysRoleUser",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u7528\u6237\u5173\u8054\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ISysUserService": {
+    "fqcn": "com.central.service.ISysUserService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ISysUserService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ISuperService<SysUser>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "delUser(Long): boolean",
+      "findAllUsers(Map<String, Object>): List<SysUserExcel>",
+      "findByMobile(String): SysUser",
+      "findByOpenId(String): SysUser",
+      "findByUsername(String): SysUser",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findUsers(Map<String, Object>): PageResult<SysUser>",
+      "saveOrUpdateUser(SysUser): Result",
+      "selectByMobile(String): SysUser",
+      "selectByOpenId(String): SysUser",
+      "selectByUsername(String): SysUser",
+      "setRoleToUser(Long, Set<Long>): void",
+      "setUserPermission(SysUser): void",
+      "updateEnabled(Map<String, Object>): Result",
+      "updatePassword(Long, String, String): Result"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.entity.SysUser",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.model.SysUserExcel",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.ITokensService": {
+    "fqcn": "com.central.service.ITokensService",
+    "kind": "interface",
+    "path": "src/main/java/com/central/service/ITokensService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "listTokens(Map<String, Object>, String): PageResult<TokenVo>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.vo.TokenVo"
+    ],
+    "tables": [],
+    "doc": "Token \u7ba1\u7406\u670d\u52a1\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.AggregationServiceImpl": {
+    "fqcn": "com.central.service.impl.AggregationServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/AggregationServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "IAggregationService"
+    ],
+    "constants": [],
+    "fields": [
+      "RestHighLevelClient client"
+    ],
+    "methods": [
+      "getDefaultStatData(): Map<String, Object>",
+      "getTimeByDatetimeStr(String): String",
+      "requestStatAgg(String, String): Map<String, Object>",
+      "setCurr24Hour(Map<String, Object>, Aggregations): void",
+      "setCurrDate(Map<String, Object>, Aggregations): void",
+      "setCurrHour(Map<String, Object>, Aggregations): void",
+      "setCurrMonth(Map<String, Object>, Aggregations): void",
+      "setCurrWeek(Map<String, Object>, Aggregations): void",
+      "setStatDate(Map<String, Object>, Aggregations): void",
+      "setStatWeek(Map<String, Object>, Aggregations): void",
+      "setTermsData(Map<String, Object>, Aggregations, String): void"
+    ],
+    "uses": [
+      "com.central.model.vo.AggItemVo",
+      "com.central.service.IAggregationService"
+    ],
+    "tables": [],
+    "doc": "\u805a\u5408\u7edf\u8ba1\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.ClientServiceImpl": {
+    "fqcn": "com.central.service.impl.ClientServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/ClientServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@RequiredArgsConstructor",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<ClientMapper, Client>"
+    ],
+    "implements": [
+      "IClientService"
+    ],
+    "constants": [
+      "LOCK_KEY_CLIENTID"
+    ],
+    "fields": [
+      "PasswordEncoder passwordEncoder",
+      "KeyedLock lock"
+    ],
+    "methods": [
+      "delClient(long): void",
+      "listClient(Map<String, Object>, boolean): PageResult<Client>",
+      "loadClientByClientId(String): Client",
+      "saveClient(Client): void"
+    ],
+    "uses": [
+      "com.central.entity.Client",
+      "com.central.lock.KeyedLock",
+      "com.central.mapper.ClientMapper",
+      "com.central.model.PageResult",
+      "com.central.security.LoginAppUser",
+      "com.central.security.LoginUserContextHolder",
+      "com.central.service.IClientService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u5e94\u7528\u7ba1\u7406\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.FileServiceImpl": {
+    "fqcn": "com.central.service.impl.FileServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/FileServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<FileMapper, FileInfo>"
+    ],
+    "implements": [
+      "IFileService"
+    ],
+    "constants": [],
+    "fields": [
+      "String fileType",
+      "String endpoint",
+      "String accessKey",
+      "String accessKeySecret",
+      "String bucketName",
+      "MinioClient minioClient"
+    ],
+    "methods": [
+      "delete(String): void",
+      "findList(Map<String, Object>): PageResult<FileInfo>",
+      "init(): void",
+      "isImage(String): boolean",
+      "out(String, OutputStream): void",
+      "upload(MultipartFile): FileInfo"
+    ],
+    "uses": [
+      "com.central.entity.FileInfo",
+      "com.central.mapper.FileMapper",
+      "com.central.model.PageResult",
+      "com.central.service.IFileService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u6587\u4ef6\u670d\u52a1\u5b9e\u73b0 \u652f\u6301 MinIO \u5bf9\u8c61\u5b58\u50a8",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.IndexServiceImpl": {
+    "fqcn": "com.central.service.impl.IndexServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/IndexServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "IIndexService"
+    ],
+    "constants": [],
+    "fields": [
+      "ObjectMapper mapper",
+      "RestHighLevelClient client"
+    ],
+    "methods": [
+      "create(IndexDto): boolean",
+      "delete(String): boolean",
+      "list(String, String): PageResult<Map<String, String>>",
+      "show(String): Map<String, Object>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.dto.IndexDto",
+      "com.central.service.IIndexService",
+      "com.central.util.JsonUtil"
+    ],
+    "tables": [],
+    "doc": "\u7d22\u5f15\u7ba1\u7406\u670d\u52a1\u5b9e\u73b0 \u5b8c\u5168\u53c2\u8003\u5fae\u670d\u52a1\u7248\u672c\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SearchServiceImpl": {
+    "fqcn": "com.central.service.impl.SearchServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SearchServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "ISearchService"
+    ],
+    "constants": [
+      "HIGHLIGHTER_PRE_TAGS",
+      "HIGHLIGHTER_POST_TAGS",
+      "SORT_ORDER_ASC"
+    ],
+    "fields": [
+      "RestHighLevelClient client"
+    ],
+    "methods": [
+      "concat(Text[]): String",
+      "getList(SearchHits): List<JsonNode>",
+      "populateHighLightedFields(ObjectNode, Map<String, HighlightField>): void",
+      "setLogicDelQueryStr(SearchDto, LogicDelDto): void",
+      "strQuery(String, SearchDto): PageResult<JsonNode>",
+      "strQuery(String, SearchDto, LogicDelDto): PageResult<JsonNode>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.dto.LogicDelDto",
+      "com.central.model.dto.SearchDto",
+      "com.central.service.ISearchService",
+      "com.central.util.JsonUtil"
+    ],
+    "tables": [],
+    "doc": "ES\u641c\u7d22\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SuperServiceImpl": {
+    "fqcn": "com.central.service.impl.SuperServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SuperServiceImpl.java",
+    "annotations": [],
+    "extends": [
+      "ServiceImpl<M, T>"
+    ],
+    "implements": [
+      "ISuperService<T>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>): boolean",
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>): boolean",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean"
+    ],
+    "uses": [
+      "com.central.lock.KeyedLock",
+      "com.central.lock.ZLock",
+      "com.central.service.ISuperService"
+    ],
+    "tables": [],
+    "doc": "service\u5b9e\u73b0\u7236\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SysMenuServiceImpl": {
+    "fqcn": "com.central.service.impl.SysMenuServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SysMenuServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<SysMenuMapper, SysMenu>"
+    ],
+    "implements": [
+      "ISysMenuService"
+    ],
+    "constants": [],
+    "fields": [
+      "ISysRoleMenuService roleMenuService"
+    ],
+    "methods": [
+      "findAll(): List<SysMenu>",
+      "findByRoleCodes(Set<String>, Integer): List<SysMenu>",
+      "findByRoles(Set<Long>): List<SysMenu>",
+      "findByRoles(Set<Long>, Integer): List<SysMenu>",
+      "findByUserId(Long, Integer): List<SysMenu>",
+      "findOnes(): List<SysMenu>",
+      "setMenuToRole(Long, Set<Long>): void"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRoleMenu",
+      "com.central.mapper.SysMenuMapper",
+      "com.central.service.ISysMenuService",
+      "com.central.service.ISysRoleMenuService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u83dc\u5355\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SysRoleMenuServiceImpl": {
+    "fqcn": "com.central.service.impl.SysRoleMenuServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SysRoleMenuServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<SysRoleMenuMapper, SysRoleMenu>"
+    ],
+    "implements": [
+      "ISysRoleMenuService"
+    ],
+    "constants": [],
+    "fields": [
+      "SysRoleMenuMapper sysRoleMenuMapper"
+    ],
+    "methods": [
+      "delete(Long, Long): int",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>",
+      "save(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRoleMenu",
+      "com.central.mapper.SysRoleMenuMapper",
+      "com.central.service.ISysRoleMenuService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u83dc\u5355\u5173\u8054\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SysRoleServiceImpl": {
+    "fqcn": "com.central.service.impl.SysRoleServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SysRoleServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<SysRoleMapper, SysRole>"
+    ],
+    "implements": [
+      "ISysRoleService"
+    ],
+    "constants": [
+      "LOCK_KEY_ROLECODE"
+    ],
+    "fields": [
+      "SysUserRoleMapper userRoleMapper",
+      "SysRoleMenuMapper roleMenuMapper",
+      "KeyedLock lock"
+    ],
+    "methods": [
+      "deleteRole(Long): void",
+      "findAll(): List<SysRole>",
+      "findRoles(Map<String, Object>): PageResult<SysRole>",
+      "saveOrUpdateRole(SysRole): Result",
+      "saveRole(SysRole): void"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.lock.KeyedLock",
+      "com.central.mapper.SysRoleMapper",
+      "com.central.mapper.SysRoleMenuMapper",
+      "com.central.mapper.SysUserRoleMapper",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.security.LoginAppUser",
+      "com.central.security.LoginUserContextHolder",
+      "com.central.service.ISysRoleService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SysRoleUserServiceImpl": {
+    "fqcn": "com.central.service.impl.SysRoleUserServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SysRoleUserServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<SysUserRoleMapper, SysRoleUser>"
+    ],
+    "implements": [
+      "ISysRoleUserService"
+    ],
+    "constants": [],
+    "fields": [
+      "SysUserRoleMapper sysUserRoleMapper"
+    ],
+    "methods": [
+      "deleteUserRole(Long, Long): int",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findRolesByUserIds(List<Long>): List<SysRole>",
+      "saveUserRoles(Long, Long): int"
+    ],
+    "uses": [
+      "com.central.entity.SysRole",
+      "com.central.entity.SysRoleUser",
+      "com.central.mapper.SysUserRoleMapper",
+      "com.central.service.ISysRoleUserService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u89d2\u8272\u7528\u6237\u5173\u8054\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.SysUserServiceImpl": {
+    "fqcn": "com.central.service.impl.SysUserServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/SysUserServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [
+      "SuperServiceImpl<SysUserMapper, SysUser>"
+    ],
+    "implements": [
+      "ISysUserService"
+    ],
+    "constants": [
+      "LOCK_KEY_USERNAME"
+    ],
+    "fields": [
+      "PasswordEncoder passwordEncoder",
+      "ISysRoleUserService roleUserService",
+      "SysRoleMenuMapper roleMenuMapper",
+      "KeyedLock lock"
+    ],
+    "methods": [
+      "delUser(Long): boolean",
+      "findAllUsers(Map<String, Object>): List<SysUserExcel>",
+      "findByMobile(String): SysUser",
+      "findByOpenId(String): SysUser",
+      "findByUsername(String): SysUser",
+      "findRolesByUserId(Long): List<SysRole>",
+      "findUsers(Map<String, Object>): PageResult<SysUser>",
+      "getUser(List<SysUser>): SysUser",
+      "saveOrUpdateUser(SysUser): Result",
+      "selectByMobile(String): SysUser",
+      "selectByOpenId(String): SysUser",
+      "selectByUsername(String): SysUser",
+      "setRoleToUser(Long, Set<Long>): void",
+      "setUserPermission(SysUser): void",
+      "updateEnabled(Map<String, Object>): Result",
+      "updatePassword(Long, String, String): Result"
+    ],
+    "uses": [
+      "com.central.entity.SysMenu",
+      "com.central.entity.SysRole",
+      "com.central.entity.SysRoleUser",
+      "com.central.entity.SysUser",
+      "com.central.lock.KeyedLock",
+      "com.central.mapper.SysRoleMenuMapper",
+      "com.central.mapper.SysUserMapper",
+      "com.central.model.PageResult",
+      "com.central.model.Result",
+      "com.central.model.SysUserExcel",
+      "com.central.security.LoginAppUser",
+      "com.central.security.LoginUserContextHolder",
+      "com.central.service.ISysRoleUserService",
+      "com.central.service.ISysUserService",
+      "com.central.service.impl.SuperServiceImpl"
+    ],
+    "tables": [],
+    "doc": "\u7528\u6237\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.service.impl.TokensServiceImpl": {
+    "fqcn": "com.central.service.impl.TokensServiceImpl",
+    "kind": "class",
+    "path": "src/main/java/com/central/service/impl/TokensServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service",
+      "@RequiredArgsConstructor"
+    ],
+    "extends": [],
+    "implements": [
+      "ITokensService"
+    ],
+    "constants": [
+      "TOKEN_PREFIX"
+    ],
+    "fields": [
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "listTokens(Map<String, Object>, String): PageResult<TokenVo>"
+    ],
+    "uses": [
+      "com.central.model.PageResult",
+      "com.central.model.vo.TokenVo",
+      "com.central.service.ITokensService"
+    ],
+    "tables": [],
+    "doc": "Token \u7ba1\u7406\u670d\u52a1\u5b9e\u73b0 \u5355\u4f53\u7248\u7b80\u5316\u5b9e\u73b0 - \u4f7f\u7528 StringRedisTemplate",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.util.ExcelUtil": {
+    "fqcn": "com.central.util.ExcelUtil",
+    "kind": "class",
+    "path": "src/main/java/com/central/util/ExcelUtil.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "defaultExport(List<?>, Class<?>, String, HttpServletResponse, ExportParams): void",
+      "defaultExport(List<Map<String, Object>>, String, HttpServletResponse): void",
+      "downLoadExcel(String, HttpServletResponse, Workbook): void",
+      "exportExcel(List<?>, String, String, Class<?>, String, HttpServletResponse): void",
+      "exportExcel(List<?>, String, String, Class<?>, String, boolean, HttpServletResponse): void",
+      "exportExcel(List<Map<String, Object>>, String, HttpServletResponse): void",
+      "importExcel(MultipartFile, Integer, Integer, Class<T>): List<T>",
+      "importExcel(String, Integer, Integer, Class<T>): List<T>"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Excel\u5de5\u5177\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.central.util.JsonUtil": {
+    "fqcn": "com.central.util.JsonUtil",
+    "kind": "class",
+    "path": "src/main/java/com/central/util/JsonUtil.java",
+    "annotations": [
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "objectMapper"
+    ],
+    "fields": [],
+    "methods": [
+      "parse(String): JsonNode",
+      "toJson(Object): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "JSON \u5de5\u5177\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

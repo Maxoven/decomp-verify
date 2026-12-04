@@ -1,0 +1,666 @@
+{
+  "org.springframework.samples.petclinic.PetClinicApplication": {
+    "fqcn": "org.springframework.samples.petclinic.PetClinicApplication",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+    "annotations": [
+      "@SpringBootApplication",
+      "@ImportRuntimeHints"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "main(String[]): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.PetClinicRuntimeHints"
+    ],
+    "tables": [],
+    "doc": "PetClinic Spring Boot Application.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.PetClinicRuntimeHints": {
+    "fqcn": "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "RuntimeHintsRegistrar"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "registerHints(RuntimeHints, ClassLoader): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.model.BaseEntity": {
+    "fqcn": "org.springframework.samples.petclinic.model.BaseEntity",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+    "annotations": [
+      "@MappedSuperclass"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [],
+    "fields": [
+      "Integer id"
+    ],
+    "methods": [
+      "getId(): Integer",
+      "isNew(): boolean",
+      "setId(Integer): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Simple JavaBean domain object with an id property.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.model.NamedEntity": {
+    "fqcn": "org.springframework.samples.petclinic.model.NamedEntity",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+    "annotations": [
+      "@MappedSuperclass"
+    ],
+    "extends": [
+      "BaseEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String name"
+    ],
+    "methods": [
+      "getName(): String",
+      "setName(String): void",
+      "toString(): String"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.BaseEntity"
+    ],
+    "tables": [],
+    "doc": "Simple JavaBean domain object adds a name property to <code>BaseEntity</code>.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.model.Person": {
+    "fqcn": "org.springframework.samples.petclinic.model.Person",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/model/Person.java",
+    "annotations": [
+      "@MappedSuperclass"
+    ],
+    "extends": [
+      "BaseEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String firstName",
+      "String lastName"
+    ],
+    "methods": [
+      "getFirstName(): String",
+      "getLastName(): String",
+      "setFirstName(String): void",
+      "setLastName(String): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.BaseEntity"
+    ],
+    "tables": [],
+    "doc": "Simple JavaBean domain object representing an person.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.Owner": {
+    "fqcn": "org.springframework.samples.petclinic.owner.Owner",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "Person"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String address",
+      "String city",
+      "String telephone",
+      "List<Pet> pets"
+    ],
+    "methods": [
+      "addPet(Pet): void",
+      "addVisit(Integer, Visit): Owner",
+      "getAddress(): String",
+      "getCity(): String",
+      "getPet(Integer): Pet",
+      "getPet(String): Pet",
+      "getPet(String, boolean): Pet",
+      "getPets(): List<Pet>",
+      "getTelephone(): String",
+      "setAddress(String): void",
+      "setCity(String): void",
+      "setTelephone(String): void",
+      "toString(): String"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.Person",
+      "org.springframework.samples.petclinic.owner.Pet",
+      "org.springframework.samples.petclinic.owner.Visit"
+    ],
+    "tables": [
+      "OWNERS",
+      "PETS"
+    ],
+    "doc": "Simple JavaBean domain object representing an owner.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.OwnerController": {
+    "fqcn": "org.springframework.samples.petclinic.owner.OwnerController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "VIEWS_OWNER_CREATE_OR_UPDATE_FORM"
+    ],
+    "fields": [
+      "OwnerRepository owners"
+    ],
+    "methods": [
+      "addPaginationModel(int, Model, Page<Owner>): String",
+      "findOwner(Integer): Owner",
+      "findPaginatedForOwnersLastName(int, String): Page<Owner>",
+      "initCreationForm(Map<String, Object>): String",
+      "initFindForm(): String",
+      "initUpdateOwnerForm(int, Model): String",
+      "processCreationForm(Owner, BindingResult): String",
+      "processFindForm(int, Owner, BindingResult, Model): String",
+      "processUpdateOwnerForm(Owner, BindingResult, int): String",
+      "setAllowedFields(WebDataBinder): void",
+      "showOwner(int): ModelAndView"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.Owner",
+      "org.springframework.samples.petclinic.owner.OwnerRepository"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.OwnerRepository": {
+    "fqcn": "org.springframework.samples.petclinic.owner.OwnerRepository",
+    "kind": "interface",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Repository<Owner, Integer>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findAll(Pageable): Page<Owner>",
+      "findById(Integer): Owner",
+      "findByLastName(String, Pageable): Page<Owner>",
+      "findPetTypes(): List<PetType>",
+      "save(Owner): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.Owner",
+      "org.springframework.samples.petclinic.owner.PetType"
+    ],
+    "tables": [
+      "OWNERS",
+      "PETS",
+      "TYPES"
+    ],
+    "doc": "Repository class for <code>Owner</code> domain objects All method names are compliant with Spring Data naming conventions so this interface can easily be extended for Spring Data.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.Pet": {
+    "fqcn": "org.springframework.samples.petclinic.owner.Pet",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "NamedEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "LocalDate birthDate",
+      "PetType type",
+      "Set<Visit> visits"
+    ],
+    "methods": [
+      "addVisit(Visit): void",
+      "getBirthDate(): LocalDate",
+      "getType(): PetType",
+      "getVisits(): Collection<Visit>",
+      "setBirthDate(LocalDate): void",
+      "setType(PetType): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.NamedEntity",
+      "org.springframework.samples.petclinic.owner.PetType",
+      "org.springframework.samples.petclinic.owner.Visit"
+    ],
+    "tables": [
+      "PETS",
+      "TYPES",
+      "VISITS"
+    ],
+    "doc": "Simple business object representing a pet.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.PetController": {
+    "fqcn": "org.springframework.samples.petclinic.owner.PetController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "VIEWS_PETS_CREATE_OR_UPDATE_FORM"
+    ],
+    "fields": [
+      "OwnerRepository owners"
+    ],
+    "methods": [
+      "findOwner(int): Owner",
+      "findPet(int, Integer): Pet",
+      "initCreationForm(Owner, ModelMap): String",
+      "initOwnerBinder(WebDataBinder): void",
+      "initPetBinder(WebDataBinder): void",
+      "initUpdateForm(Owner, int, ModelMap): String",
+      "populatePetTypes(): Collection<PetType>",
+      "processCreationForm(Owner, Pet, BindingResult, ModelMap): String",
+      "processUpdateForm(Pet, BindingResult, Owner, ModelMap): String"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.Owner",
+      "org.springframework.samples.petclinic.owner.OwnerRepository",
+      "org.springframework.samples.petclinic.owner.Pet",
+      "org.springframework.samples.petclinic.owner.PetType",
+      "org.springframework.samples.petclinic.owner.PetValidator"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.PetType": {
+    "fqcn": "org.springframework.samples.petclinic.owner.PetType",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/PetType.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "NamedEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "org.springframework.samples.petclinic.model.NamedEntity"
+    ],
+    "tables": [
+      "TYPES"
+    ],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.PetTypeFormatter": {
+    "fqcn": "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+    "annotations": [
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [
+      "Formatter<PetType>"
+    ],
+    "constants": [],
+    "fields": [
+      "OwnerRepository owners"
+    ],
+    "methods": [
+      "parse(String, Locale): PetType",
+      "print(PetType, Locale): String"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.OwnerRepository",
+      "org.springframework.samples.petclinic.owner.PetType"
+    ],
+    "tables": [],
+    "doc": "Instructs Spring MVC on how to parse and print elements of type 'PetType'.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.PetValidator": {
+    "fqcn": "org.springframework.samples.petclinic.owner.PetValidator",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Validator"
+    ],
+    "constants": [
+      "REQUIRED"
+    ],
+    "fields": [],
+    "methods": [
+      "supports(Class<?>): boolean",
+      "validate(Object, Errors): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.Pet"
+    ],
+    "tables": [],
+    "doc": "<code>Validator</code> for <code>Pet</code> forms.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.Visit": {
+    "fqcn": "org.springframework.samples.petclinic.owner.Visit",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "BaseEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "LocalDate date",
+      "String description"
+    ],
+    "methods": [
+      "getDate(): LocalDate",
+      "getDescription(): String",
+      "setDate(LocalDate): void",
+      "setDescription(String): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.BaseEntity"
+    ],
+    "tables": [
+      "VISITS"
+    ],
+    "doc": "Simple JavaBean domain object representing a visit.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.owner.VisitController": {
+    "fqcn": "org.springframework.samples.petclinic.owner.VisitController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OwnerRepository owners"
+    ],
+    "methods": [
+      "initNewVisitForm(): String",
+      "loadPetWithVisit(int, int, Map<String, Object>): Visit",
+      "processNewVisitForm(Owner, int, Visit, BindingResult): String",
+      "setAllowedFields(WebDataBinder): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.owner.Owner",
+      "org.springframework.samples.petclinic.owner.OwnerRepository",
+      "org.springframework.samples.petclinic.owner.Pet",
+      "org.springframework.samples.petclinic.owner.Visit"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.system.CacheConfiguration": {
+    "fqcn": "org.springframework.samples.petclinic.system.CacheConfiguration",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+    "annotations": [
+      "@Configuration",
+      "@EnableCaching"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "cacheConfiguration(): javax.cache.configuration.Configuration<Object, Object>",
+      "petclinicCacheConfigurationCustomizer(): JCacheManagerCustomizer"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Cache configuration intended for caches providing the JCache API.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.system.CrashController": {
+    "fqcn": "org.springframework.samples.petclinic.system.CrashController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/system/CrashController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "triggerException(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Controller used to showcase what happens when an exception is thrown",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.system.WelcomeController": {
+    "fqcn": "org.springframework.samples.petclinic.system.WelcomeController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "welcome(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.vet.Specialty": {
+    "fqcn": "org.springframework.samples.petclinic.vet.Specialty",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "NamedEntity"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "org.springframework.samples.petclinic.model.NamedEntity"
+    ],
+    "tables": [
+      "SPECIALTIES"
+    ],
+    "doc": "Models a {@link Vet Vet's} specialty (for example, dentistry).",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.vet.Vet": {
+    "fqcn": "org.springframework.samples.petclinic.vet.Vet",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+    "annotations": [
+      "@Entity",
+      "@Table"
+    ],
+    "extends": [
+      "Person"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Set<Specialty> specialties"
+    ],
+    "methods": [
+      "addSpecialty(Specialty): void",
+      "getNrOfSpecialties(): int",
+      "getSpecialties(): List<Specialty>",
+      "getSpecialtiesInternal(): Set<Specialty>",
+      "setSpecialtiesInternal(Set<Specialty>): void"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.model.Person",
+      "org.springframework.samples.petclinic.vet.Specialty"
+    ],
+    "tables": [
+      "VETS",
+      "VET_SPECIALTIES"
+    ],
+    "doc": "Simple JavaBean domain object representing a veterinarian.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.vet.VetController": {
+    "fqcn": "org.springframework.samples.petclinic.vet.VetController",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+    "annotations": [
+      "@Controller"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "VetRepository vetRepository"
+    ],
+    "methods": [
+      "addPaginationModel(int, Page<Vet>, Model): String",
+      "findPaginated(int): Page<Vet>",
+      "showResourcesVetList(): Vets",
+      "showVetList(int, Model): String"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.vet.Vet",
+      "org.springframework.samples.petclinic.vet.VetRepository",
+      "org.springframework.samples.petclinic.vet.Vets"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.vet.VetRepository": {
+    "fqcn": "org.springframework.samples.petclinic.vet.VetRepository",
+    "kind": "interface",
+    "path": "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Repository<Vet, Integer>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "findAll(): Collection<Vet>",
+      "findAll(Pageable): Page<Vet>"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.vet.Vet"
+    ],
+    "tables": [
+      "VETS"
+    ],
+    "doc": "Repository class for <code>Vet</code> domain objects All method names are compliant with Spring Data naming conventions so this interface can easily be extended for Spring Data.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "org.springframework.samples.petclinic.vet.Vets": {
+    "fqcn": "org.springframework.samples.petclinic.vet.Vets",
+    "kind": "class",
+    "path": "src/main/java/org/springframework/samples/petclinic/vet/Vets.java",
+    "annotations": [
+      "@XmlRootElement"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "List<Vet> vets"
+    ],
+    "methods": [
+      "getVetList(): List<Vet>"
+    ],
+    "uses": [
+      "org.springframework.samples.petclinic.vet.Vet"
+    ],
+    "tables": [
+      "VETS"
+    ],
+    "doc": "Simple domain object representing a list of veterinarians.",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "app": "goodskill",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.3,
+  "injected": {
+    "com.goodskill.constant.SeckillStatusConstant": [
+      "goodskill-seckill-provider",
+      "goodskill-auth"
+    ],
+    "com.goodskill.controller.OrderController": [
+      "goodskill-order-provider",
+      "goodskill-ai-chat"
+    ],
+    "com.goodskill.controller.LoginController": [
+      "goodskill-auth",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.enums.SeckillSolutionEnum": [
+      "goodskill-seckill-provider",
+      "goodskill-auth"
+    ],
+    "com.goodskill.dto.Result": [
+      "goodskill-web",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.service.impl.RoleServiceImpl": [
+      "goodskill-auth",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.entity.mysql.SuccessKilled": [
+      "goodskill-seckill-provider",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.entity.es.Goods": [
+      "goodskill-seckill-provider",
+      "goodskill-auth"
+    ],
+    "com.goodskill.service.UserRoleService": [
+      "goodskill-auth",
+      "goodskill-web"
+    ],
+    "com.goodskill.dto.SeckillResponseDTO": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.service.impl.UserAuthAccountServiceImpl": [
+      "goodskill-auth",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.client.ChatHttpClient": [
+      "goodskill-ai-chat",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.service.TongYiService": [
+      "goodskill-ai-chat",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.dto.OrderDTO": [
+      "goodskill-order-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.mapper.RolePermissionMapper": [
+      "goodskill-auth",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.service.impl.GoodsServiceImpl": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.executor.SeckillExecutor": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.service.GoodsEsService": [
+      "goodskill-seckill-provider",
+      "goodskill-auth"
+    ],
+    "com.goodskill.enums.States": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.service.RolePermissionService": [
+      "goodskill-auth",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.mapper.SeckillMapper": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.server.ChatServer": [
+      "goodskill-ai-chat",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.entity.mysql.Goods": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.service.impl.SuccessKilledServiceImpl": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.client.ChatClient": [
+      "goodskill-ai-chat",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.util.MD5Util": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.mapper.UserMapper": [
+      "goodskill-auth",
+      "goodskill-web"
+    ],
+    "com.goodskill.entity.mysql.User": [
+      "goodskill-auth",
+      "goodskill-web"
+    ],
+    "com.goodskill.exception.SeckillCloseException": [
+      "goodskill-seckill-provider",
+      "goodskill-auth"
+    ],
+    "com.goodskill.mapper.RoleMapper": [
+      "goodskill-auth",
+      "goodskill-seckill-provider"
+    ],
+    "com.goodskill.service.PermissionService": [
+      "goodskill-auth",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.strategy.SynchronizedLockStrategy": [
+      "goodskill-seckill-provider",
+      "goodskill-order-provider"
+    ],
+    "com.goodskill.dto.SeckillExecutionDTO": [
+      "goodskill-seckill-provider",
+      "goodskill-web"
+    ],
+    "com.goodskill.dto.UserDTO": [
+      "goodskill-auth",
+      "goodskill-seckill-provider"
+    ]
+  },
+  "seconds_total": 0.0020811250433325768,
+  "service_list_attempts": [],
+  "history": [
+    {
+      "round": 1,
+      "checked": 112,
+      "rejected": 26,
+      "moved": 10,
+      "moves": {
+        "com.goodskill.controller.AssistantController": [
+          "goodskill-ai-chat",
+          "goodskill-web"
+        ],
+        "com.goodskill.entity.mysql.UserAuthAccount": [
+          "goodskill-auth",
+          "goodskill-seckill-provider"
+        ],
+        "com.goodskill.enums.ResponseInfo": [
+          "goodskill-web",
+          "goodskill-seckill-provider"
+        ],
+        "com.goodskill.enums.SeckillSolutionEnum": [
+          "goodskill-auth",
+          "goodskill-ai-chat"
+        ],
+        "com.goodskill.exception.SeckillCloseException": [
+          "goodskill-auth",
+          "goodskill-order-provider"
+        ],
+        "com.goodskill.service.PermissionService": [
+          "goodskill-order-provider",
+          "goodskill-ai-chat"
+        ],
+        "com.goodskill.service.UserService": [
+          "goodskill-auth",
+          "goodskill-ai-chat"
+        ],
+        "com.goodskill.service.impl.UserAuthAccountServiceImpl": [
+          "goodskill-seckill-provider",
+          "goodskill-web"
+        ],
+        "com.goodskill.vo.SeckillMockSaveVo": [
+          "goodskill-seckill-provider",
+          "goodskill-web"
+        ],
+        "com.goodskill.vo.UserInfoVO": [
+          "goodskill-auth",
+          "goodskill-seckill-provider"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 10,
+      "rejected": 4,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "goodskill-ai-chat",
+        "description": "The goodskill-ai-chat microservice.",
+        "classes": [
+          "com.goodskill.ai.LoggingAdvisor",
+          "com.goodskill.ai.UserSupportAssistant",
+          "com.goodskill.controller.AiController",
+          "com.goodskill.controller.AssistantController",
+          "com.goodskill.controller.OrderController",
+          "com.goodskill.dto.ChatMessageDto",
+          "com.goodskill.dto.ChatRequestDTO",
+          "com.goodskill.dto.CompletionDTO",
+          "com.goodskill.service.impl.AbstractTongYiServiceImpl",
+          "com.goodskill.service.impl.TongYiSimpleServiceImpl"
+        ]
+      },
+      {
+        "name": "goodskill-auth",
+        "description": "The goodskill-auth microservice.",
+        "classes": [
+          "com.goodskill.bo.UserBO",
+          "com.goodskill.config.EncryptConfig",
+          "com.goodskill.constant.SeckillStatusConstant",
+          "com.goodskill.controller.UserController",
+          "com.goodskill.entity.BaseColEntity",
+          "com.goodskill.entity.es.Goods",
+          "com.goodskill.entity.mysql.Permission",
+          "com.goodskill.entity.mysql.Role",
+          "com.goodskill.entity.mysql.RolePermission",
+          "com.goodskill.entity.mysql.UserAuthAccount",
+          "com.goodskill.entity.mysql.UserRole",
+          "com.goodskill.enums.SeckillSolutionEnum",
+          "com.goodskill.exception.SeckillCloseException",
+          "com.goodskill.mapper.PermissionMapper",
+          "com.goodskill.mapper.UserAuthAccountMapper",
+          "com.goodskill.mapper.UserRoleMapper",
+          "com.goodskill.security.StpInterfaceImpl",
+          "com.goodskill.service.GoodsEsService",
+          "com.goodskill.service.RoleService",
+          "com.goodskill.service.UserAccountService",
+          "com.goodskill.service.UserAuthAccountService",
+          "com.goodskill.service.UserService",
+          "com.goodskill.service.impl.PermissionServiceImpl",
+          "com.goodskill.service.impl.RolePermissionServiceImpl",
+          "com.goodskill.service.impl.UserAccountServiceImpl",
+          "com.goodskill.service.impl.UserRoleServiceImpl",
+          "com.goodskill.service.impl.UserServiceImpl",
+          "com.goodskill.util.JwtUtils",
+          "com.goodskill.vo.UserInfoVO",
+          "com.goodskill.vo.UserVO"
+        ]
+      },
+      {
+        "name": "goodskill-order-provider",
+        "description": "The goodskill-order-provider microservice.",
+        "classes": [
+          "com.goodskill.controller.GoodsController",
+          "com.goodskill.controller.LoginController",
+          "com.goodskill.dto.Result",
+          "com.goodskill.entity.mongo.Order",
+          "com.goodskill.entity.mysql.SuccessKilled",
+          "com.goodskill.mapper.RolePermissionMapper",
+          "com.goodskill.repository.mongo.OrderRepository",
+          "com.goodskill.service.PermissionService",
+          "com.goodskill.service.impl.OrderServiceImpl",
+          "com.goodskill.service.impl.RoleServiceImpl",
+          "com.goodskill.strategy.SynchronizedLockStrategy"
+        ]
+      },
+      {
+        "name": "goodskill-seckill-provider",
+        "description": "The goodskill-seckill-provider microservice.",
+        "classes": [
+          "com.goodskill.client.ChatClient",
+          "com.goodskill.client.ChatHttpClient",
+          "com.goodskill.config.SeckillTools",
+          "com.goodskill.constant.CommonConstant",
+          "com.goodskill.controller.SeckillGraphqlController",
+          "com.goodskill.controller.SeckillMockController",
+          "com.goodskill.dto.ExposerDTO",
+          "com.goodskill.dto.GoodsDTO",
+          "com.goodskill.dto.SeckillInfoDTO",
+          "com.goodskill.dto.SeckillMockCanalResponseDTO",
+          "com.goodskill.dto.SeckillMockRequestDTO",
+          "com.goodskill.dto.SeckillMockResponseDTO",
+          "com.goodskill.dto.SeckillWebMockRequestDTO",
+          "com.goodskill.dto.SuccessKilledDTO",
+          "com.goodskill.dto.UserDTO",
+          "com.goodskill.entity.mysql.Seckill",
+          "com.goodskill.enums.Events",
+          "com.goodskill.enums.GoodsKillStrategyEnum",
+          "com.goodskill.exception.SeckillException",
+          "com.goodskill.executor.SeckillProcedureExecutor",
+          "com.goodskill.listener.SeckillMockResponseListener",
+          "com.goodskill.mapper.GoodsMapper",
+          "com.goodskill.mapper.RoleMapper",
+          "com.goodskill.mapper.SuccessKilledMapper",
+          "com.goodskill.repository.mongo.GoodsRepository",
+          "com.goodskill.server.ChatServer",
+          "com.goodskill.service.GoodsService",
+          "com.goodskill.service.RedisService",
+          "com.goodskill.service.RolePermissionService",
+          "com.goodskill.service.SeckillService",
+          "com.goodskill.service.StateMachineService",
+          "com.goodskill.service.SuccessKilledService",
+          "com.goodskill.service.TongYiService",
+          "com.goodskill.service.impl.GoodsEsServiceImpl",
+          "com.goodskill.service.impl.SeckillServiceImpl",
+          "com.goodskill.service.impl.UserAuthAccountServiceImpl",
+          "com.goodskill.strategy.GoodsKillStrategy",
+          "com.goodskill.util.TaskTimeCaculateUtil",
+          "com.goodskill.vo.GoodsVO",
+          "com.goodskill.vo.SeckillMockSaveVo",
+          "com.goodskill.vo.SeckillVO"
+        ]
+      },
+      {
+        "name": "goodskill-web",
+        "description": "The goodskill-web microservice.",
+        "classes": [
+          "com.goodskill.controller.SeckillController",
+          "com.goodskill.dto.ApiResult",
+          "com.goodskill.dto.OrderDTO",
+          "com.goodskill.dto.ResponseDTO",
+          "com.goodskill.dto.SeckillExecutionDTO",
+          "com.goodskill.dto.SeckillResponseDTO",
+          "com.goodskill.entity.mysql.Goods",
+          "com.goodskill.entity.mysql.User",
+          "com.goodskill.enums.ResponseInfo",
+          "com.goodskill.enums.ResultCode",
+          "com.goodskill.enums.States",
+          "com.goodskill.executor.SeckillExecutor",
+          "com.goodskill.mapper.SeckillMapper",
+          "com.goodskill.mapper.UserMapper",
+          "com.goodskill.service.UserRoleService",
+          "com.goodskill.service.impl.GoodsServiceImpl",
+          "com.goodskill.service.impl.SuccessKilledServiceImpl",
+          "com.goodskill.util.MD5Util",
+          "com.goodskill.util.UploadFileUtil",
+          "com.goodskill.vo.PageVO"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "goodskill-ai-chat",
+        "description": "The goodskill-ai-chat microservice.",
+        "classes": [
+          "com.goodskill.ai.LoggingAdvisor",
+          "com.goodskill.ai.UserSupportAssistant",
+          "com.goodskill.controller.AiController",
+          "com.goodskill.controller.OrderController",
+          "com.goodskill.dto.ChatMessageDto",
+          "com.goodskill.dto.ChatRequestDTO",
+          "com.goodskill.dto.CompletionDTO",
+          "com.goodskill.enums.SeckillSolutionEnum",
+          "com.goodskill.service.PermissionService",
+          "com.goodskill.service.UserService",
+          "com.goodskill.service.impl.AbstractTongYiServiceImpl",
+          "com.goodskill.service.impl.TongYiSimpleServiceImpl"
+        ]
+      },
+      {
+        "name": "goodskill-auth",
+        "description": "The goodskill-auth microservice.",
+        "classes": [
+          "com.goodskill.bo.UserBO",
+          "com.goodskill.config.EncryptConfig",
+          "com.goodskill.constant.SeckillStatusConstant",
+          "com.goodskill.controller.UserController",
+          "com.goodskill.entity.BaseColEntity",
+          "com.goodskill.entity.es.Goods",
+          "com.goodskill.entity.mysql.Permission",
+          "com.goodskill.entity.mysql.Role",
+          "com.goodskill.entity.mysql.RolePermission",
+          "com.goodskill.entity.mysql.UserRole",
+          "com.goodskill.mapper.PermissionMapper",
+          "com.goodskill.mapper.UserAuthAccountMapper",
+          "com.goodskill.mapper.UserRoleMapper",
+          "com.goodskill.security.StpInterfaceImpl",
+          "com.goodskill.service.GoodsEsService",
+          "com.goodskill.service.RoleService",
+          "com.goodskill.service.UserAccountService",
+          "com.goodskill.service.UserAuthAccountService",
+          "com.goodskill.service.impl.PermissionServiceImpl",
+          "com.goodskill.service.impl.RolePermissionServiceImpl",
+          "com.goodskill.service.impl.UserAccountServiceImpl",
+          "com.goodskill.service.impl.UserRoleServiceImpl",
+          "com.goodskill.service.impl.UserServiceImpl",
+          "com.goodskill.util.JwtUtils",
+          "com.goodskill.vo.UserVO"
+        ]
+      },
+      {
+        "name": "goodskill-order-provider",
+        "description": "The goodskill-order-provider microservice.",
+        "classes": [
+          "com.goodskill.controller.GoodsController",
+          "com.goodskill.controller.LoginController",
+          "com.goodskill.dto.Result",
+          "com.goodskill.entity.mongo.Order",
+          "com.goodskill.entity.mysql.SuccessKilled",
+          "com.goodskill.exception.SeckillCloseException",
+          "com.goodskill.mapper.RolePermissionMapper",
+          "com.goodskill.repository.mongo.OrderRepository",
+          "com.goodskill.service.impl.OrderServiceImpl",
+          "com.goodskill.service.impl.RoleServiceImpl",
+          "com.goodskill.strategy.SynchronizedLockStrategy"
+        ]
+      },
+      {
+        "name": "goodskill-seckill-provider",
+        "description": "The goodskill-seckill-provider microservice.",
+        "classes": [
+          "com.goodskill.client.ChatClient",
+          "com.goodskill.client.ChatHttpClient",
+          "com.goodskill.config.SeckillTools",
+          "com.goodskill.constant.CommonConstant",
+          "com.goodskill.controller.SeckillGraphqlController",
+          "com.goodskill.controller.SeckillMockController",
+          "com.goodskill.dto.ExposerDTO",
+          "com.goodskill.dto.GoodsDTO",
+          "com.goodskill.dto.SeckillInfoDTO",
+          "com.goodskill.dto.SeckillMockCanalResponseDTO",
+          "com.goodskill.dto.SeckillMockRequestDTO",
+          "com.goodskill.dto.SeckillMockResponseDTO",
+          "com.goodskill.dto.SeckillWebMockRequestDTO",
+          "com.goodskill.dto.SuccessKilledDTO",
+          "com.goodskill.dto.UserDTO",
+          "com.goodskill.entity.mysql.Seckill",
+          "com.goodskill.entity.mysql.UserAuthAccount",
+          "com.goodskill.enums.Events",
+          "com.goodskill.enums.GoodsKillStrategyEnum",
+          "com.goodskill.enums.ResponseInfo",
+          "com.goodskill.exception.SeckillException",
+          "com.goodskill.executor.SeckillProcedureExecutor",
+          "com.goodskill.listener.SeckillMockResponseListener",
+          "com.goodskill.mapper.GoodsMapper",
+          "com.goodskill.mapper.RoleMapper",
+          "com.goodskill.mapper.SuccessKilledMapper",
+          "com.goodskill.repository.mongo.GoodsRepository",
+          "com.goodskill.server.ChatServer",
+          "com.goodskill.service.GoodsService",
+          "com.goodskill.service.RedisService",
+          "com.goodskill.service.RolePermissionService",
+          "com.goodskill.service.SeckillService",
+          "com.goodskill.service.StateMachineService",
+          "com.goodskill.service.SuccessKilledService",
+          "com.goodskill.service.TongYiService",
+          "com.goodskill.service.impl.GoodsEsServiceImpl",
+          "com.goodskill.service.impl.SeckillServiceImpl",
+          "com.goodskill.strategy.GoodsKillStrategy",
+          "com.goodskill.util.TaskTimeCaculateUtil",
+          "com.goodskill.vo.GoodsVO",
+          "com.goodskill.vo.SeckillVO",
+          "com.goodskill.vo.UserInfoVO"
+        ]
+      },
+      {
+        "name": "goodskill-web",
+        "description": "The goodskill-web microservice.",
+        "classes": [
+          "com.goodskill.controller.AssistantController",
+          "com.goodskill.controller.SeckillController",
+          "com.goodskill.dto.ApiResult",
+          "com.goodskill.dto.OrderDTO",
+          "com.goodskill.dto.ResponseDTO",
+          "com.goodskill.dto.SeckillExecutionDTO",
+          "com.goodskill.dto.SeckillResponseDTO",
+          "com.goodskill.entity.mysql.Goods",
+          "com.goodskill.entity.mysql.User",
+          "com.goodskill.enums.ResultCode",
+          "com.goodskill.enums.States",
+          "com.goodskill.executor.SeckillExecutor",
+          "com.goodskill.mapper.SeckillMapper",
+          "com.goodskill.mapper.UserMapper",
+          "com.goodskill.service.UserRoleService",
+          "com.goodskill.service.impl.GoodsServiceImpl",
+          "com.goodskill.service.impl.SuccessKilledServiceImpl",
+          "com.goodskill.service.impl.UserAuthAccountServiceImpl",
+          "com.goodskill.util.MD5Util",
+          "com.goodskill.util.UploadFileUtil",
+          "com.goodskill.vo.PageVO",
+          "com.goodskill.vo.SeckillMockSaveVo"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 9887,
+      "completion_tokens": 27326,
+      "seconds": 106.63883679092396
+    },
+    "verifier": {
+      "decisions": 152
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 66.35514018691589,
+    "mojofm_unique_only": 67.64705882352942,
+    "c2c_50": 40.0,
+    "c2c_33": 60.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.5803571428571429,
+    "assignment_macro_f1": 0.48526616396537225,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 62.616822429906534,
+    "mojofm_unique_only": 63.725490196078425,
+    "c2c_50": 40.0,
+    "c2c_33": 60.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.5535714285714286,
+    "assignment_macro_f1": 0.4572182970648795,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

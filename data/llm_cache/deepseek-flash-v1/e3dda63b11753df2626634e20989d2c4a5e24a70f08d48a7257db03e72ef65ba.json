@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"services\":[{\"name\":\"owners\",\"description\":\"Manages owners, their pets, pet types, and visits, including owner/pet/visit forms and related validation and formatting. This service owns the owner-pet-visit business capability and its data.\"},{\"name\":\"vets\",\"description\":\"Manages the veterinarian directory and specialties, including paginated vet listings and vet-specific caching. This service owns veterinarian-related data and queries.\"},{\"name\":\"web\",\"description\":\"Provides the application shell and generic web endpoints such as welcome and demo error pages, plus cross-cutting runtime/configuration concerns. It acts as the presentation entry point and can compose data from the owner and vet services.\"}]}",
+ "prompt_tokens": 5102,
+ "completion_tokens": 1236,
+ "seconds": 9.306931541999802
+}

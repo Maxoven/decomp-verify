@@ -1,0 +1,713 @@
+{
+  "com.goodskill.ai.LoggingAdvisor": {
+    "class": "LoggingAdvisor implements the RequestResponseAdvisor interface and logs incoming advised requests by printing them to standard output, leaving the request itself unchanged.",
+    "methods": {
+      "adviseRequest(AdvisedRequest, Map<String, Object>): AdvisedRequest": "Prints the given request to standard output with a \"Request: \" prefix and returns the same request object unchanged, ignoring the context map.",
+      "getOrder(): int": "Returns the constant value 0 as the advisor's order."
+    }
+  },
+  "com.goodskill.ai.UserSupportAssistant": {
+    "class": "UserSupportAssistant builds and holds a ChatClient configured with a Chinese system prompt for user support, chat memory, vector-store question answering, logging, and the functions startSeckill and getTaskTimeInfo.",
+    "methods": {
+      "chat(String, String): Flux<String>": "Takes a chat ID and user message, sends a prompt with the current date and the user message, sets chat-memory conversation ID and retrieval size to 100, and returns the streamed response content as a Flux<String>."
+    }
+  },
+  "com.goodskill.bo.UserBO": {
+    "class": "UserBO is a serializable data holder for user information. It stores an id, account, password, username, locked status, avatar, last login time, mobile, email address, third-party account id, third-party account name, and third-party authorization source type.",
+    "methods": {}
+  },
+  "com.goodskill.client.ChatClient": {
+    "class": "An abstract class annotated with @Component and @Slf4j that declares a single abstract method for sending a chat message. It holds no fields and has no method bodies, so it defines only the contract that a chat message DTO is passed in and a Netty Channel is returned.",
+    "methods": {
+      "sendMsg(ChatMessageDto): Channel": "An abstract, protected method that is declared to take a ChatMessageDto and return a Netty Channel; it has no body, so it performs no work on its own."
+    }
+  },
+  "com.goodskill.client.ChatHttpClient": {
+    "class": "ChatHttpClient is a Netty-based HTTP client that holds a Channel and an EventLoopGroup. It sends chat messages as multipart HTTP POST requests to /chat-msg, using a URL configured by the system property url with a default of http://127.0.0.1:8080/.",
+    "methods": {
+      "initConnection(): Channel": "Parses the configured URL into scheme, host, and port with HTTP/HTTPS defaults, then creates a NioEventLoopGroup and Bootstrap using HttpPipelineInitializer(true), connects to the host and port, and returns the connected Channel (or null if the scheme is not http/https).",
+      "sendMsg(ChatMessageDto): Channel": "Initializes the connection if no Channel exists, builds a multipart HTTP POST request for /chat-msg with the DTO message as a body attribute and the DTO token as a header, writes the request and any content chunks to the Channel, and returns the Channel."
+    }
+  },
+  "com.goodskill.config.EncryptConfig": {
+    "class": "A configuration class annotated with @Configuration that declares a password encoder instance for use elsewhere.",
+    "methods": {
+      "passwordEncoder(): PasswordEncoder": "Creates and returns a new BCryptPasswordEncoder instance as a PasswordEncoder."
+    }
+  },
+  "com.goodskill.config.SeckillTools": {
+    "class": "SeckillTools is a @Configuration class that holds an autowired SeckillMockController and defines two bean functions for starting a seckill activity and retrieving task timing information. It also declares a StartSeckillRequest record containing seckillId, seckillCount, and requestCount.",
+    "methods": {
+      "getTaskTimeInfo(): Function<StartSeckillRequest, String>": "Returns a function that asynchronously calls seckillMockController.getTaskTimeInfo(request.seckillId), returns an empty string if the future is completed exceptionally, otherwise waits for and returns the Result data, throwing RuntimeException on InterruptedException or ExecutionException.",
+      "startSeckill(): Function<StartSeckillRequest, Long>": "Returns a function that creates a SeckillWebMockRequestDTO from the request fields, asynchronously calls seckillMockController.doWithSychronized(dto), returns -1L if the future is completed exceptionally, otherwise waits for and returns the Result data, throwing RuntimeException on InterruptedException or ExecutionException."
+    }
+  },
+  "com.goodskill.constant.CommonConstant": {
+    "class": "CommonConstant holds two public static final String constants used as default binding names: DEFAULT_BINDING_NAME, set to \"seckilResult-out-0\", and DEFAULT_BINDING_NAME_MONGO_SAVE, set to \"seckillMongoSave-out-0\". It defines no methods and stores no mutable state.",
+    "methods": {}
+  },
+  "com.goodskill.constant.SeckillStatusConstant": {
+    "class": "Holds four string constants representing seckill activity statuses: WAIT is \"0\" for not yet started, IN_PROGRESS is \"1\" for in progress, END is \"2\" for ended, and INTERRUPTTED is \"3\" for interrupted.",
+    "methods": {}
+  },
+  "com.goodskill.controller.AiController": {
+    "class": "AiController is created only when a ChatModel bean is present, exposes GET /example, and holds a TongYiService field qualified as \"tongYiSimpleServiceImpl\".",
+    "methods": {
+      "completion(String): String": "Handles GET /example, reads the message request parameter defaulting to \"Tell me a joke\", passes it to tongYiSimpleService.completion, and returns the resulting String."
+    }
+  },
+  "com.goodskill.controller.AssistantController": {
+    "class": "Handles HTTP requests under the /api/assistant path and is only created when a ChatModel bean is present. It holds a UserSupportAssistant instance supplied through its constructor and delegates chat requests to it.",
+    "methods": {
+      "chat(String, String): Flux<String>": "Handles requests at /chat, reading the chatId and userMessage request parameters and returning the Flux<String> produced by calling agent.chat(chatId, userMessage), emitted as a text event stream."
+    }
+  },
+  "com.goodskill.controller.GoodsController": {
+    "class": "GoodsController handles HTTP requests under /seckill/goods and holds an injected OrderServiceImpl field named orderService. It exposes a GET /orders/count endpoint.",
+    "methods": {
+      "countOrders(long): Long": "Takes a seckillId request parameter and returns the value from orderService.count(seckillId)."
+    }
+  },
+  "com.goodskill.controller.LoginController": {
+    "class": "Handles login-related HTTP requests using an injected UserService and Sa-Token's StpUtil; it exposes endpoints for checking login, getting token info, logging out, registering, and logging in.",
+    "methods": {
+      "isLogin(HttpServletRequest): Result<String>": "Returns a successful Result containing the string \"是否登录：\" followed by StpUtil.isLogin(); the HttpServletRequest parameter is not used.",
+      "login(UserDTO): Result<String>": "Looks up a User by userDTO.getUsername(), checks the stored password against userDTO.getPassword() with userService.checkPassword, returns a failure Result with \"用户名或密码错误\" if the user is missing or the password does not match, and otherwise calls StpUtil.login with the user's id and returns a successful Result containing the token value from StpUtil.getTokenInfo().getTokenValue().",
+      "logout(): Result<String>": "Calls StpUtil.logout() and returns an empty successful Result.",
+      "register(UserDTO): Result<String>": "Calls userService.register(userDTO) with the submitted UserDTO and returns a successful Result containing \"注册成功\".",
+      "tokenInfo(): Result<SaTokenInfo>": "Returns a successful Result containing the object returned by StpUtil.getTokenInfo()."
+    }
+  },
+  "com.goodskill.controller.OrderController": {
+    "class": "OrderController is a Spring REST controller that holds an autowired OrderServiceImpl instance and exposes three HTTP endpoints, each of which simply passes its argument to the corresponding OrderServiceImpl method and returns that call's result.",
+    "methods": {
+      "count(long): Long": "Handles GET requests to /count, takes a seckillId and returns the Long result of orderService.count(seckillId).",
+      "deleteRecord(long): Boolean": "Handles DELETE requests to /deleteRecord, takes a seckillId and returns the Boolean result of orderService.deleteRecord(seckillId).",
+      "saveRecord(OrderDTO): Boolean": "Handles POST requests to /saveRecord, takes an OrderDTO and returns the Boolean result of orderService.saveRecord(orderDTO)."
+    }
+  },
+  "com.goodskill.controller.SeckillController": {
+    "class": "Handles HTTP requests under /seckill for flash-sale management: it lists, shows, creates, edits, updates and deletes seckill records, returns a seckill URL/token as JSON, renders a QR payment page, uploads a goods photo to the goods record, and searches goods by name through an Elasticsearch-backed service, populating Model attributes and view names for each page.",
+    "methods": {
+      "addSeckill(SeckillVO): String": "Calls seckillService.save(seckill) to persist the submitted seckill and returns null.",
+      "delete(Long): String": "Calls seckillService.removeBySeckillId(seckillId) to remove the seckill and returns null.",
+      "detail(Long, Model): String": "Returns a redirect to /seckill/list when the id is null; otherwise loads the seckill via seckillService.findById, forwards to /seckill/list if not found, else adds it to the Model as \"seckillInfo\" and returns \"detail\".",
+      "edit(Model, Long): String": "Adds the result of seckillService.getInfoById(seckillId) to the Model as \"seckillInfo\" and returns the view \"seckill/edit\".",
+      "exposer(Long): Result<ExposerDTO>": "Calls seckillService.exportSeckillUrl(seckillId) and returns Result.ok with the ExposerDTO, or logs the exception and returns Result.fail with its message.",
+      "list(Model, int, int, String): String": "Calls seckillService.getSeckillList(offset, limit, goodsName) and puts the records as \"list\", total as \"totalNum\", page count as \"pageNum\" and limit as \"limit\" into the Model, returning the view \"list\"; defaults are offset 0 and limit 4.",
+      "payTransaction(String, Model): String": "Adds the given QR file path to the Model as \"QRfilePath\" and returns the view \"seckill/payByQrcode\".",
+      "searchGoods(String): ResponseDTO": "Calls goodsEsService.searchWithNameByPage(goodsName), puts the results as an array into a ResponseDTO.ok and returns it as JSON.",
+      "toAddSeckillPage(): String": "Returns the view name \"seckill/addSeckill\".",
+      "update(SeckillVO): String": "Calls seckillService.saveOrUpdateSeckill(seckill) and returns null.",
+      "uploadPhoto(MultipartFile, Long): String": "Loads the seckill via seckillService.findById, uploads the file with uploadFileUtil.uploadFile to get a URL, passes that URL and the seckill's goods id to goodsService.uploadGoodsPhoto, and returns the URL."
+    }
+  },
+  "com.goodskill.controller.SeckillGraphqlController": {
+    "class": "A GraphQL controller that handles a seckill-by-id query and resolves goods and success-killed records for a SeckillVO. It holds injected seckillService, goodsService, and successKilledService fields and delegates reads to them.",
+    "methods": {
+      "goods(SeckillVO): GoodsVO": "Reads the SeckillVO's goodsId and returns the result of goodsService.findById for that ID.",
+      "seckillById(String): SeckillVO": "Takes an id argument and returns seckillService.findById(id).",
+      "successKilledList(SeckillVO): List<SuccessKilled>": "Queries SuccessKilled records whose seckillId equals the SeckillVO's seckillId and returns them via successKilledService.list."
+    }
+  },
+  "com.goodskill.controller.SeckillMockController": {
+    "class": "A REST controller that simulates seckill (flash-sale) scenarios without login: it prepares stock for an activity, optionally resizes the web thread pool, submits a seckill runnable to the thread pool executor the requested number of times, and reports task ids and task timing read from a Redis counter key.",
+    "methods": {
+      "changeThreadPoolParam(SeckillWebMockRequestDTO): void": "Sets the core and max pool size on the webTaskExecutor when the request supplies positive values, logging old and new values, and throws CommonException if the executor rejects them with IllegalArgumentException.",
+      "doWithSychronized(SeckillWebMockRequestDTO): Result<Long>": "Runs processSeckill with the SYCHRONIZED solution and wraps the returned task id in Result.ok.",
+      "getTaskId(Long): Result<Long>": "Reads the value of the Redis key \"SECKILL_TASK_ID_COUNTER\" via stringRedisTemplate and returns it as a Long in Result.ok, ignoring the supplied seckill id.",
+      "getTaskTimeInfo(Long): Result<String>": "Reads the Redis key \"SECKILL_TASK_ID_COUNTER\" and returns TaskTimeCaculateUtil.prettyPrint of that value as a String in Result.ok.",
+      "prepareSeckill(long, int, String, String): void": "Calls seckillService.prepareSeckill with the seckill id, stock count and task id, then starts a task in TaskTimeCaculateUtil labelled with the seckill id and solution name.",
+      "processSeckill(SeckillWebMockRequestDTO, SeckillSolutionEnum): Long": "Delegates to the three-argument processSeckill with a null runnable.",
+      "processSeckill(SeckillWebMockRequestDTO, SeckillSolutionEnum, Runnable): Long": "Increments the Redis key \"SECKILL_TASK_ID_COUNTER\" to obtain a task id, prepares the seckill, applies thread pool changes, then submits either the given runnable or a default one (which increments a phone-number counter and calls seckillService.execute with a SeckillMockRequestDTO) to taskExecutor requestCount times, returning the task id."
+    }
+  },
+  "com.goodskill.controller.UserController": {
+    "class": "UserController handles user-related endpoints: it adds a role to a user, returns information for the currently logged-in user, and lists permissions or roles for a given login ID and login type.",
+    "methods": {
+      "addRole(int, int): Result<String>": "Calls userService.addRole(userId, roleId), retrieves the session for userId via StpUtil.getSessionByLoginId(userId), deletes \"Role_List\" from that session, and returns Result.ok().",
+      "getUser(): Result<?>": "Gets the current login ID with StpUtil.getLoginId(), calls StpUtil.hasPermission(\"/test\") and StpUtil.hasRole(\"test\"), loads user info by that login ID from userService, gets StpUtil permission and role lists, builds a UserInfoVO with the user, permissions, and roles, and returns Result.ok(userInfoVO).",
+      "listUserPermission(String, String): List<String>": "Returns stpInterface.getPermissionList(loginId, loginType).",
+      "listUserRole(String, String): List<String>": "Returns stpInterface.getRoleList(loginId, loginType)."
+    }
+  },
+  "com.goodskill.dto.ApiResult": {
+    "class": "ApiResult<T> is a serializable result object that holds an integer code, a message, data of type T, a success flag, and a version string. Its constructors set these fields, with the no-argument constructor defaulting to ResultCode.C200 for code and message, success true, and ResultCode.C606's description for version.",
+    "methods": {
+      "error(ResultCode): ApiResult<T>": "Creates a new ApiResult using the given ResultCode's code and description, with success false, data null, and version set to ResultCode.C606's description.",
+      "error(int, String): ApiResult<T>": "Creates a new ApiResult with the given code and message, success false, data null, and version set to ResultCode.C606's description.",
+      "error(int, String, Object): ApiResult<T>": "Creates a new ApiResult with the given code, message, and result object as data, success false, and version set to ResultCode.C606's description.",
+      "error(int, String, Object, String): ApiResult<T>": "Creates a new ApiResult with the given code, message, result object as data, success false, and the given version.",
+      "newInstance(ResultCode, boolean, T, String): ApiResult<T>": "Creates a new ApiResult using the ResultCode's code and description, the given success flag, the given value as data, and the given version.",
+      "ok(): ApiResult<T>": "Creates a new ApiResult with ResultCode.C200's code and description, success true, data null, and version set to ResultCode.C606's description.",
+      "ok(T): ApiResult<T>": "Creates a new ApiResult with ResultCode.C200's code and description, success true, the given value as data, and version set to ResultCode.C606's description.",
+      "ok(T, String): ApiResult<T>": "Creates a new ApiResult with ResultCode.C200's code, the given message, success true, data null, and version set to ResultCode.C606's description.",
+      "setErrorCode(ResultCode): ApiResult<T>": "If the given ResultCode is null, returns null; otherwise sets code and msg from it, sets success to false, sets version to ResultCode.C606's description, and returns this ApiResult.",
+      "setFormatMessage(String): void": "If args are present, sets msg to String.format(message, args); otherwise sets msg to message."
+    }
+  },
+  "com.goodskill.dto.ChatMessageDto": {
+    "class": "ChatMessageDto is a serializable data holder representing a chat message, holding two fields: a string field 'message' described as the message to be sent, and a string field 'token' described as the request token. It is annotated with Lombok's @Data, which generates getters, setters, and related methods at compile time.",
+    "methods": {}
+  },
+  "com.goodskill.dto.ChatRequestDTO": {
+    "class": "ChatRequestDTO holds a model name, a list of Message objects, and a boolean stream value; its nested Message class holds a role string and a content string. It provides getters and setters for these fields.",
+    "methods": {
+      "getContent(): String": "Returns the content string stored in the Message.",
+      "getMessages(): List<Message>": "Returns the list of Message objects stored in the ChatRequestDTO.",
+      "getModel(): String": "Returns the model string stored in the ChatRequestDTO.",
+      "getRole(): String": "Returns the role string stored in the Message.",
+      "isStream(): boolean": "Returns the boolean stream value stored in the ChatRequestDTO.",
+      "setContent(String): void": "Sets the content string stored in the Message to the given value.",
+      "setMessages(List<Message>): void": "Sets the list of Message objects stored in the ChatRequestDTO to the given list.",
+      "setModel(String): void": "Sets the model string stored in the ChatRequestDTO to the given value.",
+      "setRole(String): void": "Sets the role string stored in the Message to the given value.",
+      "setStream(boolean): void": "Sets the boolean stream value stored in the ChatRequestDTO to the given value."
+    }
+  },
+  "com.goodskill.dto.CompletionDTO": {
+    "class": "Holds a single completion string passed in through its constructor and stored in a final field. It exposes that value only through its getter.",
+    "methods": {
+      "getCompletion(): String": "Returns the stored completion string without modifying it."
+    }
+  },
+  "com.goodskill.dto.ExposerDTO": {
+    "class": "ExposerDTO is a serializable data holder that stores whether something is exposed, an MD5 string, a seckill ID, and timing values now, start, and end. Its constructors initialize different combinations of these fields.",
+    "methods": {}
+  },
+  "com.goodskill.dto.GoodsDTO": {
+    "class": "GoodsDTO is a serializable data object that holds a long id, an Integer goodsId, and String values for photoUrl, name, price, introduce, and rawName. It declares a serialVersionUID of 1L and is annotated with Lombok @Data.",
+    "methods": {}
+  },
+  "com.goodskill.dto.OrderDTO": {
+    "class": "OrderDTO is a serializable data holder representing a seckill order, carrying the seckill ID, the user's phone, a status byte, a creation timestamp, the server IP, the user IP and the user ID. Its fields are exposed through getters and setters generated by Lombok's @Data annotation, and it uses a fixed serialVersionUID of 1L for serialization.",
+    "methods": {}
+  },
+  "com.goodskill.dto.ResponseDTO": {
+    "class": "ResponseDTO is a serializable generic response object holding a string code (default \"0\"), a message, an integer count, and an array of data of type T, with Lombok-generated getters and setters.",
+    "methods": {
+      "fail(): ResponseDTO": "Creates a new ResponseDTO and sets its code and msg from ResponseInfo.FAIL, leaving count at 0 and data null.",
+      "getResponseDto(ResponseInfo): ResponseDTO": "Creates a new ResponseDTO and sets its code and msg to the given ResponseInfo's code and message.",
+      "ok(): ResponseDTO": "Returns a new ResponseDTO populated with the code and message from ResponseInfo.SUCCESS, with no data set.",
+      "ok(T[]): ResponseDTO": "Returns a new ResponseDTO populated with ResponseInfo.SUCCESS's code and message and stores the given array as its data."
+    }
+  },
+  "com.goodskill.dto.Result": {
+    "class": "A serializable generic container that holds an integer code, a message string, and a generic data value, with two public constants: SUCCESS = 0 and FAIL = 500. It provides static factory-style creation methods that build instances with specified data, code, and message values.",
+    "methods": {
+      "fail(): Result<T>": "Returns a new Result with code set to FAIL (500), data set to null, and msg set to null.",
+      "fail(String): Result<T>": "Returns a new Result with code set to FAIL (500), data set to null, and msg set to the given string.",
+      "fail(T): Result<T>": "Returns a new Result with code set to FAIL (500), data set to the given value, and msg set to null.",
+      "fail(T, String): Result<T>": "Returns a new Result with code set to FAIL (500), data set to the given value, and msg set to the given string.",
+      "fail(int, String): Result<T>": "Returns a new Result with the given code and message and with data set to null.",
+      "ok(): Result<T>": "Returns a new Result with code set to SUCCESS (0) and both data and msg set to null.",
+      "ok(T): Result<T>": "Returns a new Result with code set to SUCCESS (0), data set to the given value, and msg set to null.",
+      "ok(T, String): Result<T>": "Returns a new Result with code set to SUCCESS (0), data set to the given value, and msg set to the given string.",
+      "restResult(T, int, String): Result<T>": "Creates a new Result, sets its code, data, and msg to the given arguments, and returns it."
+    }
+  },
+  "com.goodskill.dto.SeckillExecutionDTO": {
+    "class": "A serializable data holder for the outcome of a seckill (flash-sale) attempt, storing a seckill ID, a status description, an integer state, state info, a SuccessKilledDTO reference (spelled seccessKilled), and a QR file path. It provides two constructors: one taking seckillId, statDesc, seccessKilled and qrfilepath, and one taking only seckillId and statDesc; the remaining fields are set through Lombok-generated accessors.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillInfoDTO": {
+    "class": "SeckillInfoDTO is a serializable data holder for seckill (flash sale) information, storing a seckill ID, name, quantity, start/end/create times, goods ID, price, and goods name. It provides Lombok-generated getters and setters for these fields and declares a fixed serialVersionUID of 1L.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillMockCanalResponseDTO": {
+    "class": "A serializable data holder for a seckill result notification from canal binlog monitoring. It holds a seckill activity id, a note, and a Boolean status where true means the seckill activity has ended.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillMockRequestDTO": {
+    "class": "SeckillMockRequestDTO is a serializable data holder with fields seckillId, count, phoneNumber, requestTime, and taskId, plus a fixed serialVersionUID. It also defines constructors that set seckillId, count, phoneNumber, and optionally taskId.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillMockResponseDTO": {
+    "class": "A serializable data transfer object that holds a seckill activity ID, a note string, a Boolean status indicating whether the seckill activity has been terminated, and a seckill task ID string.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillResponseDTO": {
+    "class": "A serializable data holder that stores a single piece of data as a byte array named data, exposed through Lombok-generated accessors.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SeckillWebMockRequestDTO": {
+    "class": "This class is a data object for a simulated seckill request, holding a required seckill activity id, a minimum seckill product stock, a minimum request count, a task id, optional core and maximum thread pool sizes, and a flag for allowing virtual threads. It uses Lombok @Data to generate accessors and setters, and validation annotations to enforce that seckillId is not null and seckillCount and requestCount are at least 1.",
+    "methods": {}
+  },
+  "com.goodskill.dto.SuccessKilledDTO": {
+    "class": "A serializable data holder for a successful seckill record, holding the seckill id, user phone number, status, creation time, server IP, user IP, and user id. It defines no methods of its own and is annotated with Lombok @Data.",
+    "methods": {}
+  },
+  "com.goodskill.dto.UserDTO": {
+    "class": "UserDTO is a data class that holds a username and a password, both String fields annotated with @NotBlank so that validation fails with the messages \"用户名不能为空\" and \"密码不能为空\" when either is empty. Lombok's @Data generates the getters, setters, equals, hashCode, and toString for these two fields.",
+    "methods": {}
+  },
+  "com.goodskill.entity.BaseColEntity": {
+    "class": "A serializable base entity that holds common audit fields: createTime, updateTime, createUser, and updateUser. Its fields are mapped to create_time, update_time, create_user, and update_user, with insert or insert-update fill behavior; the time fields are JSON-formatted as yyyy-MM-dd HH:mm:ss in GMT+8.",
+    "methods": {}
+  },
+  "com.goodskill.entity.es.Goods": {
+    "class": "Represents a goods record mapped to the Elasticsearch index \"goods\" with 2 shards and 2 replicas, holding a String id annotated as the document id, an Integer goodsId, a String photoUrl, a text-analyzed String name, a String price, a Date createTime and a text-analyzed String introduce; it is Serializable with serialVersionUID 1L, and the Lombok @Data annotation supplies getters, setters, equals, hashCode and toString for these fields.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mongo.Order": {
+    "class": "Represents an order document with an id, seckill activity id, user phone, status, creation time, server IP, user IP, and user id; it stores these values as fields and is annotated for MongoDB document mapping and Lombok data/builder generation.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.Goods": {
+    "class": "Represents a goods record with fields for an auto-incrementing goods ID, photo URL, name, price, creation time (formatted as yyyy-MM-dd HH:mm:ss in GMT+8 and filled on insert), and an introduction. It implements Serializable with a fixed serialVersionUID of 1L and uses Lombok to generate getters, setters, equals/hashCode, and chained accessors.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.Permission": {
+    "class": "Permission is a serializable entity class that extends BaseColEntity and holds permission data: an auto-generated integer permissionId, permissionName, permissionMenu, parentPermissionId, isDir, orderNo, and permissionCode. It uses Lombok @Data to generate accessors and @EqualsAndHashCode(callSuper = false) for equality without calling the superclass implementation.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.Role": {
+    "class": "The Role class is a serializable entity that extends BaseColEntity and holds role data: an auto-incrementing integer roleId mapped to the role_id column, a roleName, a status, a roleCode, and a deleteFlag mapped to the delete_flag column that is excluded from JSON output. It uses Lombok's @Data to generate getters, setters, equals, hashCode and toString, and declares a fixed serialVersionUID of 1L.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.RolePermission": {
+    "class": "RolePermission is a serializable data class that holds an auto-generated integer id along with a permissionId and a roleId, and it inherits from BaseColEntity. It uses Lombok @Data to generate accessors and equality behavior based on its fields while not calling superclass equality.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.Seckill": {
+    "class": "A serializable data holder representing a seckill inventory record, containing the seckill ID, product name, stock number, seckill start and end times, creation time, goods ID, price, status, and creating user. Its fields carry annotations for automatic ID generation, insert-time filling, date formatting, and Lombok-generated accessors.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.SuccessKilled": {
+    "class": "Represents a seckill success record as a serializable object that holds the seckill product ID, user phone number, status (-1 invalid, 0 success, 1 paid), creation time that is automatically filled on insert and JSON-formatted as yyyy-MM-dd HH:mm:ss in GMT+8, server IP, user IP, and user ID.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.User": {
+    "class": "Represents a user record with an auto-incrementing integer id and fields for account, password, username, locked status, avatar, last login time, mobile number, email address, and delete flag. It extends BaseColEntity, is serializable, and uses Lombok @Data to generate accessors for its fields.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.UserAuthAccount": {
+    "class": "Represents a user authorization account record. It holds an id, user id, third-party account id, associated third-party account name, and third-party authorization source, and extends BaseColEntity while implementing Serializable.",
+    "methods": {}
+  },
+  "com.goodskill.entity.mysql.UserRole": {
+    "class": "UserRole is a serializable entity that extends BaseColEntity and represents a mapping between a user and a role, holding an auto-increment integer id, a userId, and a roleId. It relies on Lombok's @Data to generate accessors and uses MyBatis-Plus annotations to mark the id as an auto-incrementing primary key.",
+    "methods": {}
+  },
+  "com.goodskill.enums.Events": {
+    "class": "Events is an enum representing payment events, containing constants for activity creation, start, calculation, end, interruption, and reset. It is annotated with Lombok @Getter and @AllArgsConstructor.",
+    "methods": {}
+  },
+  "com.goodskill.enums.GoodsKillStrategyEnum": {
+    "class": "This enum represents a goods-kill strategy and holds a SeckillSolutionEnum, a strategy name, and a fully qualified class name. It currently defines one constant, SYNCHRONIZED, associated with SeckillSolutionEnum.SYCHRONIZED, the name \"Synchronized同步锁\", and SynchronizedLockStrategy.class.getName().",
+    "methods": {
+      "stateOf(int): GoodsKillStrategyEnum": "Loops through all enum values and returns the one whose seckillSolutionEnum code equals the given int, or null if no value matches."
+    }
+  },
+  "com.goodskill.enums.ResponseInfo": {
+    "class": "ResponseInfo is an enum that defines server response code constants, each holding a String code and a String message, with SUCCESS, FAIL, INNER_FAIL, and TIME_OUT values and Lombok-generated getters.",
+    "methods": {}
+  },
+  "com.goodskill.enums.ResultCode": {
+    "class": "ResultCode is an enum of system response codes, where each constant holds an integer code and a description string. It also provides a lookup method for finding a constant by its name.",
+    "methods": {
+      "format(String): ResultCode": "Loops over all ResultCode enum values, compares the given string to each value's toString(), returns the matching ResultCode, or returns null if no match is found."
+    }
+  },
+  "com.goodskill.enums.SeckillSolutionEnum": {
+    "class": "A Java enum named SeckillSolutionEnum that defines a single constant, SYCHRONIZED, representing the seckill scenario implemented with a synchronized lock. Each constant holds a final int code and a final String name, set through the enum constructor (code 1 and name \"秒杀场景一(sychronized同步锁实现)\"), with getters generated by Lombok's @Getter.",
+    "methods": {}
+  },
+  "com.goodskill.enums.States": {
+    "class": "It is an enum named States that defines five named constants representing the stages of a flash-sale activity: INIT (created but not started), IN_PROGRESS (running), CALCULATING (ended and being settled, counting successful transactions), END (finished), and INTERRUPTTED (interrupted). It declares no fields and no explicit methods, only the constants with their Javadoc comments; Lombok annotations @AllArgsConstructor and @Getter are applied to the enum.",
+    "methods": {}
+  },
+  "com.goodskill.exception.SeckillCloseException": {
+    "class": "SeckillCloseException is a checked-style exception that extends SeckillException, declaring a serialVersionUID of -850110949024776554L. Its constructors accept a message, or a message plus a Throwable cause, and pass them to the parent class constructor.",
+    "methods": {}
+  },
+  "com.goodskill.exception.SeckillException": {
+    "class": "SeckillException is a runtime exception class that stores a serial version ID and can be created with a message or with a message and a cause passed to RuntimeException.",
+    "methods": {}
+  },
+  "com.goodskill.executor.SeckillExecutor": {
+    "class": "SeckillExecutor is an interface that declares operations for internal seckill handling. It defines no implementation and holds no data itself.",
+    "methods": {
+      "dealSeckill(long, String, String, String): void": "Declares a void operation taking a seckill ID, user phone, note, and task ID for internal seckill processing.",
+      "dealSeckillWithPreCheck(long, String, String, String, boolean): void": "Declares a void operation that also takes a hasStockChecked flag, where true indicates stock was checked and stock should be reduced, and false indicates no stock and a completion notification should be sent."
+    }
+  },
+  "com.goodskill.executor.SeckillProcedureExecutor": {
+    "class": "SeckillProcedureExecutor handles user seckill requests. It builds SuccessKilledDTO records, attempts to reduce stock, updates seckill activity state, uses a Redis end flag, and sends a completion message when stock is exhausted.",
+    "methods": {
+      "dealSeckill(long, String, String, String): void": "Builds a SuccessKilledDTO with the seckill ID, user phone, current time and local server address, then calls reduceNumber; if no row is reduced it reads the Seckill, checks the IN_PROGRESS state, feeds ACTIVITY_CALCULATE, sets an end flag in Redis, and when that flag is new sends a successful SeckillMockResponseDTO message.",
+      "dealSeckillWithPreCheck(long, String, String, String, boolean): void": "When hasStockChecked is true it builds a SuccessKilledDTO with status 0 and calls reduceNumberWithPreCheck; otherwise it reads the Seckill, checks the IN_PROGRESS state, feeds ACTIVITY_CALCULATE, sets an end flag in Redis, and when that flag is new sends a successful SeckillMockResponseDTO message."
+    }
+  },
+  "com.goodskill.listener.SeckillMockResponseListener": {
+    "class": "A configuration class that holds a SeckillService field and defines a Consumer<SeckillMockResponseDTO> bean for handling a seckill response.",
+    "methods": {
+      "seckillResult(): Consumer<SeckillMockResponseDTO>": "Returns a Consumer that reads the response's seckillId, note, status, and taskId; when status is true, it logs the ending, repeatedly calls seckillService.getSuccessKillCount(seckillId) with 1500 ms sleeps until the count stabilizes, stops TaskTimeCaculateUtil for the taskId, logs the final count and formatted task timing, and calls seckillService.endSeckill(seckillId)."
+    }
+  },
+  "com.goodskill.mapper.GoodsMapper": {
+    "class": "This is an empty interface named GoodsMapper that extends MyBatis-Plus's BaseMapper parameterized with the Goods entity type, binding it to the goods table's entity for inherited CRUD operations. It declares no methods or fields of its own.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.PermissionMapper": {
+    "class": "This interface extends MyBatis-Plus BaseMapper for the Permission entity and declares no methods of its own. It provides the base mapper operations for Permission through inheritance.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.RoleMapper": {
+    "class": "RoleMapper is an interface that extends BaseMapper parameterized with the Role entity and declares no additional methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.RolePermissionMapper": {
+    "class": "RolePermissionMapper is an interface that extends MyBatis-Plus's BaseMapper parameterized with the RolePermission entity, so it inherits generic persistence operations for reading and writing RolePermission records; it declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.SeckillMapper": {
+    "class": "SeckillMapper is an interface that extends BaseMapper<Seckill> and declares two int-returning methods for reducing seckill stock, with parameters annotated using @Param.",
+    "methods": {
+      "reduceNumber(long, Date): int": "Declares an operation that takes a seckillId and killTime and returns an int; no method body is shown.",
+      "reduceNumberOptimized(long, Date, int): int": "Declares an operation that takes a seckillId, killTime, and remaining product number and returns an int; no method body is shown."
+    }
+  },
+  "com.goodskill.mapper.SuccessKilledMapper": {
+    "class": "Declares an interface for the SuccessKilled entity, the successful-seckill detail table, and extends MyBatis-Plus BaseMapper<SuccessKilled>, inheriting its base operations for SuccessKilled records. It declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.UserAuthAccountMapper": {
+    "class": "The interface extends BaseMapper<UserAuthAccount>, so it is parameterized by the UserAuthAccount type and makes the base methods declared by BaseMapper available for that type. It declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.UserMapper": {
+    "class": "UserMapper is an interface that extends BaseMapper<User> and declares no methods of its own. It uses the User type as the type parameter for BaseMapper.",
+    "methods": {}
+  },
+  "com.goodskill.mapper.UserRoleMapper": {
+    "class": "UserRoleMapper is a Mapper interface that extends BaseMapper<UserRole>, inheriting the CRUD operations provided for the UserRole entity. It declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.repository.mongo.GoodsRepository": {
+    "class": "GoodsRepository is an interface that extends ElasticsearchRepository<Goods, String>, tying Goods entities to a String repository ID type. It declares a delete operation keyed by goodsId.",
+    "methods": {
+      "deleteByGoodsId(Integer): void": "Declares a void method that deletes by the given Integer goodsId."
+    }
+  },
+  "com.goodskill.repository.mongo.OrderRepository": {
+    "class": "OrderRepository is a MongoRepository interface for Order entities keyed by String IDs. It declares methods that count and delete orders by their seckillId.",
+    "methods": {
+      "countBySeckillId(BigInteger): long": "Counts the orders whose seckillId matches the given BigInteger and returns the count as a long.",
+      "deleteBySeckillId(BigInteger): void": "Deletes the orders whose seckillId matches the given BigInteger."
+    }
+  },
+  "com.goodskill.security.StpInterfaceImpl": {
+    "class": "Implements Sa-Token's StpInterface to return permission codes and role codes for a login ID, caching results in SaSession objects. It holds injected UserRoleService, RolePermissionService, RoleService, and PermissionService fields and uses them to look up user-role, role, role-permission, and permission data.",
+    "methods": {
+      "getPermissionList(Object, String): List<String>": "Gets the role codes for the login ID, then for each role retrieves or caches its permission codes by looking up the role ID, role-permission links, and permission codes, and returns the combined permission code list.",
+      "getRoleList(Object, String): List<String>": "Gets or caches a Role_List in the login ID's SaSession by querying the user's UserRole records, collecting role IDs, querying matching roles, and returning their role codes."
+    }
+  },
+  "com.goodskill.server.ChatServer": {
+    "class": "ChatServer stores a port number passed to its constructor and provides a start method that binds a server channel to that port. It uses a Netty event loop group, a server bootstrap, and an HTTP pipeline initializer, logs the bound local address, waits for the channel to close, and shuts down the event loop group gracefully.",
+    "methods": {
+      "start(): void": "Creates a NioEventLoopGroup and ServerBootstrap, configures the server socket channel to listen on the stored port with an HttpPipelineInitializer(false), binds and waits for the channel to close, logs the started server and local address, and finally shuts down the event loop group gracefully."
+    }
+  },
+  "com.goodskill.service.GoodsEsService": {
+    "class": "GoodsEsService is an interface that declares operations for saving, batch-saving, deleting, and searching goods data represented by GoodsDTO, with HTTP mapping annotations on each method.",
+    "methods": {
+      "delete(GoodsDTO): void": "Deletes a goods item using the supplied GoodsDTO request body, mapped to DELETE /delete, and returns nothing.",
+      "save(GoodsDTO): void": "Saves a goods item using the supplied GoodsDTO request body, mapped to PUT /save, and returns nothing.",
+      "saveBatch(List<GoodsDTO>): void": "Saves a list of GoodsDTO items supplied as the request body, mapped to PUT /saveBatch, and returns nothing.",
+      "searchWithNameByPage(String): List<GoodsDTO>": "Searches goods by the user-input keyword passed as the request parameter input, mapped to GET /searchWithNameByPage, and returns a List of GoodsDTO."
+    }
+  },
+  "com.goodskill.service.GoodsService": {
+    "class": "GoodsService is an interface that declares operations for goods data: adding a GoodsVO, finding one or many GoodsVO values, and uploading a goods photo by goods ID and file URL.",
+    "methods": {
+      "addGoods(GoodsVO): void": "Declares adding the given GoodsVO, returning no value.",
+      "findById(Serializable): GoodsVO": "Declares returning the GoodsVO identified by the given Serializable goods ID.",
+      "findMany(): List<GoodsVO>": "Declares returning a List of GoodsVO values.",
+      "uploadGoodsPhoto(long, String): void": "Declares uploading a photo for the given goods ID using the given file URL, returning no value."
+    }
+  },
+  "com.goodskill.service.PermissionService": {
+    "class": "The PermissionService interface extends IService for Permission, so it uses the IService contract for Permission objects and declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.RedisService": {
+    "class": "RedisService caches Seckill objects in Redis, falls back to SeckillMapper when a cached seckill is missing, removes seckill-related Redis keys, and sets or clears Redis keys that mark a seckill end notice.",
+    "methods": {
+      "clearSeckillEndFlag(long, String): Boolean": "Deletes the Redis key \"goodskill:seckill:end:notice\" + seckillId + \":\" + taskId using stringRedisTemplate and returns the delete result as a Boolean.",
+      "getSeckill(long): Seckill": "Reads key \"seckill:\" + seckillId from redisTemplate; if absent, selects the Seckill by ID with seckillMapper, throws RuntimeException if none exists, caches it with putSeckill, and returns it.",
+      "putSeckill(Seckill): void": "Stores the given Seckill in redisTemplate under key \"seckill:\" + seckill.getSeckillId() with a 60-second timeout.",
+      "removeSeckill(long): void": "Deletes the Redis keys \"seckill:\" + seckillId and String.valueOf(seckillId) from redisTemplate.",
+      "setSeckillEndFlag(long, String): Boolean": "Sets Redis key \"goodskill:seckill:end:notice\" + seckillId + \":\" + taskId to \"1\" only if it is absent using stringRedisTemplate and returns the Boolean result."
+    }
+  },
+  "com.goodskill.service.RolePermissionService": {
+    "class": "This is a public interface named RolePermissionService that extends MyBatis-Plus's IService parameterized with the RolePermission entity, so it declares itself as a service contract for RolePermission data while adding no declarations of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.RoleService": {
+    "class": "RoleService is an interface that extends MyBatis-Plus's IService parameterized with the Role entity, inheriting the standard data-access operations that IService defines for reading, saving, updating and removing Role records. It declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.SeckillService": {
+    "class": "秒杀服务接口，声明一组通过 GET/POST/DELETE 映射地址暴露的秒杀相关操作：分页查询秒杀活动列表、暴露秒杀活动 url、删除某秒杀活动的成功记录、执行秒杀、统计成功秒杀记录数、准备秒杀数量、按 id 查询与增改删秒杀活动、扣减库存以及获取二维码和结束秒杀。",
+    "methods": {
+      "deleteSuccessKillRecord(long): void": "根据传入的秒杀活动 id 删除对应的秒杀成功记录，不返回结果。",
+      "endSeckill(Long): boolean": "接收秒杀 id 执行结束秒杀操作，并返回表示结束是否成功的布尔值。",
+      "execute(SeckillMockRequestDTO, int): void": "接收秒杀请求对象和秒杀策略编码，执行秒杀，注释说明通过同步来控制并发。",
+      "exportSeckillUrl(long): ExposerDTO": "根据秒杀活动 id 暴露该活动的秒杀 url，并返回包含活动信息的 ExposerDTO。",
+      "findById(Serializable): SeckillVO": "按传入的秒杀 id 查找并返回对应的 SeckillVO。",
+      "getInfoById(Serializable): SeckillInfoDTO": "按传入的秒杀 id 获取秒杀活动信息，返回 SeckillInfoDTO。",
+      "getQrcode(String): SeckillResponseDTO": "接收二维码图片名称，返回 SeckillResponseDTO，可能抛出 IOException。",
+      "getSeckillList(int, int, String): PageDTO<SeckillVO>": "按页码、每页数量和商品名称（模糊匹配）查询秒杀活动，返回分页的 SeckillVO 结果。",
+      "getSuccessKillCount(Long): long": "按秒杀活动 id 统计并返回成功秒杀记录的数量。",
+      "prepareSeckill(Long, int, String): void": "按秒杀商品 id、秒杀数量和任务 id 准备秒杀商品数量，无返回值。",
+      "reduceNumber(SuccessKilledDTO): int": "按传入的秒杀成功信息扣减商品库存，返回 1 表示成功、小于 1 表示失败。",
+      "reduceNumberInner(SuccessKilledDTO): int": "按传入的秒杀成功信息执行库存扣减的内部版本，返回整型结果。",
+      "reduceNumberWithPreCheck(SuccessKilledDTO): int": "预检查版本的库存扣减，用于外部已检查过库存的场景，先减库存再插入成功记录（与 reduceNumberInner 顺序相反），返回更新行数。",
+      "removeBySeckillId(Serializable): boolean": "按传入的秒杀 id 删除对应记录，返回表示删除结果的布尔值。",
+      "save(SeckillVO): boolean": "保存传入的 SeckillVO，返回表示保存结果的布尔值。",
+      "saveOrUpdateSeckill(SeckillVO): boolean": "保存或更新传入的 SeckillVO，返回表示操作结果的布尔值。"
+    }
+  },
+  "com.goodskill.service.StateMachineService": {
+    "class": "StateMachineService keeps a concurrent map of seckill ID strings to StateMachine<States, Events> instances, creates state machines with a StateMachineFactory, and restores or persists them with a StateMachinePersister using the key prefix \"seckillId:\".",
+    "methods": {
+      "checkState(long, States): boolean": "Gets the state machine for the seckill ID from the map, restores it from the persister using \"seckillId:\" plus the ID, and returns true if the machine's current state ID equals the given States value.",
+      "feedMachine(Events, long): boolean": "Gets the state machine for the seckill ID from the map, restores it, sends the given event, logs the event result, persists the machine, and returns true if the result is non-null and its result type is ACCEPTED.",
+      "initStateMachine(long): StateMachine<States, Events>": "Creates a new state machine from the factory, persists it under \"seckillId:\" plus the seckill ID, and returns the result of putIfAbsent in the map keyed by the seckill ID string."
+    }
+  },
+  "com.goodskill.service.SuccessKilledService": {
+    "class": "This is an interface that extends MyBatis-Plus's IService parameterized with the SuccessKilled entity, so it inherits standard data-access operations for SuccessKilled records without declaring any methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.TongYiService": {
+    "class": "TongYiService is an interface that declares operations for chat completion, streaming completion, structured output parsing, prompt templates, role-based replies, stuffing answers, image and audio generation, audio transcription, and text embeddings.",
+    "methods": {
+      "audioTranscription(String): String": "Takes an audio URL and returns the result file path as a String.",
+      "completion(String): String": "Takes a conversation question message and returns an AI answer String.",
+      "genAudio(String): String": "Takes text and returns a String generated from it.",
+      "genImg(String): ImageResponse": "Takes an image prompt and returns an ImageResponse.",
+      "genOutputParse(String): ActorsFilmsDTO": "Takes an actor name and returns an ActorsFilmsDTO object.",
+      "genPromptTemplates(String, String): AssistantMessage": "Takes an adjective and a topic and returns an AssistantMessage.",
+      "genRole(String, String, String): AssistantMessage": "Takes a question message, a name, and a voice and returns an AssistantMessage.",
+      "streamCompletion(String): Map<String, String>": "Takes a conversation question message and returns a Map<String, String> AI answer.",
+      "stuffCompletion(String, boolean): CompletionDTO": "Takes a question message and a boolean stuffit and returns a CompletionDTO object.",
+      "textEmbedding(String): List<Double>": "Takes input text and returns a List<Double> embedding."
+    }
+  },
+  "com.goodskill.service.UserAccountService": {
+    "class": "UserAccountService is an interface that extends IService<User> and declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.UserAuthAccountService": {
+    "class": "Represents a service for the user authorization account table. It declares operations to retrieve a user by third-party account information and to check whether a third-party account exists.",
+    "methods": {
+      "findByThirdAccount(String, String): UserBO": "Gets and returns the user account information (UserBO) for the given account name and authorization source type.",
+      "ifThirdAccountExists(String, String): Boolean": "Checks whether the system contains the given third-party account name for the given source type and returns true if it exists."
+    }
+  },
+  "com.goodskill.service.UserRoleService": {
+    "class": "UserRoleService is an interface that extends MyBatis-Plus IService parameterized with the UserRole entity, inheriting the standard data-access operations that IService provides for UserRole records. It declares no methods of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.UserService": {
+    "class": "UserService is an interface extending IService<User> that declares operations for user registration, role and permission lookup, user lookup, paging, removal, last-login updates, password checking, and adding a role to a user.",
+    "methods": {
+      "addRole(int, int): boolean": "Declares adding the role identified by roleId to the user identified by userId and returns a boolean result.",
+      "checkPassword(String, String): boolean": "Declares checking whether the database password and the user-input password are the same and returns a boolean result.",
+      "findByUserAccount(String): User": "Declares retrieving the User account information for the given username.",
+      "findPermissions(String): Set<Permission>": "Declares retrieving the set of permissions for the given username.",
+      "findRoles(String): Set<Role>": "Declares retrieving the set of roles for the given username.",
+      "getUserInfoById(String): User": "Declares retrieving User information for the given userId.",
+      "page(Page<User>): IPage<User>": "Declares returning a paged result of User records using the given Page object.",
+      "register(UserDTO): void": "Declares registering user information from the given UserDTO.",
+      "removeById(int): boolean": "Declares removing the user identified by userId and returns a boolean result.",
+      "updateLastLoginTime(Integer): boolean": "Declares updating the last login time for the given id and returns a boolean result."
+    }
+  },
+  "com.goodskill.service.impl.AbstractTongYiServiceImpl": {
+    "class": "AbstractTongYiServiceImpl is an abstract class implementing TongYiService. It defines two private static final message fragments, INFO_PREFIX and INFO_SUFFIX, and every listed method throws a RuntimeException rather than returning a value.",
+    "methods": {
+      "audioTranscription(String): String": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "completion(String): String": "Throws a RuntimeException using INFO_PREFIX and the caller method name from the current thread stack trace, without INFO_SUFFIX.",
+      "genAudio(String): String": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "genImg(String): ImageResponse": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "genOutputParse(String): ActorsFilmsDTO": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "genPromptTemplates(String, String): AssistantMessage": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "genRole(String, String, String): AssistantMessage": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "streamCompletion(String): Map<String, String>": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "stuffCompletion(String, boolean): CompletionDTO": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX.",
+      "textEmbedding(String): List<Double>": "Throws a RuntimeException using INFO_PREFIX, the caller method name from the current thread stack trace, and INFO_SUFFIX."
+    }
+  },
+  "com.goodskill.service.impl.GoodsEsServiceImpl": {
+    "class": "This class copies GoodsDTO objects to Goods objects and uses a GoodsRepository and ElasticsearchOperations to save, save in batches, delete by goods ID, and search goods data. Its search method runs a highlighted name query and returns GoodsDTO results containing the highlighted name and the raw name.",
+    "methods": {
+      "delete(GoodsDTO): void": "Deletes the goods whose goodsId is taken from the given GoodsDTO by calling goodsRepository.deleteByGoodsId.",
+      "save(GoodsDTO): void": "Copies the given GoodsDTO into a new Goods object with BeanCopier and saves it with goodsRepository.save.",
+      "saveBatch(List<GoodsDTO>): void": "Copies each GoodsDTO in the list into a Goods object with BeanCopier and saves all of them with goodsRepository.saveAll.",
+      "searchWithNameByPage(String): List<GoodsDTO>": "Builds a criteria query matching the name field against the input, adds name highlighting with <font color='red'> and </font> tags, sets paging to page 0 with size 3, searches Goods, and maps each hit to a GoodsDTO with the highlighted name and raw name."
+    }
+  },
+  "com.goodskill.service.impl.GoodsServiceImpl": {
+    "class": "GoodsServiceImpl extends ServiceImpl<GoodsMapper, Goods>, implements GoodsService, holds injected goodsEsService and baseMapper fields, and uses BeanUtil/BeanUtils plus IdWorker to convert, insert, update, read and save goods data.",
+    "methods": {
+      "addGoods(GoodsVO): void": "Under @Transactional(rollbackFor = Exception.class), copies the GoodsVO to Goods, inserts it with baseMapper.insert, then copies it to GoodsDTO with a new IdWorker id and calls goodsEsService.save, logging any exception as a warning.",
+      "findById(Serializable): GoodsVO": "Calls super.getById(id) and copies the returned Goods to GoodsVO via BeanUtil.copyProperties.",
+      "findMany(): List<GoodsVO>": "Calls super.list() and copies the Goods list to List<GoodsVO> via BeanUtil.copyToList.",
+      "uploadGoodsPhoto(long, String): void": "Builds a Goods with goodsId set to (int) goodsId and photoUrl set to fileUrl, logs the Goods, and calls baseMapper.updateById(goods)."
+    }
+  },
+  "com.goodskill.service.impl.OrderServiceImpl": {
+    "class": "OrderServiceImpl provides operations to save, delete, and count order records using an OrderRepository. It converts seckillId values to BigInteger for repository calls and returns Boolean or Long results.",
+    "methods": {
+      "count(long): Long": "Calls orderRepository.countBySeckillId with BigInteger.valueOf(seckillId) and returns the resulting count.",
+      "deleteRecord(long): Boolean": "Calls orderRepository.deleteBySeckillId with BigInteger.valueOf(seckillId) and returns true.",
+      "saveRecord(OrderDTO): Boolean": "Builds an Order with a random UUID id and seckillId and userPhone from the OrderDTO, inserts it through orderRepository, logs the saved order, and returns true."
+    }
+  },
+  "com.goodskill.service.impl.PermissionServiceImpl": {
+    "class": "PermissionServiceImpl is annotated with Spring's @Service, implements PermissionService, and extends ServiceImpl parameterized with PermissionMapper and Permission. It defines no methods of its own, so its behavior comes from the inherited ServiceImpl operations for Permission records via PermissionMapper.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.RolePermissionServiceImpl": {
+    "class": "RolePermissionServiceImpl is annotated with @Service, extends ServiceImpl<RolePermissionMapper, RolePermission>, and implements RolePermissionService. It declares no methods of its own; its behavior is limited to the inherited ServiceImpl operations bound to RolePermissionMapper and RolePermission.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.RoleServiceImpl": {
+    "class": "RoleServiceImpl is a Spring service class that extends ServiceImpl<RoleMapper, Role> and implements RoleService, inheriting generic persistence behaviour for Role entities backed by RoleMapper. It declares no fields or methods of its own and adds no behaviour beyond the inherited base implementation.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.SeckillServiceImpl": {
+    "class": "Service implementation for seckill inventory that reads and writes Seckill and SuccessKilled records through SeckillMapper and SuccessKilledMapper, caches paged seckill lists in Redis, and delegates to a state machine, kill strategies, a pre-request pipeline, goods service, order service and Redis for seckill data.",
+    "methods": {
+      "deleteSuccessKillRecord(long): void": "Builds a SuccessKilled example carrying the given seckillId and deletes all SuccessKilled rows matching it via successKilledMapper.",
+      "endSeckill(Long): boolean": "Feeds the ACTIVITY_END event and the seckillId to stateMachineService.feedMachine and returns its boolean result.",
+      "execute(SeckillMockRequestDTO, int): void": "Looks up the GoodsKillStrategyEnum for the strategy number, finds the first strategy whose class name starts with that enum's class name, and calls execute on it with the request if found.",
+      "exportSeckillUrl(long): ExposerDTO": "Loads the Seckill from redisService, and if the current time is before startTime or after endTime returns an ExposerDTO marked not exposed with the id and the three timestamps, otherwise returns an ExposerDTO marked exposed with an MD5 of the seckillId.",
+      "findById(Serializable): SeckillVO": "Fetches the Seckill by id via getById and copies its properties into a SeckillVO.",
+      "getInfoById(Serializable): SeckillInfoDTO": "Finds the SeckillVO by id, fetches its GoodsVO through goodsService.findById using the goodsId, copies the seckill properties into a SeckillInfoDTO and sets its goodsName from the goods.",
+      "getQrcode(String): SeckillResponseDTO": "Reads the PNG file named fileName from qrcodeImagePath (or the user directory when that value is null) into a 10KB byte array and returns it in a SeckillResponseDTO.",
+      "getSeckillList(int, int, String): PageDTO<SeckillVO>": "Checks Redis for key seckill:list:pageNum:pageSize:goodsName; on a miss it pages Seckill records through baseMapper.selectPage with an optional like filter on name, maps each record to a SeckillVO also setting photoUrl from the goods, builds a PageDTO with current, size, total and records, caches it for 5 minutes, and returns it.",
+      "getSuccessKillCount(Long): long": "Counts SuccessKilled rows for the seckillId, and when the count is 0 falls back to orderService.count(seckillId), logging and rethrowing any exception from that call.",
+      "prepareSeckill(Long, int, String): void": "Builds a SeckillWebMockRequestDTO with the seckillId, seckillCount and taskId and passes it to preRequestPipeline.handle.",
+      "reduceNumber(SuccessKilledDTO): int": "Calls seckillService.reduceNumberInner with the DTO, logging a warning and returning 0 if an exception is thrown, otherwise returning the update count.",
+      "reduceNumberInner(SuccessKilledDTO): int": "In a transaction, inserts the SuccessKilled copy and then decrements Seckill.number where end_time is greater and start_time is less than the record's createTime and number is greater than 0, throwing SeckillCloseException when no row is updated and otherwise returning the updated row count.",
+      "reduceNumberWithPreCheck(SuccessKilledDTO): int": "In a transaction, first decrements Seckill.number under the same time and stock conditions, throwing SeckillCloseException if no row is updated, then inserts the copied SuccessKilled record and returns the update count.",
+      "removeBySeckillId(Serializable): boolean": "Removes the record with the given id through removeById and returns whether removal succeeded.",
+      "save(SeckillVO): boolean": "Copies the SeckillVO into a Seckill entity, inserts it with baseMapper and returns whether the insert affected more than 0 rows.",
+      "saveOrUpdateSeckill(SeckillVO): boolean": "In a transaction, copies the SeckillVO into a Seckill entity and returns the result of saveOrUpdate on it."
+    }
+  },
+  "com.goodskill.service.impl.SuccessKilledServiceImpl": {
+    "class": "A Spring service class for the seckill success detail table that extends MyBatis-Plus ServiceImpl parameterized with SuccessKilledMapper and SuccessKilled, implementing the SuccessKilledService interface. It inherits generic create, read, update and delete operations for SuccessKilled records from ServiceImpl and declares no methods or fields of its own.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.TongYiSimpleServiceImpl": {
+    "class": "TongYiSimpleServiceImpl stores injected ChatModel and StreamingChatModel instances and is only created when a ChatModel bean is present. It provides simple completion and streaming completion calls that return model output content.",
+    "methods": {
+      "completion(String): String": "Creates a Prompt from a UserMessage containing the given message, calls chatModel.call(prompt), and returns the content from the result's output.",
+      "streamCompletion(String): Map<String, String>": "Streams chat responses from streamingChatModel using a Prompt built from the message, appends each result's output content to a StringBuilder, logs the accumulated content, and returns a map containing the original message as key and the accumulated content as value."
+    }
+  },
+  "com.goodskill.service.impl.UserAccountServiceImpl": {
+    "class": "This class is a Spring service bean annotated with @Service and @Slf4j, which extends MyBatis-Plus ServiceImpl parameterized with UserMapper and the User entity, and implements the UserAccountService interface. It declares no fields or methods of its own, so it inherits the persistence operations for User records provided by ServiceImpl and exposes them through UserAccountService.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.UserAuthAccountServiceImpl": {
+    "class": "Implements UserAuthAccountService and extends ServiceImpl<UserAuthAccountMapper, UserAuthAccount>; it uses an injected UserService and UserAuthAccountMapper to look up authorized third-party accounts and the users linked to them.",
+    "methods": {
+      "findByThirdAccount(String, String): UserBO": "Queries one UserAuthAccount by third account name and source type, loads the User by the account's userId, copies the user properties into a new UserBO, sets the third account ID, source type, and third account name from the account, and returns the UserBO.",
+      "ifThirdAccountExists(String, String): Boolean": "Counts UserAuthAccount records matching the given third account name and source type and returns true when the count equals 1, otherwise false."
+    }
+  },
+  "com.goodskill.service.impl.UserRoleServiceImpl": {
+    "class": "This class is a Spring service implementation that extends ServiceImpl parameterized with UserRoleMapper and the UserRole entity, and implements the UserRoleService interface. It declares no fields or methods of its own, so its behaviour comes from the inherited base implementation, which uses UserRoleMapper to perform persistence operations on UserRole data.",
+    "methods": {}
+  },
+  "com.goodskill.service.impl.UserServiceImpl": {
+    "class": "UserServiceImpl performs user-related reads and writes: it registers users, looks up users, roles and permissions, assigns roles, pages users, removes users, updates last login time, and checks passwords. It uses mapper objects for database access and a PasswordEncoder for password encoding and matching.",
+    "methods": {
+      "addRole(int, int): boolean": "Checks whether a role exists by role id; if it does, inserts a UserRole linking the given userId and roleId and returns whether the insert affected more than zero rows, otherwise throws RuntimeException(\"角色id不存在\").",
+      "checkPassword(String, String): boolean": "Returns the result of passwordEncoder.matches(passwordInput, password).",
+      "findByUserAccount(String): User": "Creates a User with the given account, selects matching users through baseMapper.selectList with a LambdaQueryWrapper, and returns the first user if exactly one unique object exists, otherwise null.",
+      "findPermissions(String): Set<Permission>": "Calls findRoles(account), and for each role selects RolePermission records by roleId and adds each Permission selected by permissionId to a HashSet, returning that set.",
+      "findRoles(String): Set<Role>": "Creates a User with the given account, selects matching users through baseMapper.selectList, and if exactly one unique object exists selects its UserRole records by userId and adds each Role selected by roleId to a HashSet, returning that set.",
+      "getUserInfoById(String): User": "Selects a User by id through baseMapper.selectById, sets its password to null, and returns the user.",
+      "page(Page<User>): IPage<User>": "Calls super.page(page) and returns the resulting IPage<User>.",
+      "register(UserDTO): void": "Creates a User, sets its password to passwordEncoder.encode(userDTO.getPassword()), sets username and account both to userDTO.getUsername(), and inserts it through baseMapper.insert.",
+      "removeById(int): boolean": "Calls super.removeById(userId) and returns its boolean result.",
+      "updateLastLoginTime(Integer): boolean": "Creates a User with the given id and lastLoginTime set to LocalDateTime.now(), then calls this.updateById(user) and returns its boolean result."
+    }
+  },
+  "com.goodskill.strategy.GoodsKillStrategy": {
+    "class": "GoodsKillStrategy is an interface that declares a single operation for executing a seckill. It does not contain implementation code or fields.",
+    "methods": {
+      "execute(SeckillMockRequestDTO): void": "Declares execution of a seckill using the provided SeckillMockRequestDTO; the source shows no method body or concrete behavior."
+    }
+  },
+  "com.goodskill.strategy.SynchronizedLockStrategy": {
+    "class": "SynchronizedLockStrategy is a GoodsKillStrategy that serializes processing for each seckill ID using a ConcurrentHashMap of per-ID monitor objects. It reads a Seckill record through SeckillMapper and delegates seckill processing to SeckillExecutor inside the synchronized block.",
+    "methods": {
+      "execute(SeckillMockRequestDTO): void": "Reads seckillId and phoneNumber from the request, obtains or creates a monitor object for that seckillId, synchronizes on it, loads the Seckill by ID, and calls SeckillExecutor.dealSeckillWithPreCheck with true when stock is greater than zero or false otherwise, passing the seckillId, userId, SYCHRONIZED name, and taskId."
+    }
+  },
+  "com.goodskill.util.JwtUtils": {
+    "class": "JwtUtils is a utility class that creates, verifies and parses JSON Web Tokens signed with HS256 using a fixed secret key string and a fixed 24-hour (86,400,000 ms) expiration. Tokens it creates carry a random UUID id, an issued-at time, an expiration time and any supplied claims.",
+    "methods": {
+      "createToken(Map<String, Object>): String": "Builds a JWT with a random UUID as id, the current time as issued-at, that time plus 24 hours as expiration, adds all entries of the given claim map, signs it with generateKey(), and returns the compact token string.",
+      "generateKey(): Key": "Returns a new SecretKeySpec built from the bytes of the fixed SECRET_KEY string using the JCA algorithm name of HS256.",
+      "main(String[]): void": "Creates a HashMap with keys \"name\" and \"age\" both set to \"1\", creates a token from it and prints it, sleeps 2000 milliseconds, then prints the result of parseToken on that token.",
+      "parseToken(String): Map<String, Object>": "Parses the given token with a parser using generateKey() as signing key, verifies the signature via parseClaimsJws, and returns the token body as a Map of claims.",
+      "verifyToken(String): int": "Parses and validates the given token with generateKey(); returns 0 on success, or 1 for ExpiredJwtException, 2 for UnsupportedJwtException, 3 for MalformedJwtException, 4 for SignatureException, 5 for IllegalArgumentException, logging a warning in each failure case."
+    }
+  },
+  "com.goodskill.util.MD5Util": {
+    "class": "MD5Util holds a private static final salt string and has a private constructor, so it cannot be instantiated from outside the class. It provides a static method that computes an MD5 hex string from a long value combined with the salt.",
+    "methods": {
+      "getMD5(long): String": "Builds a string from the long value, a slash, and the salt, then returns the MD5 hex digest of that string's bytes using DigestUtils.md5DigestAsHex."
+    }
+  },
+  "com.goodskill.util.TaskTimeCaculateUtil": {
+    "class": "TaskTimeCaculateUtil keeps a static Spring StopWatch and a ConcurrentHashMap that maps task IDs to StopWatch instances, and logs warnings when start or stop operations throw IllegalStateException. It is used to start named timing tasks, stop the timer associated with a task ID, and print timing results for a task ID.",
+    "methods": {
+      "prettyPrint(String): String": "Returns the prettyPrint() output of the StopWatch stored in taskWatchMap for the given taskId.",
+      "startTask(String, String): void": "Synchronized method that creates a new StopWatch if the current one has more than 10 tasks or is running, starts a task with taskName, stores the StopWatch under taskId in taskWatchMap, and logs a warning on IllegalStateException.",
+      "stop(String): void": "Synchronized method that gets the StopWatch for taskId from taskWatchMap and calls stop() on it, logging a warning if an IllegalStateException occurs."
+    }
+  },
+  "com.goodskill.util.UploadFileUtil": {
+    "class": "UploadFileUtil holds an injected MinioClient plus endpoint and bucketName values read from configuration, and has a private constructor. Its uploadFile method uploads a multipart file to the configured MinIO bucket and returns a URL composed from the configured endpoint, bucket name, and encoded original filename.",
+    "methods": {
+      "uploadFile(MultipartFile): String": "Builds a MinIO put-object request using the configured bucket, the file's original filename, and a stream with the file size and 5 MB part size, calls minioClient.putObject, logs the returned ObjectWriteResponse, and returns endpoint + \"/\" + bucketName + \"/\" + the URL-encoded original filename using the default charset."
+    }
+  },
+  "com.goodskill.vo.GoodsVO": {
+    "class": "GoodsVO is a serializable data holder that stores goods information: an Integer goodsId, a photoUrl, a name, a price, a createTime Date, and an introduce string. It uses Lombok annotations to generate accessors, equals/hashCode, and chained setters, and declares a serialVersionUID of 1L.",
+    "methods": {}
+  },
+  "com.goodskill.vo.PageVO": {
+    "class": "PageVO is a generic serializable class that holds an Integer total and a List<T> items. Its constructor takes an IPage<T>, sets total by converting page.getTotal() with Math.toIntExact, and sets items to page.getRecords().",
+    "methods": {}
+  },
+  "com.goodskill.vo.SeckillMockSaveVo": {
+    "class": "SeckillMockSaveVo is a serializable class that holds data for a seckill mock save operation: a seckill activity id, a user phone number, and a note. It includes Lombok annotations for generating getters, setters, constructors, and a builder.",
+    "methods": {}
+  },
+  "com.goodskill.vo.SeckillVO": {
+    "class": "A serializable data holder representing a seckill stock record, carrying the seckill stock id, product name, stock number, seckill start and end times, creation time, goods id, price, status, creating user, and photo URL. It uses Lombok annotations to generate getters, setters, equals/hashCode, and chained setter access.",
+    "methods": {}
+  },
+  "com.goodskill.vo.UserInfoVO": {
+    "class": "UserInfoVO is a data holder with a User field for user information, a List<String> field for permissions, and a List<String> field for roles.",
+    "methods": {}
+  },
+  "com.goodskill.vo.UserVO": {
+    "class": "UserVO holds user-related data fields including id, account, createTime, updateTime, username, name, locked, avatar, lastLoginTime, mobile, emailAddr, roles, and introduction. The createTime, updateTime, and lastLoginTime fields are annotated to be JSON-formatted as \"yyyy-MM-dd HH:mm:ss\" in the GMT+8 timezone.",
+    "methods": {}
+  }
+}

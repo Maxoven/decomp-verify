@@ -1,0 +1,336 @@
+{
+  "app": "passjava",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.3,
+  "injected": {
+    "com.passjava.service.impl.StudyTimeServiceImpl": [
+      "passjava-study",
+      "passjava-content"
+    ],
+    "com.passjava.dto.QuestionEsModel": [
+      "passjava-search",
+      "passjava-channel"
+    ],
+    "com.passjava.service.impl.ChannelServiceImpl": [
+      "passjava-channel",
+      "passjava-study"
+    ],
+    "com.passjava.service.impl.ViewLogServiceImpl": [
+      "passjava-study",
+      "passjava-member"
+    ],
+    "com.passjava.entity.BannerEntity": [
+      "passjava-content",
+      "passjava-study"
+    ],
+    "com.passjava.controller.AccessTokenController": [
+      "passjava-channel",
+      "passjava-study"
+    ],
+    "com.passjava.dao.ChannelDao": [
+      "passjava-channel",
+      "passjava-member"
+    ],
+    "com.passjava.entity.StudyTimeEntity": [
+      "passjava-study",
+      "passjava-member"
+    ],
+    "com.passjava.entity.QuestionEntity": [
+      "passjava-question",
+      "passjava-channel"
+    ],
+    "com.passjava.entity.AccessTokenEntity": [
+      "passjava-channel",
+      "passjava-content"
+    ],
+    "com.passjava.service.impl.MemberServiceImpl": [
+      "passjava-member",
+      "passjava-question"
+    ],
+    "com.passjava.dao.NewsDao": [
+      "passjava-content",
+      "passjava-search"
+    ],
+    "com.passjava.entity.NewsEntity": [
+      "passjava-content",
+      "passjava-study"
+    ],
+    "com.passjava.dao.TypeDao": [
+      "passjava-question",
+      "passjava-channel"
+    ],
+    "com.passjava.service.ChannelService": [
+      "passjava-channel",
+      "passjava-question"
+    ],
+    "com.passjava.controller.ViewLogController": [
+      "passjava-study",
+      "passjava-question"
+    ],
+    "com.passjava.service.impl.TypeServiceImpl": [
+      "passjava-question",
+      "passjava-member"
+    ],
+    "com.passjava.controller.QuestionAppController": [
+      "passjava-question",
+      "passjava-study"
+    ],
+    "com.passjava.dao.MemberDao": [
+      "passjava-member",
+      "passjava-content"
+    ]
+  },
+  "seconds_total": 0.0008177909767255187,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "passjava-channel",
+        "description": "The passjava-channel microservice.",
+        "classes": [
+          "com.passjava.controller.ChannelController",
+          "com.passjava.dao.AccessTokenDao",
+          "com.passjava.dao.TypeDao",
+          "com.passjava.dto.QuestionEsModel",
+          "com.passjava.entity.ChannelEntity",
+          "com.passjava.entity.QuestionEntity",
+          "com.passjava.service.AccessTokenService",
+          "com.passjava.service.impl.AccessTokenServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-content",
+        "description": "The passjava-content microservice.",
+        "classes": [
+          "com.passjava.controller.BannerController",
+          "com.passjava.controller.NewsController",
+          "com.passjava.dao.BannerDao",
+          "com.passjava.dao.MemberDao",
+          "com.passjava.entity.AccessTokenEntity",
+          "com.passjava.service.BannerService",
+          "com.passjava.service.NewsService",
+          "com.passjava.service.impl.BannerServiceImpl",
+          "com.passjava.service.impl.NewsServiceImpl",
+          "com.passjava.service.impl.StudyTimeServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-member",
+        "description": "The passjava-member microservice.",
+        "classes": [
+          "com.passjava.constant.Constants",
+          "com.passjava.controller.GrowthChangeHistoryController",
+          "com.passjava.controller.MemberController",
+          "com.passjava.dao.ChannelDao",
+          "com.passjava.dao.GrowthChangeHistoryDao",
+          "com.passjava.entity.GrowthChangeHistoryEntity",
+          "com.passjava.entity.MemberEntity",
+          "com.passjava.entity.StudyTimeEntity",
+          "com.passjava.exception.PassjavaExceptionControllerAdvice",
+          "com.passjava.service.GrowthChangeHistoryService",
+          "com.passjava.service.MemberService",
+          "com.passjava.service.impl.GrowthChangeHistoryServiceImpl",
+          "com.passjava.service.impl.TypeServiceImpl",
+          "com.passjava.service.impl.ViewLogServiceImpl",
+          "com.passjava.utils.Constant",
+          "com.passjava.utils.PageUtils",
+          "com.passjava.utils.Query",
+          "com.passjava.utils.R",
+          "com.passjava.utils.RRException",
+          "com.passjava.xss.SQLFilter"
+        ]
+      },
+      {
+        "name": "passjava-question",
+        "description": "The passjava-question microservice.",
+        "classes": [
+          "com.passjava.controller.QuestionController",
+          "com.passjava.controller.TypeController",
+          "com.passjava.controller.ViewLogController",
+          "com.passjava.dao.QuestionDao",
+          "com.passjava.entity.TypeEntity",
+          "com.passjava.service.ChannelService",
+          "com.passjava.service.IQuestionService",
+          "com.passjava.service.ITypeService",
+          "com.passjava.service.impl.MemberServiceImpl",
+          "com.passjava.service.impl.QuestionServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-search",
+        "description": "The passjava-search microservice.",
+        "classes": [
+          "com.passjava.config.PassJavaElasticsearchConfig",
+          "com.passjava.controller.SearchController",
+          "com.passjava.dao.NewsDao",
+          "com.passjava.service.SearchService",
+          "com.passjava.service.impl.SearchServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-study",
+        "description": "The passjava-study microservice.",
+        "classes": [
+          "com.passjava.controller.AccessTokenController",
+          "com.passjava.controller.QuestionAppController",
+          "com.passjava.controller.StudyTimeController",
+          "com.passjava.dao.StudyTimeDao",
+          "com.passjava.dao.ViewLogDao",
+          "com.passjava.entity.BannerEntity",
+          "com.passjava.entity.NewsEntity",
+          "com.passjava.entity.ViewLogEntity",
+          "com.passjava.service.StudyTimeService",
+          "com.passjava.service.ViewLogService",
+          "com.passjava.service.impl.ChannelServiceImpl"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "passjava-channel",
+        "description": "The passjava-channel microservice.",
+        "classes": [
+          "com.passjava.controller.ChannelController",
+          "com.passjava.dao.AccessTokenDao",
+          "com.passjava.dao.TypeDao",
+          "com.passjava.dto.QuestionEsModel",
+          "com.passjava.entity.ChannelEntity",
+          "com.passjava.entity.QuestionEntity",
+          "com.passjava.service.AccessTokenService",
+          "com.passjava.service.impl.AccessTokenServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-content",
+        "description": "The passjava-content microservice.",
+        "classes": [
+          "com.passjava.controller.BannerController",
+          "com.passjava.controller.NewsController",
+          "com.passjava.dao.BannerDao",
+          "com.passjava.dao.MemberDao",
+          "com.passjava.entity.AccessTokenEntity",
+          "com.passjava.service.BannerService",
+          "com.passjava.service.NewsService",
+          "com.passjava.service.impl.BannerServiceImpl",
+          "com.passjava.service.impl.NewsServiceImpl",
+          "com.passjava.service.impl.StudyTimeServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-member",
+        "description": "The passjava-member microservice.",
+        "classes": [
+          "com.passjava.constant.Constants",
+          "com.passjava.controller.GrowthChangeHistoryController",
+          "com.passjava.controller.MemberController",
+          "com.passjava.dao.ChannelDao",
+          "com.passjava.dao.GrowthChangeHistoryDao",
+          "com.passjava.entity.GrowthChangeHistoryEntity",
+          "com.passjava.entity.MemberEntity",
+          "com.passjava.entity.StudyTimeEntity",
+          "com.passjava.exception.PassjavaExceptionControllerAdvice",
+          "com.passjava.service.GrowthChangeHistoryService",
+          "com.passjava.service.MemberService",
+          "com.passjava.service.impl.GrowthChangeHistoryServiceImpl",
+          "com.passjava.service.impl.TypeServiceImpl",
+          "com.passjava.service.impl.ViewLogServiceImpl",
+          "com.passjava.utils.Constant",
+          "com.passjava.utils.PageUtils",
+          "com.passjava.utils.Query",
+          "com.passjava.utils.R",
+          "com.passjava.utils.RRException",
+          "com.passjava.xss.SQLFilter"
+        ]
+      },
+      {
+        "name": "passjava-question",
+        "description": "The passjava-question microservice.",
+        "classes": [
+          "com.passjava.controller.QuestionController",
+          "com.passjava.controller.TypeController",
+          "com.passjava.controller.ViewLogController",
+          "com.passjava.dao.QuestionDao",
+          "com.passjava.entity.TypeEntity",
+          "com.passjava.service.ChannelService",
+          "com.passjava.service.IQuestionService",
+          "com.passjava.service.ITypeService",
+          "com.passjava.service.impl.MemberServiceImpl",
+          "com.passjava.service.impl.QuestionServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-search",
+        "description": "The passjava-search microservice.",
+        "classes": [
+          "com.passjava.config.PassJavaElasticsearchConfig",
+          "com.passjava.controller.SearchController",
+          "com.passjava.dao.NewsDao",
+          "com.passjava.service.SearchService",
+          "com.passjava.service.impl.SearchServiceImpl"
+        ]
+      },
+      {
+        "name": "passjava-study",
+        "description": "The passjava-study microservice.",
+        "classes": [
+          "com.passjava.controller.AccessTokenController",
+          "com.passjava.controller.QuestionAppController",
+          "com.passjava.controller.StudyTimeController",
+          "com.passjava.dao.StudyTimeDao",
+          "com.passjava.dao.ViewLogDao",
+          "com.passjava.entity.BannerEntity",
+          "com.passjava.entity.NewsEntity",
+          "com.passjava.entity.ViewLogEntity",
+          "com.passjava.service.StudyTimeService",
+          "com.passjava.service.ViewLogService",
+          "com.passjava.service.impl.ChannelServiceImpl"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 5464,
+      "completion_tokens": 7004,
+      "seconds": 32.14098233403638
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 65.51724137931035,
+    "mojofm_unique_only": 62.745098039215684,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 83.33333333333334,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.6875,
+    "assignment_macro_f1": 0.5700691347243071,
+    "n_services": 6,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 65.51724137931035,
+    "mojofm_unique_only": 62.745098039215684,
+    "c2c_50": 33.33333333333333,
+    "c2c_33": 83.33333333333334,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.6875,
+    "assignment_macro_f1": 0.5700691347243071,
+    "n_services": 6,
+    "n_unplaced": 0
+  }
+}

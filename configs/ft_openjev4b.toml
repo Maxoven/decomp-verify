@@ -1,0 +1,4 @@
+# Fine-tuned validator saved by scripts/train_lora.py on Roihu (see slurm/train_lora.sbatch).
+[openjev]
+local_path = "/scratch/project_2022875/ft/openjev4b-lora"
+subfolder = "openjev4b-lora"

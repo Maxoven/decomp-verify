@@ -1,0 +1,69 @@
+{
+  "CustomerService": [
+    "com.acmeair.service.CustomerService",
+    "com.acmeair.mongo.services.CustomerServiceImpl",
+    "com.acmeair.loader.CustomerLoader",
+    "com.acmeair.web.CustomerREST",
+    "com.acmeair.web.dto.CustomerInfo",
+    "com.acmeair.web.dto.AddressInfo",
+    "com.acmeair.config.AcmeAirConfiguration",
+    "com.acmeair.AcmeAirConstants",
+    "com.acmeair.service.KeyGenerator",
+    "com.acmeair.loader.Loader",
+    "com.acmeair.config.LoaderREST",
+    "com.acmeair.mongo.ConnectionManager",
+    "com.acmeair.mongo.MongoConstants",
+    "com.acmeair.web.AcmeAirApp"
+  ],
+  "BookingService": [
+    "com.acmeair.service.BookingService",
+    "com.acmeair.mongo.services.BookingServiceImpl",
+    "com.acmeair.loader.BookingLoader",
+    "com.acmeair.web.BookingsREST",
+    "com.acmeair.config.AcmeAirConfiguration",
+    "com.acmeair.AcmeAirConstants",
+    "com.acmeair.service.KeyGenerator",
+    "com.acmeair.loader.Loader",
+    "com.acmeair.config.LoaderREST",
+    "com.acmeair.mongo.ConnectionManager",
+    "com.acmeair.mongo.MongoConstants",
+    "com.acmeair.web.AcmeAirApp"
+  ],
+  "FlightService": [
+    "com.acmeair.service.FlightService",
+    "com.acmeair.mongo.services.FlightServiceImpl",
+    "com.acmeair.loader.FlightLoader",
+    "com.acmeair.AirportCodeMapping",
+    "com.acmeair.web.FlightsREST",
+    "com.acmeair.web.DateParam",
+    "com.acmeair.config.AcmeAirConfiguration",
+    "com.acmeair.AcmeAirConstants",
+    "com.acmeair.service.KeyGenerator",
+    "com.acmeair.loader.Loader",
+    "com.acmeair.config.LoaderREST",
+    "com.acmeair.mongo.ConnectionManager",
+    "com.acmeair.mongo.MongoConstants",
+    "com.acmeair.web.AcmeAirApp"
+  ],
+  "AuthService": [
+    "com.acmeair.service.AuthService",
+    "com.acmeair.mongo.services.AuthServiceImpl",
+    "com.acmeair.loader.SessionLoader",
+    "com.acmeair.web.LoginREST",
+    "com.acmeair.web.RESTCookieSessionFilter",
+    "com.acmeair.config.AcmeAirConfiguration",
+    "com.acmeair.AcmeAirConstants",
+    "com.acmeair.service.KeyGenerator",
+    "com.acmeair.loader.Loader",
+    "com.acmeair.config.LoaderREST",
+    "com.acmeair.mongo.ConnectionManager",
+    "com.acmeair.mongo.MongoConstants",
+    "com.acmeair.web.AcmeAirApp"
+  ],
+
+  "uncounted": [
+    "com.acmeair.util.ServiceRegister",
+    "com.acmeair.util.Util"
+  ]
+
+}

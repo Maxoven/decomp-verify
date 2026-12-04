@@ -1,0 +1,275 @@
+{
+  "app": "microservices-platform",
+  "verifier": "none",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "members"
+  },
+  "services_source": "fixed",
+  "inject_rate": 0.0,
+  "injected": {},
+  "seconds_total": 57.40480625000782,
+  "service_list_attempts": [],
+  "history": [],
+  "initial": {
+    "services": [
+      {
+        "name": "file-center",
+        "description": "The file-center microservice.",
+        "classes": [
+          "com.central.controller.FileController",
+          "com.central.entity.FileInfo",
+          "com.central.mapper.FileMapper",
+          "com.central.service.IFileService",
+          "com.central.service.impl.FileServiceImpl"
+        ]
+      },
+      {
+        "name": "search-center",
+        "description": "The search-center microservice.",
+        "classes": [
+          "com.central.controller.IndexController",
+          "com.central.controller.LogAggregationController",
+          "com.central.controller.SearchAggregationController",
+          "com.central.controller.SearchController",
+          "com.central.model.dto.IndexDto",
+          "com.central.model.dto.LogicDelDto",
+          "com.central.model.dto.SearchDto",
+          "com.central.model.vo.AggItemVo",
+          "com.central.service.IAggregationService",
+          "com.central.service.IIndexService",
+          "com.central.service.ISearchService",
+          "com.central.service.impl.AggregationServiceImpl",
+          "com.central.service.impl.IndexServiceImpl",
+          "com.central.service.impl.SearchServiceImpl",
+          "com.central.util.JsonUtil"
+        ]
+      },
+      {
+        "name": "user-center",
+        "description": "The user-center microservice.",
+        "classes": [
+          "com.central.controller.SysMenuController",
+          "com.central.controller.SysRoleController",
+          "com.central.controller.SysUserController",
+          "com.central.entity.SuperEntity",
+          "com.central.entity.SysMenu",
+          "com.central.entity.SysRole",
+          "com.central.entity.SysRoleMenu",
+          "com.central.entity.SysRoleUser",
+          "com.central.entity.SysUser",
+          "com.central.enums.CodeEnum",
+          "com.central.enums.DataScope",
+          "com.central.enums.UserType",
+          "com.central.enums.ZltEnum",
+          "com.central.lock.KeyedLock",
+          "com.central.lock.ReentrantKeyedLock",
+          "com.central.lock.ZLock",
+          "com.central.mapper.SuperMapper",
+          "com.central.mapper.SysMenuMapper",
+          "com.central.mapper.SysRoleMapper",
+          "com.central.mapper.SysRoleMenuMapper",
+          "com.central.mapper.SysUserMapper",
+          "com.central.mapper.SysUserRoleMapper",
+          "com.central.model.PageResult",
+          "com.central.model.Result",
+          "com.central.model.SysUserExcel",
+          "com.central.security.LoginAppUser",
+          "com.central.security.LoginUserContextHolder",
+          "com.central.service.ISuperService",
+          "com.central.service.ISysMenuService",
+          "com.central.service.ISysRoleMenuService",
+          "com.central.service.ISysRoleService",
+          "com.central.service.ISysRoleUserService",
+          "com.central.service.ISysUserService",
+          "com.central.service.impl.SuperServiceImpl",
+          "com.central.service.impl.SysMenuServiceImpl",
+          "com.central.service.impl.SysRoleMenuServiceImpl",
+          "com.central.service.impl.SysRoleServiceImpl",
+          "com.central.service.impl.SysRoleUserServiceImpl",
+          "com.central.service.impl.SysUserServiceImpl",
+          "com.central.util.ExcelUtil"
+        ]
+      },
+      {
+        "name": "zlt-monitor",
+        "description": "The zlt-monitor microservice.",
+        "classes": [
+          "com.central.controller.AuditLogController",
+          "com.central.controller.SlowQueryLogController",
+          "com.central.controller.SysLogController",
+          "com.central.entity.SysLogger",
+          "com.central.log.annotation.AuditLog",
+          "com.central.mapper.SysLoggerMapper"
+        ]
+      },
+      {
+        "name": "zlt-uaa",
+        "description": "The zlt-uaa microservice.",
+        "classes": [
+          "com.central.constant.CommonConstant",
+          "com.central.controller.ClientController",
+          "com.central.controller.OAuthController",
+          "com.central.controller.TokensController",
+          "com.central.controller.ValidateCodeController",
+          "com.central.entity.Client",
+          "com.central.mapper.ClientMapper",
+          "com.central.model.vo.TokenVo",
+          "com.central.service.IClientService",
+          "com.central.service.ITokensService",
+          "com.central.service.impl.ClientServiceImpl",
+          "com.central.service.impl.TokensServiceImpl"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "file-center",
+        "description": "The file-center microservice.",
+        "classes": [
+          "com.central.controller.FileController",
+          "com.central.entity.FileInfo",
+          "com.central.mapper.FileMapper",
+          "com.central.service.IFileService",
+          "com.central.service.impl.FileServiceImpl"
+        ]
+      },
+      {
+        "name": "search-center",
+        "description": "The search-center microservice.",
+        "classes": [
+          "com.central.controller.IndexController",
+          "com.central.controller.LogAggregationController",
+          "com.central.controller.SearchAggregationController",
+          "com.central.controller.SearchController",
+          "com.central.model.dto.IndexDto",
+          "com.central.model.dto.LogicDelDto",
+          "com.central.model.dto.SearchDto",
+          "com.central.model.vo.AggItemVo",
+          "com.central.service.IAggregationService",
+          "com.central.service.IIndexService",
+          "com.central.service.ISearchService",
+          "com.central.service.impl.AggregationServiceImpl",
+          "com.central.service.impl.IndexServiceImpl",
+          "com.central.service.impl.SearchServiceImpl",
+          "com.central.util.JsonUtil"
+        ]
+      },
+      {
+        "name": "user-center",
+        "description": "The user-center microservice.",
+        "classes": [
+          "com.central.controller.SysMenuController",
+          "com.central.controller.SysRoleController",
+          "com.central.controller.SysUserController",
+          "com.central.entity.SuperEntity",
+          "com.central.entity.SysMenu",
+          "com.central.entity.SysRole",
+          "com.central.entity.SysRoleMenu",
+          "com.central.entity.SysRoleUser",
+          "com.central.entity.SysUser",
+          "com.central.enums.CodeEnum",
+          "com.central.enums.DataScope",
+          "com.central.enums.UserType",
+          "com.central.enums.ZltEnum",
+          "com.central.lock.KeyedLock",
+          "com.central.lock.ReentrantKeyedLock",
+          "com.central.lock.ZLock",
+          "com.central.mapper.SuperMapper",
+          "com.central.mapper.SysMenuMapper",
+          "com.central.mapper.SysRoleMapper",
+          "com.central.mapper.SysRoleMenuMapper",
+          "com.central.mapper.SysUserMapper",
+          "com.central.mapper.SysUserRoleMapper",
+          "com.central.model.PageResult",
+          "com.central.model.Result",
+          "com.central.model.SysUserExcel",
+          "com.central.security.LoginAppUser",
+          "com.central.security.LoginUserContextHolder",
+          "com.central.service.ISuperService",
+          "com.central.service.ISysMenuService",
+          "com.central.service.ISysRoleMenuService",
+          "com.central.service.ISysRoleService",
+          "com.central.service.ISysRoleUserService",
+          "com.central.service.ISysUserService",
+          "com.central.service.impl.SuperServiceImpl",
+          "com.central.service.impl.SysMenuServiceImpl",
+          "com.central.service.impl.SysRoleMenuServiceImpl",
+          "com.central.service.impl.SysRoleServiceImpl",
+          "com.central.service.impl.SysRoleUserServiceImpl",
+          "com.central.service.impl.SysUserServiceImpl",
+          "com.central.util.ExcelUtil"
+        ]
+      },
+      {
+        "name": "zlt-monitor",
+        "description": "The zlt-monitor microservice.",
+        "classes": [
+          "com.central.controller.AuditLogController",
+          "com.central.controller.SlowQueryLogController",
+          "com.central.controller.SysLogController",
+          "com.central.entity.SysLogger",
+          "com.central.log.annotation.AuditLog",
+          "com.central.mapper.SysLoggerMapper"
+        ]
+      },
+      {
+        "name": "zlt-uaa",
+        "description": "The zlt-uaa microservice.",
+        "classes": [
+          "com.central.constant.CommonConstant",
+          "com.central.controller.ClientController",
+          "com.central.controller.OAuthController",
+          "com.central.controller.TokensController",
+          "com.central.controller.ValidateCodeController",
+          "com.central.entity.Client",
+          "com.central.mapper.ClientMapper",
+          "com.central.model.vo.TokenVo",
+          "com.central.service.IClientService",
+          "com.central.service.ITokensService",
+          "com.central.service.impl.ClientServiceImpl",
+          "com.central.service.impl.TokensServiceImpl"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 1,
+      "prompt_tokens": 8742,
+      "completion_tokens": 12462,
+      "seconds": 57.400456374976784
+    },
+    "verifier": {}
+  },
+  "metrics_initial": {
+    "mojofm": 95.89041095890411,
+    "mojofm_unique_only": 96.66666666666667,
+    "c2c_50": 60.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9615384615384616,
+    "assignment_macro_f1": 0.7460463209674113,
+    "n_services": 5,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 95.89041095890411,
+    "mojofm_unique_only": 96.66666666666667,
+    "c2c_50": 60.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.9615384615384616,
+    "assignment_macro_f1": 0.7460463209674113,
+    "n_services": 5,
+    "n_unplaced": 0
+  }
+}

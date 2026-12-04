@@ -1,0 +1,206 @@
+{
+  "app": "spring-petclinic",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 0.002875625010346994,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "pet-owner-service": "Manages owners, their pets, pet types, and visit records, including the associated owner/pet/visit web workflows. Owns the closely coupled customer, pet, and visit data so these changes remain in one service.",
+        "vet-service": "Manages veterinarians and their specialties, including the vet directory and vet-specific cache behavior. Keeps vet and specialty data together because they change and are queried together.",
+        "platform-service": "Provides application bootstrap/runtime configuration and generic system web endpoints such as welcome and error-demonstration pages. Handles cross-cutting platform concerns that do not belong to the owner/pet or vet business capabilities."
+      },
+      "p_list": 0.8789772014701512,
+      "mean_fit": 0.5027779717493804,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.springframework.samples.petclinic.owner.Owner": {
+          "service": "pet-owner-service",
+          "p": 0.3646471145303532
+        },
+        "org.springframework.samples.petclinic.vet.VetRepository": {
+          "service": "vet-service",
+          "p": 0.41810157307535384
+        },
+        "org.springframework.samples.petclinic.owner.PetController": {
+          "service": "pet-owner-service",
+          "p": 0.41863894179935557
+        },
+        "org.springframework.samples.petclinic.vet.Vet": {
+          "service": "vet-service",
+          "p": 0.42817293301265325
+        },
+        "org.springframework.samples.petclinic.PetClinicApplication": {
+          "service": "platform-service",
+          "p": 0.42936730360447806
+        },
+        "org.springframework.samples.petclinic.vet.VetController": {
+          "service": "pet-owner-service",
+          "p": 0.44733133692223664
+        },
+        "org.springframework.samples.petclinic.model.BaseEntity": {
+          "service": "platform-service",
+          "p": 0.4614179320548423
+        },
+        "org.springframework.samples.petclinic.owner.OwnerController": {
+          "service": "platform-service",
+          "p": 0.4636012614107602
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 23,
+      "rejected": 4,
+      "moved": 1,
+      "moves": {
+        "org.springframework.samples.petclinic.vet.Vet": [
+          "vet-service",
+          "pet-owner-service"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 1,
+      "rejected": 0,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "pet-owner-service",
+        "description": "Manages owners, their pets, pet types, and visit records, including the associated owner/pet/visit web workflows. Owns the closely coupled customer, pet, and visit data so these changes remain in one service.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController"
+        ]
+      },
+      {
+        "name": "vet-service",
+        "description": "Manages veterinarians and their specialties, including the vet directory and vet-specific cache behavior. Keeps vet and specialty data together because they change and are queried together.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.Vet",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "platform-service",
+        "description": "Provides application bootstrap/runtime configuration and generic system web endpoints such as welcome and error-demonstration pages. Handles cross-cutting platform concerns that do not belong to the owner/pet or vet business capabilities.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "pet-owner-service",
+        "description": "Manages owners, their pets, pet types, and visit records, including the associated owner/pet/visit web workflows. Owns the closely coupled customer, pet, and visit data so these changes remain in one service.",
+        "classes": [
+          "org.springframework.samples.petclinic.owner.Owner",
+          "org.springframework.samples.petclinic.owner.OwnerController",
+          "org.springframework.samples.petclinic.owner.OwnerRepository",
+          "org.springframework.samples.petclinic.owner.Pet",
+          "org.springframework.samples.petclinic.owner.PetController",
+          "org.springframework.samples.petclinic.owner.PetType",
+          "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+          "org.springframework.samples.petclinic.owner.PetValidator",
+          "org.springframework.samples.petclinic.owner.Visit",
+          "org.springframework.samples.petclinic.owner.VisitController",
+          "org.springframework.samples.petclinic.vet.Vet"
+        ]
+      },
+      {
+        "name": "vet-service",
+        "description": "Manages veterinarians and their specialties, including the vet directory and vet-specific cache behavior. Keeps vet and specialty data together because they change and are queried together.",
+        "classes": [
+          "org.springframework.samples.petclinic.system.CacheConfiguration",
+          "org.springframework.samples.petclinic.vet.Specialty",
+          "org.springframework.samples.petclinic.vet.VetController",
+          "org.springframework.samples.petclinic.vet.VetRepository",
+          "org.springframework.samples.petclinic.vet.Vets"
+        ]
+      },
+      {
+        "name": "platform-service",
+        "description": "Provides application bootstrap/runtime configuration and generic system web endpoints such as welcome and error-demonstration pages. Handles cross-cutting platform concerns that do not belong to the owner/pet or vet business capabilities.",
+        "classes": [
+          "org.springframework.samples.petclinic.PetClinicApplication",
+          "org.springframework.samples.petclinic.PetClinicRuntimeHints",
+          "org.springframework.samples.petclinic.model.BaseEntity",
+          "org.springframework.samples.petclinic.model.NamedEntity",
+          "org.springframework.samples.petclinic.model.Person",
+          "org.springframework.samples.petclinic.system.CrashController",
+          "org.springframework.samples.petclinic.system.WelcomeController"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 10314,
+      "completion_tokens": 3407,
+      "seconds": 19.528007166984025
+    },
+    "verifier": {
+      "decisions": 52
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 68.42105263157895,
+    "mojofm_unique_only": 83.33333333333334,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8947368421052632,
+    "assignment_macro_f1": 0.75,
+    "n_services": 3,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 63.1578947368421,
+    "mojofm_unique_only": 75.0,
+    "c2c_50": 66.66666666666666,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8421052631578947,
+    "assignment_macro_f1": 0.7111111111111111,
+    "n_services": 3,
+    "n_unplaced": 0
+  }
+}

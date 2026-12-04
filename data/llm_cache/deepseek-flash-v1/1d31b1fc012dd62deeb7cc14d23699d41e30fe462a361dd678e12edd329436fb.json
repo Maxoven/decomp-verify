@@ -1,0 +1,9 @@
+{
+ "tag": "assign",
+ "model": "deepseek-flash",
+ "seed": 1,
+ "response": "{\"assignments\":{\"org.mybatis.jpetstore.domain.Account\":\"account\",\"org.mybatis.jpetstore.domain.Cart\":\"orders\",\"org.mybatis.jpetstore.domain.CartItem\":\"orders\",\"org.mybatis.jpetstore.domain.Category\":\"catalog\",\"org.mybatis.jpetstore.domain.Item\":\"catalog\",\"org.mybatis.jpetstore.domain.LineItem\":\"orders\",\"org.mybatis.jpetstore.domain.Order\":\"orders\",\"org.mybatis.jpetstore.domain.Product\":\"catalog\",\"org.mybatis.jpetstore.domain.Sequence\":\"orders\",\"org.mybatis.jpetstore.mapper.AccountMapper\":\"account\",\"org.mybatis.jpetstore.mapper.CategoryMapper\":\"catalog\",\"org.mybatis.jpetstore.mapper.ItemMapper\":\"catalog\",\"org.mybatis.jpetstore.mapper.LineItemMapper\":\"orders\",\"org.mybatis.jpetstore.mapper.OrderMapper\":\"orders\",\"org.mybatis.jpetstore.mapper.ProductMapper\":\"catalog\",\"org.mybatis.jpetstore.mapper.SequenceMapper\":\"orders\",\"org.mybatis.jpetstore.service.AccountService\":\"account\",\"org.mybatis.jpetstore.service.CatalogService\":\"catalog\",\"org.mybatis.jpetstore.service.OrderService\":\"orders\",\"org.mybatis.jpetstore.web.actions.AbstractActionBean\":\"web\",\"org.mybatis.jpetstore.web.actions.AccountActionBean\":\"web\",\"org.mybatis.jpetstore.web.actions.CartActionBean\":\"web\",\"org.mybatis.jpetstore.web.actions.CatalogActionBean\":\"web\",\"org.mybatis.jpetstore.web.actions.OrderActionBean\":\"web\"}}",
+ "prompt_tokens": 8668,
+ "completion_tokens": 647,
+ "seconds": 3.0342820420046337
+}

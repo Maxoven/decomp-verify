@@ -1,0 +1,1834 @@
+{
+  "com.passjava.config.PassJavaElasticsearchConfig": {
+    "fqcn": "com.passjava.config.PassJavaElasticsearchConfig",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/config/PassJavaElasticsearchConfig.java",
+    "annotations": [
+      "@Configuration",
+      "@ConditionalOnProperty"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String host",
+      "int port"
+    ],
+    "methods": [
+      "restHighLevelClient(): RestHighLevelClient"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Elasticsearch \u914d\u7f6e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.constant.Constants": {
+    "fqcn": "com.passjava.constant.Constants",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/constant/Constants.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "UTF8",
+      "GBK",
+      "LOOKUP_RMI",
+      "LOOKUP_LDAP",
+      "LOOKUP_LDAPS",
+      "HTTP",
+      "HTTPS",
+      "SUCCESS",
+      "FAIL",
+      "LOGIN_SUCCESS_STATUS",
+      "LOGIN_FAIL_STATUS",
+      "LOGIN_SUCCESS",
+      "LOGOUT",
+      "REGISTER",
+      "LOGIN_FAIL",
+      "PAGE_NUM",
+      "PAGE_SIZE",
+      "ORDER_BY_COLUMN",
+      "IS_ASC",
+      "CAPTCHA_EXPIRATION",
+      "RESOURCE_PREFIX"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u901a\u7528\u5e38\u91cf\u4fe1\u606f",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.AccessTokenController": {
+    "fqcn": "com.passjava.controller.AccessTokenController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/AccessTokenController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "AccessTokenService accessTokenService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(AccessTokenEntity): R",
+      "update(AccessTokenEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.AccessTokenEntity",
+      "com.passjava.service.AccessTokenService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u6e20\u9053-\u8ba4\u8bc1\u8868\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.BannerController": {
+    "fqcn": "com.passjava.controller.BannerController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/BannerController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "BannerService bannerService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(BannerEntity): R",
+      "update(BannerEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.BannerEntity",
+      "com.passjava.service.BannerService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u6a2a\u5e45\u5e7f\u544a\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.ChannelController": {
+    "fqcn": "com.passjava.controller.ChannelController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/ChannelController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ChannelService channelService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(ChannelEntity): R",
+      "update(ChannelEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.ChannelEntity",
+      "com.passjava.service.ChannelService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u6e20\u9053\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.GrowthChangeHistoryController": {
+    "fqcn": "com.passjava.controller.GrowthChangeHistoryController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/GrowthChangeHistoryController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "GrowthChangeHistoryService growthChangeHistoryService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(GrowthChangeHistoryEntity): R",
+      "update(GrowthChangeHistoryEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.GrowthChangeHistoryEntity",
+      "com.passjava.service.GrowthChangeHistoryService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u79ef\u5206\u503c\u53d8\u5316\u5386\u53f2\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.MemberController": {
+    "fqcn": "com.passjava.controller.MemberController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/MemberController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "MemberService memberService",
+      "StudyTimeService studyTimeService"
+    ],
+    "methods": [
+      "createMember(MemberEntity): R",
+      "delete(Long[]): R",
+      "getMemberStudyTimeListTest(Long): R",
+      "info(): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(MemberEntity): R",
+      "update(MemberEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.MemberEntity",
+      "com.passjava.service.MemberService",
+      "com.passjava.service.StudyTimeService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u4f1a\u5458\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.NewsController": {
+    "fqcn": "com.passjava.controller.NewsController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/NewsController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "NewsService newsService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(NewsEntity): R",
+      "update(NewsEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.NewsEntity",
+      "com.passjava.service.NewsService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u8d44\u8baf\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.QuestionAppController": {
+    "fqcn": "com.passjava.controller.QuestionAppController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/QuestionAppController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IQuestionService questionService"
+    ],
+    "methods": [
+      "info(Long): R",
+      "list(String): R"
+    ],
+    "uses": [
+      "com.passjava.entity.QuestionEntity",
+      "com.passjava.service.IQuestionService",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee-App\u7aef\u63a5\u53e3",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.QuestionController": {
+    "fqcn": "com.passjava.controller.QuestionController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/QuestionController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping",
+      "@Slf4j"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "IQuestionService questionService"
+    ],
+    "methods": [
+      "create(QuestionEntity): R",
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Page<QuestionEntity>, Map<String, Object>): R",
+      "remove(Long): R",
+      "save(QuestionEntity): R",
+      "test(): int",
+      "update(QuestionEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.QuestionEntity",
+      "com.passjava.service.IQuestionService",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.SearchController": {
+    "fqcn": "com.passjava.controller.SearchController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/SearchController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "SearchService searchService"
+    ],
+    "methods": [
+      "saveQuestion(QuestionEsModel): R",
+      "search(String, Long, Integer): Object"
+    ],
+    "uses": [
+      "com.passjava.dto.QuestionEsModel",
+      "com.passjava.service.SearchService",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u641c\u7d22\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.StudyTimeController": {
+    "fqcn": "com.passjava.controller.StudyTimeController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/StudyTimeController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "StudyTimeService studyTimeService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "getMemberStudyTimeListTest(Long): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(StudyTimeEntity): R",
+      "update(StudyTimeEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.StudyTimeEntity",
+      "com.passjava.service.StudyTimeService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u5b66\u4e60\u65f6\u957f\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.TypeController": {
+    "fqcn": "com.passjava.controller.TypeController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/TypeController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ITypeService typeService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "getAll(): R",
+      "getAllWithLock(): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(TypeEntity): R",
+      "update(TypeEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.TypeEntity",
+      "com.passjava.service.ITypeService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u7c7b\u578b\u63a7\u5236\u5668",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.controller.ViewLogController": {
+    "fqcn": "com.passjava.controller.ViewLogController",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/controller/ViewLogController.java",
+    "annotations": [
+      "@RestController",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "ViewLogService viewLogService"
+    ],
+    "methods": [
+      "delete(Long[]): R",
+      "info(Long): R",
+      "list(Map<String, Object>): R",
+      "save(ViewLogEntity): R",
+      "update(ViewLogEntity): R"
+    ],
+    "uses": [
+      "com.passjava.entity.ViewLogEntity",
+      "com.passjava.service.ViewLogService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u5b66\u4e60-\u7528\u6237\u5b66\u4e60\u6d4f\u89c8\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.AccessTokenDao": {
+    "fqcn": "com.passjava.dao.AccessTokenDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/AccessTokenDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<AccessTokenEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.AccessTokenEntity"
+    ],
+    "tables": [],
+    "doc": "\u6e20\u9053-\u8ba4\u8bc1\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.BannerDao": {
+    "fqcn": "com.passjava.dao.BannerDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/BannerDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<BannerEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.BannerEntity"
+    ],
+    "tables": [],
+    "doc": "\u5185\u5bb9-\u6a2a\u5e45\u5e7f\u544a\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.ChannelDao": {
+    "fqcn": "com.passjava.dao.ChannelDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/ChannelDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<ChannelEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.ChannelEntity"
+    ],
+    "tables": [],
+    "doc": "\u6e20\u9053-\u6e20\u9053\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.GrowthChangeHistoryDao": {
+    "fqcn": "com.passjava.dao.GrowthChangeHistoryDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/GrowthChangeHistoryDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<GrowthChangeHistoryEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.GrowthChangeHistoryEntity"
+    ],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u79ef\u5206\u503c\u53d8\u5316\u5386\u53f2\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.MemberDao": {
+    "fqcn": "com.passjava.dao.MemberDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/MemberDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<MemberEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getMemberByUserId(String): MemberEntity"
+    ],
+    "uses": [
+      "com.passjava.entity.MemberEntity"
+    ],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u4f1a\u5458\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.NewsDao": {
+    "fqcn": "com.passjava.dao.NewsDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/NewsDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<NewsEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.NewsEntity"
+    ],
+    "tables": [],
+    "doc": "\u5185\u5bb9-\u8d44\u8baf\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.QuestionDao": {
+    "fqcn": "com.passjava.dao.QuestionDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/QuestionDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<QuestionEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "listForApp(String): List<QuestionEntity>",
+      "selectPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>"
+    ],
+    "uses": [
+      "com.passjava.entity.QuestionEntity"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.StudyTimeDao": {
+    "fqcn": "com.passjava.dao.StudyTimeDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/StudyTimeDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<StudyTimeEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.StudyTimeEntity"
+    ],
+    "tables": [],
+    "doc": "\u5b66\u4e60-\u7528\u6237\u5b66\u4e60\u65f6\u5e38\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.TypeDao": {
+    "fqcn": "com.passjava.dao.TypeDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/TypeDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<TypeEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.TypeEntity"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee-\u9898\u76ee\u7c7b\u578b\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dao.ViewLogDao": {
+    "fqcn": "com.passjava.dao.ViewLogDao",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/dao/ViewLogDao.java",
+    "annotations": [
+      "@Mapper"
+    ],
+    "extends": [],
+    "implements": [
+      "BaseMapper<ViewLogEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "com.passjava.entity.ViewLogEntity"
+    ],
+    "tables": [],
+    "doc": "\u5b66\u4e60-\u7528\u6237\u5b66\u4e60\u6d4f\u89c8\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.dto.QuestionEsModel": {
+    "fqcn": "com.passjava.dto.QuestionEsModel",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/dto/QuestionEsModel.java",
+    "annotations": [
+      "@Data"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Long id",
+      "String title",
+      "String answer",
+      "String typeName"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "ES \u9898\u76ee\u6a21\u578b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.AccessTokenEntity": {
+    "fqcn": "com.passjava.entity.AccessTokenEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/AccessTokenEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String accessToken",
+      "Date expireTime",
+      "Long channelId",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u6e20\u9053-\u8ba4\u8bc1\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.BannerEntity": {
+    "fqcn": "com.passjava.entity.BannerEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/BannerEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String imgUrl",
+      "String title",
+      "Integer displayOrder",
+      "Integer enable",
+      "Integer renderType",
+      "String renderUrl",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5185\u5bb9-\u6a2a\u5e45\u5e7f\u544a\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.ChannelEntity": {
+    "fqcn": "com.passjava.entity.ChannelEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/ChannelEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String name",
+      "String appid",
+      "String appsecret",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u6e20\u9053-\u6e20\u9053\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.GrowthChangeHistoryEntity": {
+    "fqcn": "com.passjava.entity.GrowthChangeHistoryEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/GrowthChangeHistoryEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "Long memberId",
+      "Integer changeCount",
+      "String note",
+      "Integer sourceType",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u79ef\u5206\u503c\u53d8\u5316\u5386\u53f2\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.MemberEntity": {
+    "fqcn": "com.passjava.entity.MemberEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/MemberEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "Integer miniOpenid",
+      "String mpOpenid",
+      "String unionid",
+      "Long levelId",
+      "String userName",
+      "String password",
+      "String nickname",
+      "String phone",
+      "String email",
+      "String avatar",
+      "Integer gender",
+      "Date birth",
+      "String city",
+      "Integer sourceType",
+      "Integer integration",
+      "Date registerTime",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime",
+      "String userId"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u4f1a\u5458\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.NewsEntity": {
+    "fqcn": "com.passjava.entity.NewsEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/NewsEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String imageUrl",
+      "String title",
+      "Integer displayOrder",
+      "String renderUrl",
+      "Integer enable",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5185\u5bb9-\u8d44\u8baf\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.QuestionEntity": {
+    "fqcn": "com.passjava.entity.QuestionEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/QuestionEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String title",
+      "String answer",
+      "Integer level",
+      "Integer displayOrder",
+      "String subTitle",
+      "Long type",
+      "String typeComments",
+      "Integer enable",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u9898\u76ee\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.StudyTimeEntity": {
+    "fqcn": "com.passjava.entity.StudyTimeEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/StudyTimeEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "Long quesTypeId",
+      "Long memberId",
+      "Integer totalTime",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5b66\u4e60-\u7528\u6237\u5b66\u4e60\u65f6\u5e38\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.TypeEntity": {
+    "fqcn": "com.passjava.entity.TypeEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/TypeEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "String type",
+      "String comments",
+      "String logoUrl",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u9898\u76ee-\u9898\u76ee\u7c7b\u578b\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.entity.ViewLogEntity": {
+    "fqcn": "com.passjava.entity.ViewLogEntity",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/entity/ViewLogEntity.java",
+    "annotations": [
+      "@Data",
+      "@TableName"
+    ],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "Long id",
+      "Long quesId",
+      "Long quesType",
+      "Long memberId",
+      "Integer delFlag",
+      "Date createTime",
+      "Date updateTime"
+    ],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5b66\u4e60-\u7528\u6237\u5b66\u4e60\u6d4f\u89c8\u8bb0\u5f55\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.exception.PassjavaExceptionControllerAdvice": {
+    "fqcn": "com.passjava.exception.PassjavaExceptionControllerAdvice",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/exception/PassjavaExceptionControllerAdvice.java",
+    "annotations": [
+      "@Slf4j",
+      "@RestControllerAdvice"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "handleException(Throwable): R",
+      "handleValidException(MethodArgumentNotValidException): R"
+    ],
+    "uses": [
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u5168\u5c40\u5f02\u5e38\u5904\u7406",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.AccessTokenService": {
+    "fqcn": "com.passjava.service.AccessTokenService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/AccessTokenService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<AccessTokenEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.AccessTokenEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u8bbf\u95ee\u4ee4\u724c\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.BannerService": {
+    "fqcn": "com.passjava.service.BannerService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/BannerService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<BannerEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.BannerEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u6a2a\u5e45\u5e7f\u544a\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.ChannelService": {
+    "fqcn": "com.passjava.service.ChannelService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/ChannelService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<ChannelEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.ChannelEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u6e20\u9053\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.GrowthChangeHistoryService": {
+    "fqcn": "com.passjava.service.GrowthChangeHistoryService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/GrowthChangeHistoryService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<GrowthChangeHistoryEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.GrowthChangeHistoryEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u79ef\u5206\u53d8\u5316\u5386\u53f2\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.IQuestionService": {
+    "fqcn": "com.passjava.service.IQuestionService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/IQuestionService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<QuestionEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "createQuestion(QuestionEntity): boolean",
+      "info(Long): QuestionEntity",
+      "list(String): List<QuestionEntity>",
+      "queryPage(Map<String, Object>): PageUtils",
+      "queryPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>",
+      "saveQuestion(QuestionEntity): boolean",
+      "updateQuestion(QuestionEntity): boolean"
+    ],
+    "uses": [
+      "com.passjava.entity.QuestionEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.ITypeService": {
+    "fqcn": "com.passjava.service.ITypeService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/ITypeService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<TypeEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getTypeEntityList(): List<TypeEntity>",
+      "getTypeEntityListWithLock(): List<TypeEntity>",
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.TypeEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u7c7b\u578b\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.MemberService": {
+    "fqcn": "com.passjava.service.MemberService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/MemberService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<MemberEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getMemberByUserId(String): MemberEntity",
+      "queryPage(Map<String, Object>): PageUtils",
+      "sendCoupon(int): String"
+    ],
+    "uses": [
+      "com.passjava.entity.MemberEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u4f1a\u5458-\u4f1a\u5458\u8868",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.NewsService": {
+    "fqcn": "com.passjava.service.NewsService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/NewsService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<NewsEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.NewsEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u8d44\u8baf\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.SearchService": {
+    "fqcn": "com.passjava.service.SearchService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/SearchService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "saveQuestion(QuestionEsModel): R",
+      "search(String, Long, Integer): Object"
+    ],
+    "uses": [
+      "com.passjava.dto.QuestionEsModel",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "\u641c\u7d22\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.StudyTimeService": {
+    "fqcn": "com.passjava.service.StudyTimeService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/StudyTimeService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<StudyTimeEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.StudyTimeEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u5b66\u4e60\u65f6\u957f\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.ViewLogService": {
+    "fqcn": "com.passjava.service.ViewLogService",
+    "kind": "interface",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/ViewLogService.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "IService<ViewLogEntity>"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.entity.ViewLogEntity",
+      "com.passjava.utils.PageUtils"
+    ],
+    "tables": [],
+    "doc": "\u6d4f\u89c8\u8bb0\u5f55\u670d\u52a1",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.AccessTokenServiceImpl": {
+    "fqcn": "com.passjava.service.impl.AccessTokenServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/AccessTokenServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<AccessTokenDao, AccessTokenEntity>"
+    ],
+    "implements": [
+      "AccessTokenService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.AccessTokenDao",
+      "com.passjava.entity.AccessTokenEntity",
+      "com.passjava.service.AccessTokenService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.BannerServiceImpl": {
+    "fqcn": "com.passjava.service.impl.BannerServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/BannerServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<BannerDao, BannerEntity>"
+    ],
+    "implements": [
+      "BannerService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.BannerDao",
+      "com.passjava.entity.BannerEntity",
+      "com.passjava.service.BannerService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.ChannelServiceImpl": {
+    "fqcn": "com.passjava.service.impl.ChannelServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/ChannelServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<ChannelDao, ChannelEntity>"
+    ],
+    "implements": [
+      "ChannelService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.ChannelDao",
+      "com.passjava.entity.ChannelEntity",
+      "com.passjava.service.ChannelService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.GrowthChangeHistoryServiceImpl": {
+    "fqcn": "com.passjava.service.impl.GrowthChangeHistoryServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/GrowthChangeHistoryServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<GrowthChangeHistoryDao, GrowthChangeHistoryEntity>"
+    ],
+    "implements": [
+      "GrowthChangeHistoryService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.GrowthChangeHistoryDao",
+      "com.passjava.entity.GrowthChangeHistoryEntity",
+      "com.passjava.service.GrowthChangeHistoryService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.MemberServiceImpl": {
+    "fqcn": "com.passjava.service.impl.MemberServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/MemberServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<MemberDao, MemberEntity>"
+    ],
+    "implements": [
+      "MemberService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getMemberByUserId(String): MemberEntity",
+      "queryPage(Map<String, Object>): PageUtils",
+      "sendCoupon(int): String"
+    ],
+    "uses": [
+      "com.passjava.dao.MemberDao",
+      "com.passjava.entity.MemberEntity",
+      "com.passjava.service.MemberService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.NewsServiceImpl": {
+    "fqcn": "com.passjava.service.impl.NewsServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/NewsServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<NewsDao, NewsEntity>"
+    ],
+    "implements": [
+      "NewsService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.NewsDao",
+      "com.passjava.entity.NewsEntity",
+      "com.passjava.service.NewsService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.QuestionServiceImpl": {
+    "fqcn": "com.passjava.service.impl.QuestionServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/QuestionServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<QuestionDao, QuestionEntity>"
+    ],
+    "implements": [
+      "IQuestionService"
+    ],
+    "constants": [],
+    "fields": [
+      "ITypeService typeService",
+      "SearchService searchService"
+    ],
+    "methods": [
+      "createQuestion(QuestionEntity): boolean",
+      "info(Long): QuestionEntity",
+      "list(String): List<QuestionEntity>",
+      "queryPage(Map<String, Object>): PageUtils",
+      "queryPage1(IPage<QuestionEntity>, Map<String, Object>): IPage<QuestionEntity>",
+      "saveEs(QuestionEntity): void",
+      "saveQuestion(QuestionEntity): boolean",
+      "updateQuestion(QuestionEntity): boolean"
+    ],
+    "uses": [
+      "com.passjava.dao.QuestionDao",
+      "com.passjava.dto.QuestionEsModel",
+      "com.passjava.entity.QuestionEntity",
+      "com.passjava.entity.TypeEntity",
+      "com.passjava.service.IQuestionService",
+      "com.passjava.service.ITypeService",
+      "com.passjava.service.SearchService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.SearchServiceImpl": {
+    "fqcn": "com.passjava.service.impl.SearchServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/SearchServiceImpl.java",
+    "annotations": [
+      "@Slf4j",
+      "@Service"
+    ],
+    "extends": [],
+    "implements": [
+      "SearchService"
+    ],
+    "constants": [
+      "QUESTION_INDEX",
+      "PAGE_SIZE"
+    ],
+    "fields": [
+      "RestHighLevelClient client"
+    ],
+    "methods": [
+      "saveQuestion(QuestionEsModel): R",
+      "search(String, Long, Integer): Object"
+    ],
+    "uses": [
+      "com.passjava.dto.QuestionEsModel",
+      "com.passjava.service.SearchService",
+      "com.passjava.utils.R"
+    ],
+    "tables": [],
+    "doc": "ES \u641c\u7d22\u670d\u52a1\u5b9e\u73b0",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.StudyTimeServiceImpl": {
+    "fqcn": "com.passjava.service.impl.StudyTimeServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/StudyTimeServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<StudyTimeDao, StudyTimeEntity>"
+    ],
+    "implements": [
+      "StudyTimeService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.StudyTimeDao",
+      "com.passjava.entity.StudyTimeEntity",
+      "com.passjava.service.StudyTimeService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.TypeServiceImpl": {
+    "fqcn": "com.passjava.service.impl.TypeServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/TypeServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<TypeDao, TypeEntity>"
+    ],
+    "implements": [
+      "ITypeService"
+    ],
+    "constants": [],
+    "fields": [
+      "StringRedisTemplate stringRedisTemplate"
+    ],
+    "methods": [
+      "getDataFromDbWithCache(): List<TypeEntity>",
+      "getTypeEntityList(): List<TypeEntity>",
+      "getTypeEntityListWithLock(): List<TypeEntity>",
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.TypeDao",
+      "com.passjava.entity.TypeEntity",
+      "com.passjava.service.ITypeService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "\u9898\u76ee\u7c7b\u578b\u670d\u52a1\u5b9e\u73b0 \u5355\u4f53\u5e94\u7528\u4e2d\u5df2\u8f6c\u6362\u4e3a synchronized \u672c\u5730\u9501\uff0c\u9002\u7528\u4e8e\u5355\u5b9e\u4f8b\u90e8\u7f72\u573a\u666f",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.service.impl.ViewLogServiceImpl": {
+    "fqcn": "com.passjava.service.impl.ViewLogServiceImpl",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/service/impl/ViewLogServiceImpl.java",
+    "annotations": [
+      "@Service"
+    ],
+    "extends": [
+      "ServiceImpl<ViewLogDao, ViewLogEntity>"
+    ],
+    "implements": [
+      "ViewLogService"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "queryPage(Map<String, Object>): PageUtils"
+    ],
+    "uses": [
+      "com.passjava.dao.ViewLogDao",
+      "com.passjava.entity.ViewLogEntity",
+      "com.passjava.service.ViewLogService",
+      "com.passjava.utils.PageUtils",
+      "com.passjava.utils.Query"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.utils.Constant": {
+    "fqcn": "com.passjava.utils.Constant",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/utils/Constant.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "SUPER_ADMIN",
+      "PAGE",
+      "LIMIT",
+      "ORDER_FIELD",
+      "ORDER",
+      "ASC"
+    ],
+    "fields": [],
+    "methods": [
+      "getValue(): int"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5e38\u91cf",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.utils.PageUtils": {
+    "fqcn": "com.passjava.utils.PageUtils",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/utils/PageUtils.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Serializable"
+    ],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "int totalCount",
+      "int pageSize",
+      "int totalPage",
+      "int currPage",
+      "List<?> list"
+    ],
+    "methods": [
+      "getCurrPage(): int",
+      "getList(): List<?>",
+      "getPageSize(): int",
+      "getTotalCount(): int",
+      "getTotalPage(): int",
+      "setCurrPage(int): void",
+      "setList(List<?>): void",
+      "setPageSize(int): void",
+      "setTotalCount(int): void",
+      "setTotalPage(int): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u5206\u9875\u5de5\u5177\u7c7b",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.utils.Query": {
+    "fqcn": "com.passjava.utils.Query",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/utils/Query.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getPage(Map<String, Object>): IPage<T>",
+      "getPage(Map<String, Object>, String, boolean): IPage<T>"
+    ],
+    "uses": [
+      "com.passjava.xss.SQLFilter"
+    ],
+    "tables": [],
+    "doc": "\u67e5\u8be2\u53c2\u6570",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.utils.R": {
+    "fqcn": "com.passjava.utils.R",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/utils/R.java",
+    "annotations": [],
+    "extends": [
+      "HashMap<String, Object>"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [],
+    "methods": [
+      "error(): R",
+      "error(String): R",
+      "error(int, String): R",
+      "ok(): R",
+      "ok(Map<String, Object>): R",
+      "ok(String): R",
+      "put(String, Object): R"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u8fd4\u56de\u6570\u636e",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.utils.RRException": {
+    "fqcn": "com.passjava.utils.RRException",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/utils/RRException.java",
+    "annotations": [],
+    "extends": [
+      "RuntimeException"
+    ],
+    "implements": [],
+    "constants": [
+      "serialVersionUID"
+    ],
+    "fields": [
+      "String msg",
+      "int code"
+    ],
+    "methods": [
+      "getCode(): int",
+      "getMsg(): String",
+      "setCode(int): void",
+      "setMsg(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "\u81ea\u5b9a\u4e49\u5f02\u5e38",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "com.passjava.xss.SQLFilter": {
+    "fqcn": "com.passjava.xss.SQLFilter",
+    "kind": "class",
+    "path": "passjava-monolith/src/main/java/com/passjava/xss/SQLFilter.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "sqlInject(String): String"
+    ],
+    "uses": [
+      "com.passjava.utils.RRException"
+    ],
+    "tables": [],
+    "doc": "SQL\u8fc7\u6ee4",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

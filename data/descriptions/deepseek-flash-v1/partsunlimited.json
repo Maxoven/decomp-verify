@@ -1,0 +1,672 @@
+{
+  "smpl.ordering.AppInsightsFilter": {
+    "class": "AppInsightsFilter is a servlet filter that wraps the filter chain and, when a telemetry client with a non-empty instrumentation key is available, records request telemetry including URL, session, operation, duration, response code, and exceptions.",
+    "methods": {
+      "destroy(): void": "Does nothing.",
+      "doFilter(ServletRequest, ServletResponse, FilterChain): void": "Gets the telemetry client; if it and its context and instrumentation key are usable, gathers request details and session, builds and configures RequestTelemetry, calls the filter chain, then on success sets duration and response status, tracks the telemetry, and clears operation id/name, or on exception tracks ExceptionTelemetry and request telemetry with response code 500 and success false before rethrowing; otherwise just calls the filter chain.",
+      "init(FilterConfig): void": "Does nothing."
+    }
+  },
+  "smpl.ordering.BadRequestException": {
+    "class": "A custom exception that extends Exception and is intended to communicate a bad REST request; its constructor accepts a message and passes it to the superclass Exception constructor.",
+    "methods": {}
+  },
+  "smpl.ordering.ConflictingRequestException": {
+    "class": "ConflictingRequestException is an exception that extends BadRequestException and is used to communicate a conflicting REST request so that a CONFLICT HTTP response can be created. Its constructor takes a message string and passes it to the superclass.",
+    "methods": {}
+  },
+  "smpl.ordering.MongoDBProperties": {
+    "class": "Holds MongoDB connection configuration values, with a host defaulting to \"localhost\" and a database defaulting to \"ordering\".",
+    "methods": {
+      "getDatabase(): String": "Returns the current database name.",
+      "getHost(): String": "Returns the current host value.",
+      "setDatabase(String): void": "Sets the database name to the given value.",
+      "setHost(String): void": "Sets the host to the given value."
+    }
+  },
+  "smpl.ordering.OrderingConfiguration": {
+    "class": "OrderingConfiguration is a Spring configuration class that implements ApplicationContextAware, stores a static ApplicationContext and a ThreadLocal TelemetryClient, and exposes bean methods for MongoTemplate, RepositoryFactory, OrderingServiceProperties, and TelemetryClient. It also has a main method that starts a SpringApplication for OrderingConfiguration with startup logging disabled.",
+    "methods": {
+      "getApplicationContext(): ApplicationContext": "Returns the static ApplicationContext stored by setApplicationContext.",
+      "getTelemetryClient(): TelemetryClient": "Returns null if no active TelemetryConfiguration exists; otherwise returns a ThreadLocal TelemetryClient, creating and storing one with the active configuration and applying a non-empty instrumentation key from orderingServiceProperties if needed.",
+      "main(String[]): void": "Creates a SpringApplication for OrderingConfiguration, disables startup log info, and runs it with the given arguments.",
+      "mongoTemplate(): MongoTemplate": "Builds MongoClientOptions with socketKeepAlive false, determines the Mongo host from mongoDBProperties and the MONGO_PORT environment variable, splits non-empty host values by comma into ServerAddress entries, creates a MongoClient with those hosts or a default MongoClient, and returns a MongoTemplate using the configured database.",
+      "orderingServiceProperties(): OrderingServiceProperties": "Returns the autowired OrderingServiceProperties instance.",
+      "repositoryFactory(): RepositoryFactory": "Calls RepositoryFactory.reset with the storage value from orderingServiceProperties and returns RepositoryFactory.getFactory().",
+      "setApplicationContext(ApplicationContext): void": "Stores the given ApplicationContext in the static applicationContext field."
+    }
+  },
+  "smpl.ordering.OrderingInitializer": {
+    "class": "OrderingInitializer is a Spring Boot servlet initializer used as the starting point when the application is deployed in Tomcat; it registers OrderingConfiguration and stores the servlet context path in a static field.",
+    "methods": {
+      "configure(SpringApplicationBuilder): SpringApplicationBuilder": "Returns the SpringApplicationBuilder after adding OrderingConfiguration as an application source.",
+      "getApplicationPath(): String": "Returns the static application path value.",
+      "onStartup(ServletContext): void": "Calls super.onStartup with the servlet context, then if the context is non-null and its context path is non-null, stores that path in the static application path field."
+    }
+  },
+  "smpl.ordering.OrderingServiceProperties": {
+    "class": "Holds four string configuration properties for a service: storage, pingMessage, validationMessage, and instrumentationKey. The defaults are \"memory\", \"The ordering service is available\", \"Version unknown\", and an empty string, respectively.",
+    "methods": {
+      "getInstrumentationKey(): String": "Returns the current instrumentationKey value.",
+      "getPingMessage(): String": "Returns the current pingMessage value.",
+      "getStorage(): String": "Returns the current storage value.",
+      "getValidationMessage(): String": "Returns the current validationMessage value.",
+      "setInstrumentationKey(String): void": "Assigns the given string to instrumentationKey.",
+      "setPingMessage(String): void": "Assigns the given message string to pingMessage.",
+      "setStorage(String): void": "Assigns the given string to storage.",
+      "setValidationMessage(String): void": "Assigns the given string to validationMessage."
+    }
+  },
+  "smpl.ordering.PostgresqlProperties": {
+    "class": "Holds PostgreSQL connection configuration properties in four String fields: username, password, driverClass, and url. It is annotated with @ConfigurationProperties using the prefix \"postgresql\" and provides getters and setters for those fields.",
+    "methods": {
+      "getDriverClass(): String": "Returns the value of the driverClass field.",
+      "getPassword(): String": "Returns the value of the password field.",
+      "getUrl(): String": "Returns the value of the url field.",
+      "getUsername(): String": "Returns the value of the username field.",
+      "setDriverClass(String): void": "Sets the driverClass field to the given String value.",
+      "setPassword(String): void": "Sets the password field to the given String value.",
+      "setUrl(String): void": "Sets the url field to the given String value.",
+      "setUsername(String): void": "Sets the username field to the given String value."
+    }
+  },
+  "smpl.ordering.PropertyHelper": {
+    "class": "PropertyHelper is a helper class for reading data from an 'application.properties' file found on the class path, and it stores the loaded properties in a static field. Its static initializer calls getPropValues(\"application.properties\") and uses an empty Properties object if an IOException occurs.",
+    "methods": {
+      "getPropValues(String): Properties": "Creates a new Properties object, gets an InputStream for the given file name from the class loader, loads the properties from that stream, and throws FileNotFoundException if the stream is null after loading.",
+      "getProperties(): Properties": "Returns the static Properties object s_props."
+    }
+  },
+  "smpl.ordering.SimpleCORSFilter": {
+    "class": "SimpleCORSFilter is a Spring component that implements the servlet Filter interface and adds CORS-related HTTP response headers before passing requests along the filter chain.",
+    "methods": {
+      "destroy(): void": "Does nothing; the method body is empty.",
+      "doFilter(ServletRequest, ServletResponse, FilterChain): void": "Casts the response to HttpServletResponse, sets Access-Control-Allow-Origin to '*', Access-Control-Allow-Methods to 'PUT, POST, GET, OPTIONS, DELETE', Access-Control-Max-Age to '1', and Access-Control-Allow-Headers to the listed headers, then calls chain.doFilter(req, res).",
+      "init(FilterConfig): void": "Does nothing; the method body is empty."
+    }
+  },
+  "smpl.ordering.TestPath": {
+    "class": "TestPath is an interface for unit test hooks into backend components. It declares a reset method with no parameters and no return value.",
+    "methods": {
+      "reset(): void": "Declares a method that takes no arguments and returns nothing; no implementation is shown."
+    }
+  },
+  "smpl.ordering.Utility": {
+    "class": "Utility provides static methods for checking whether a string is null or empty, appending empty-field validation messages to a StringBuilder, and retrieving a TelemetryClient bean from an ApplicationContext.",
+    "methods": {
+      "getTelemetryClient(): TelemetryClient": "Gets the ApplicationContext from OrderingConfiguration, returns null if it is null, and otherwise returns the context's TelemetryClient bean.",
+      "isNullOrEmpty(String): boolean": "Returns true when the string is null or empty, otherwise false.",
+      "validateStringField(String, String, int, StringBuilder): int": "If the field is null or empty, appends an \"Empty <fieldName> field\" message (prefixed with a comma when count is not 0), increments count, and returns it; otherwise returns count unchanged."
+    }
+  },
+  "smpl.ordering.controllers.CatalogController": {
+    "class": "CatalogController handles HTTP requests under /catalog for listing, retrieving, adding, updating, and removing CatalogItem records using a CatalogItemsRepository from RepositoryFactory, returning ResponseEntity statuses and tracking exceptions with TelemetryClient.",
+    "methods": {
+      "addCatalogItem(CatalogItem): ResponseEntity": "Validates the CatalogItem, returns 400 for invalid input, returns 409 if the SKU already exists, otherwise calls repository.upsertCatalogItem, sets a Location header, and returns OK or CREATED based on the result; exceptions are tracked and return 500.",
+      "getCatalogItem(String): ResponseEntity": "Calls repository.getCatalogItem with the SKU, returns 404 if no item is found or 200 with the item otherwise; exceptions are tracked and return 500 with the exception message.",
+      "getCatalogItems(): ResponseEntity": "Calls repository.getCatalogItems, returns 404 if the list is null or empty or 200 with the list otherwise; exceptions are printed, tracked, and return 500 with the exception string.",
+      "getRepository(): CatalogItemsRepository": "Returns RepositoryFactory.getCatalogItemsRepository().",
+      "removeCatalogItem(String): ResponseEntity": "Calls repository.removeCatalogItem with the SKU, returns 204 if it succeeds or 404 if it does not; exceptions are tracked and return 500 with the exception message.",
+      "upsertCatalogItem(String, CatalogItem): ResponseEntity": "Validates the CatalogItem and returns 400 for invalid input, returns 404 if the SKU does not already exist, otherwise calls repository.upsertCatalogItem and returns OK or CREATED based on the result; exceptions are tracked and return 500 with the exception message."
+    }
+  },
+  "smpl.ordering.controllers.DealerController": {
+    "class": "Handles requests under /dealers by reading, creating, updating, and deleting DealerInfo records through a DealersRepository, returning ResponseEntity statuses and tracking exceptions via telemetry.",
+    "methods": {
+      "addDealer(DealerInfo): ResponseEntity": "Validates the DealerInfo, returns BAD_REQUEST on validation failure or CONFLICT if a dealer with that name exists, otherwise calls upsertDealer(info, null), sets a Location header, and returns OK when upsert returns true or CREATED otherwise, tracking exceptions and returning INTERNAL_SERVER_ERROR.",
+      "getDealer(String): ResponseEntity": "Fetches DealerInfo by name from the repository and returns NOT_FOUND if null, OK with the dealer otherwise, or INTERNAL_SERVER_ERROR with exception text after tracking exceptions.",
+      "getDealers(): ResponseEntity": "Calls repository.getDealers() 100000 times total, then returns NOT_FOUND for a null or empty list or OK with the list, tracking exceptions and returning INTERNAL_SERVER_ERROR.",
+      "getRepository(): DealersRepository": "Returns RepositoryFactory.getDealersRepository().",
+      "removeDealer(String): ResponseEntity": "Calls repository.removeDealer(name, null) and returns NO_CONTENT if true, NOT_FOUND if false, or INTERNAL_SERVER_ERROR with the exception message after tracking exceptions.",
+      "updateDealer(String, DealerInfo): ResponseEntity": "Validates the DealerInfo and returns BAD_REQUEST on error, fetches the dealer by name and returns NOT_FOUND if absent, otherwise calls upsertDealer(info, null) and returns OK, tracking exceptions and returning INTERNAL_SERVER_ERROR."
+    }
+  },
+  "smpl.ordering.controllers.OrderController": {
+    "class": "Handles requests under /orders for retrieving, creating, updating, and deleting orders and for adding order events and status updates, using OrderRepository and QuoteRepository obtained from RepositoryFactory.",
+    "methods": {
+      "addEvent(String, OrderEventInfo): ResponseEntity": "Looks up the order by id, sets the event info date to the current short date, adds the event to the order, updates the order, and returns 201 CREATED, 400 BAD_REQUEST if no such order, or 500 INTERNAL_SERVER_ERROR on exception.",
+      "createOrder(String): ResponseEntity": "Gets the quote by the given fromQuote id, creates an order if the quote exists, sets a Location header to the application path plus /orders/{orderId}, and returns 201 CREATED, 400 BAD_REQUEST if no quote exists, 409 CONFLICT on ConflictingRequestException, or 400 BAD_REQUEST on BadRequestException.",
+      "deleteOrder(String): ResponseEntity": "Removes the order by id and returns 204 NO_CONTENT if removed, 404 NOT_FOUND if not removed, or 500 INTERNAL_SERVER_ERROR with the exception message on exception.",
+      "getOrderById(String): ResponseEntity": "Gets the order by id and returns 200 OK with the order, 404 NOT_FOUND if no order exists, or 500 INTERNAL_SERVER_ERROR on exception.",
+      "getOrders(): OrderRepository": "Returns the OrderRepository from RepositoryFactory.",
+      "getOrdersByDealerName(String, OrderStatus): ResponseEntity": "Gets orders by status when the dealer string is empty or by dealer name and status otherwise, returning 200 OK with the list, 404 NOT_FOUND if the list is null or empty, or 500 INTERNAL_SERVER_ERROR on exception.",
+      "getQuotes(): QuoteRepository": "Returns the QuoteRepository from RepositoryFactory.",
+      "updateOrder(String, Order): ResponseEntity": "Validates the Order, returns 400 BAD_REQUEST with the validation message if invalid, otherwise updates the order and returns 200 OK if updated, 404 NOT_FOUND if not updated, or 500 INTERNAL_SERVER_ERROR with the exception message on exception.",
+      "updateStatus(String, OrderUpdateInfo): ResponseEntity": "Checks whether the order exists, sets the event info date to the current short date, updates the order with the status info, and returns 200 OK, 400 BAD_REQUEST if no such order or on BadRequestException, or 500 INTERNAL_SERVER_ERROR on exception."
+    }
+  },
+  "smpl.ordering.controllers.PingController": {
+    "class": "Handles HTTP requests mapped to the \"/ping\" path, holding a lazily loaded Properties object and an injected OrderingServiceProperties used to build a status message. It answers a HEAD request with an empty OK response and a GET request with a text message of ping/validation settings and build info, reporting exceptions to a TelemetryClient and returning an error status.",
+    "methods": {
+      "getStatus(): ResponseEntity": "If the injected OrderingServiceProperties is present, builds a message from its ping message and validation message, appends build number and build timestamp from buildinfo.properties (loading those properties into the props field once if it is null), and returns it with HttpStatus.OK; if the properties object is null returns an empty OK response; on any exception it obtains a TelemetryClient from Utility, tracks the exception if the client is non-null, and returns the exception's string with HttpStatus.INTERNAL_SERVER_ERROR.",
+      "ping(): ResponseEntity": "Returns a new ResponseEntity with HttpStatus.OK and no body."
+    }
+  },
+  "smpl.ordering.controllers.QuoteController": {
+    "class": "Handles HTTP requests under /quotes to retrieve, create, update, and delete Quote records by calling a QuoteRepository and returning ResponseEntity statuses and bodies; exceptions are reported to a telemetry client when available.",
+    "methods": {
+      "createQuote(Quote): ResponseEntity": "Validates the supplied Quote, calls getRepository().createQuote(info), and returns 201 Created with the created quote and a Location header, 409 Conflict if no quote is returned, 400 Bad Request for validation failure or BadRequestException, or 500 for other exceptions with telemetry tracking.",
+      "deleteQuote(String): ResponseEntity": "Calls getRepository().removeQuote(quoteId, null) and returns 204 No Content if removal succeeds or 404 Not Found if not, with other exceptions returning 500 and their message and being tracked if a telemetry client exists.",
+      "getQuoteById(String): ResponseEntity": "Calls getRepository().getQuote(quoteId) and returns 200 OK with the quote if found or 404 Not Found if it is null, with exceptions returning 500 and their message and being tracked if a telemetry client exists.",
+      "getQuotesByCustomerName(String): ResponseEntity": "Calls getRepository().getQuotesByCustomerName(name) and returns 200 OK with the list if it is nonempty or 404 Not Found if it is null or empty, with exceptions returning 500 and their message and being tracked if a telemetry client exists.",
+      "getRepository(): QuoteRepository": "Returns RepositoryFactory.getQuoteRepository().",
+      "updateQuote(String, Quote): ResponseEntity": "Validates info, calls getRepository().updateQuote(quoteId, info, null), and returns 200 OK if updated or 404 Not Found if not, 400 Bad Request for a validation error, or 500 for exceptions with telemetry tracking."
+    }
+  },
+  "smpl.ordering.controllers.ShipmentController": {
+    "class": "Handles HTTP requests under /shipments to list, read, create, update, add events to, and delete shipment records. It uses ShipmentRepository, OrderRepository, and QuoteRepository objects from RepositoryFactory and returns ResponseEntity status codes, tracking exceptions with a telemetry client in most methods.",
+    "methods": {
+      "addEvent(String, ShipmentEventInfo): ResponseEntity": "Validates the event and returns 400 if invalid, returns 404 when no shipment exists for the id, sets the event date to today's short date, calls addEvent on the shipment repository, and returns 200 if that call succeeds or 201 otherwise; exceptions return 500 with the message and are tracked.",
+      "createShipmentRecord(ShipmentRecord): ResponseEntity": "Validates the record and returns 400 if invalid, returns 409 if a shipment already exists for the record's order id, calls createShipment, and returns 201 with a Location header for /shipments/{orderId} when creation returns non-null (otherwise 404); BadRequestException returns 400 and other exceptions return 500 with tracking.",
+      "deleteShipment(String): ResponseEntity": "Calls removeShipment(orderId, null) and returns 204 when it returns true, or 404 otherwise; exceptions return 500 with the message and are tracked.",
+      "getDeliveries(): ResponseEntity": "Gets shipments with status DeliveryConfirmed, returns 404 if none exist, otherwise builds a Delivery for each by setting its shipment, fetching its order by order id, fetching the order's quote by quote id, and returns the list with 200; exceptions return 500 with the message.",
+      "getOrderRepository(): OrderRepository": "Returns the OrderRepository from RepositoryFactory.",
+      "getQuoteRepository(): QuoteRepository": "Returns the QuoteRepository from RepositoryFactory.",
+      "getShipment(String): ResponseEntity": "Looks up a shipment by order id, returns 404 if not found, 200 with the record if found, and 500 with the message and tracked exception on error.",
+      "getShipmentRepository(): ShipmentRepository": "Returns the ShipmentRepository from RepositoryFactory.",
+      "getShipments(OrderStatus): ResponseEntity": "Gets shipments for the given status, returns 404 if none, 200 with the list, and 500 with the message and tracked exception on error.",
+      "updateShipment(String, ShipmentRecord): ResponseEntity": "Validates the record and returns 400 if invalid or if the path id does not equal the record's order id, returns 404 if no shipment exists, calls updateShipment and returns 200, and returns 500 with the message and tracked exception on error."
+    }
+  },
+  "smpl.ordering.models.CatalogItem": {
+    "class": "Represents a catalog item that holds a SKU number, description, price, inventory count, and lead time. It provides getters and setters for those fields and a validation method that checks the SKU number and description using Utility.validateStringField.",
+    "methods": {
+      "getDescription(): String": "Returns the item's description field.",
+      "getInventory(): int": "Returns the item's inventory value.",
+      "getLeadTime(): int": "Returns the item's lead time value.",
+      "getPrice(): double": "Returns the item's price value.",
+      "getSkuNumber(): String": "Returns the item's SKU number field.",
+      "setDescription(String): void": "Sets the item's description to the given String.",
+      "setInventory(int): void": "Sets the item's inventory to the given int.",
+      "setLeadTime(int): void": "Sets the item's lead time to the given int.",
+      "setPrice(double): void": "Sets the item's price to the given double.",
+      "setSkuNumber(String): void": "Sets the item's SKU number to the given String.",
+      "validate(): String": "Builds a JSON errors string by calling Utility.validateStringField for the SKU number and description, then returns that string if any validation errors were counted, otherwise returns null."
+    }
+  },
+  "smpl.ordering.models.DealerInfo": {
+    "class": "Represents information stored about an individual dealer, holding string fields for name, contact, address, email, and phone.",
+    "methods": {
+      "getAddress(): String": "Returns the address field.",
+      "getContact(): String": "Returns the contact field.",
+      "getEmail(): String": "Returns the email field.",
+      "getName(): String": "Returns the name field.",
+      "getPhone(): String": "Returns the phone field.",
+      "setAddress(String): void": "Sets the address field to the given value.",
+      "setContact(String): void": "Sets the contact field to the given value.",
+      "setEmail(String): void": "Sets the email field to the given value.",
+      "setName(String): void": "Sets the name field to the given value.",
+      "setPhone(String): void": "Sets the phone field to the given value.",
+      "validate(): String": "Builds a JSON errors string, calls Utility.validateStringField on name with the label \"name\", appends closing brackets, and returns the errors string if validation count is greater than 0, otherwise returns null."
+    }
+  },
+  "smpl.ordering.models.Delivery": {
+    "class": "Holds a delivery's aggregate information as three fields: a Quote, an Order and a ShipmentRecord, each exposed through a getter and a setter.",
+    "methods": {
+      "getOrder(): Order": "Returns the Order stored in the order field.",
+      "getQuote(): Quote": "Returns the Quote stored in the quote field.",
+      "getShipmentRecord(): ShipmentRecord": "Returns the ShipmentRecord stored in the shipmentRecord field.",
+      "setOrder(Order): void": "Stores the given Order in the order field.",
+      "setQuote(Quote): void": "Stores the given Quote in the quote field.",
+      "setShipmentRecord(ShipmentRecord): void": "Stores the given ShipmentRecord in the shipmentRecord field."
+    }
+  },
+  "smpl.ordering.models.DeliveryAddress": {
+    "class": "DeliveryAddress holds a street, city, state, postal code, and special instructions for a delivery address, and can be created empty or with all five values set.",
+    "methods": {
+      "getCity(): String": "Returns the stored city value.",
+      "getPostalCode(): String": "Returns the stored postal code value.",
+      "getSpecialInstructions(): String": "Returns the stored special instructions value.",
+      "getState(): String": "Returns the stored state value.",
+      "getStreet(): String": "Returns the stored street value.",
+      "isNotEmpty(String): boolean": "Returns true if the given string is not null and is not empty.",
+      "setCity(String): void": "Stores the given value as the city.",
+      "setPostalCode(String): void": "Stores the given value as the postal code.",
+      "setSpecialInstructions(String): void": "Stores the given value as the special instructions.",
+      "setState(String): void": "Stores the given value as the state.",
+      "setStreet(String): void": "Stores the given value as the street.",
+      "validate(): boolean": "Returns true only when both the city and postal code are not null and are not empty."
+    }
+  },
+  "smpl.ordering.models.Order": {
+    "class": "Represents an order with an order ID, quote ID, order date, status, and a list of order events. It initializes the event list and status to none, validates quoteId and orderDate, and compares/hashes its field values.",
+    "methods": {
+      "addEvent(OrderEventInfo): void": "Adds the given OrderEventInfo to the events list.",
+      "equals(Object): boolean": "Returns true when the other object is an Order with equal events, orderDate, orderId, quoteId, and the same status.",
+      "getEvents(): List<OrderEventInfo>": "Returns the stored list of order events.",
+      "getOrderDate(): String": "Returns the orderDate value.",
+      "getOrderId(): String": "Returns the orderId value.",
+      "getQuoteId(): String": "Returns the quoteId value.",
+      "getStatus(): OrderStatus": "Returns the status value.",
+      "hashCode(): int": "Computes a hash from orderId, quoteId, orderDate, status, and events.",
+      "setEvents(List<OrderEventInfo>): void": "Replaces the events list with the given list.",
+      "setOrderDate(String): void": "Sets the orderDate value.",
+      "setOrderId(String): void": "Sets the orderId value.",
+      "setQuoteId(String): void": "Sets the quoteId value.",
+      "setStatus(OrderStatus): void": "Sets the status value.",
+      "validate(): String": "Checks quoteId and orderDate with Utility.validateStringField, builds a JSON errors string, and returns it if any errors were counted, otherwise returns null."
+    }
+  },
+  "smpl.ordering.models.OrderEventInfo": {
+    "class": "OrderEventInfo holds information about an order-related event: a date string and a comments string. It can be created empty, with comments only (in which case the date is set to today's date formatted in SHORT date style), or with both a date and comments.",
+    "methods": {
+      "getComments(): String": "Returns the stored comments string.",
+      "getDate(): String": "Returns the stored date string.",
+      "setComments(String): void": "Stores the given string in the comments field.",
+      "setDate(String): void": "Stores the given string in the date field."
+    }
+  },
+  "smpl.ordering.models.OrderStatus": {
+    "class": "OrderStatus is an enumeration that defines a fixed set of order status constants: None, Created, Confirmed, Started, Built, DeliveryConfirmed, Shipped, Delivered and Installed. It holds no data or logic of its own; it only names these possible values.",
+    "methods": {}
+  },
+  "smpl.ordering.models.OrderUpdateInfo": {
+    "class": "OrderUpdateInfo holds an order status and an OrderEventInfo record. Its constructor can set the status and create event information using a short formatted current date and comments.",
+    "methods": {
+      "getEventInfo(): OrderEventInfo": "Returns the stored OrderEventInfo object.",
+      "getStatus(): OrderStatus": "Returns the stored OrderStatus value.",
+      "setEventInfo(OrderEventInfo): void": "Stores the given OrderEventInfo object in the eventInfo field.",
+      "setStatus(OrderStatus): void": "Stores the given OrderStatus value in the status field."
+    }
+  },
+  "smpl.ordering.models.PhoneInfo": {
+    "class": "PhoneInfo holds a phone number and a kind string describing information regarding phone numbers for individuals related to quotes, orders, and shipments.",
+    "methods": {
+      "getKind(): String": "Returns the value of the kind field.",
+      "getPhoneNumber(): String": "Returns the value of the phoneNumber field.",
+      "setKind(String): void": "Sets the kind field to the given String value.",
+      "setPhoneNumber(String): void": "Sets the phoneNumber field to the given String value."
+    }
+  },
+  "smpl.ordering.models.Quote": {
+    "class": "Represents quote information with fields for quote ID, validity date, customer and dealer names, quote items, total cost, discount, and delivery city, postal code, and state; it can validate dealer/customer names and compare/hash quotes by their fields.",
+    "methods": {
+      "addQuoteItem(String, double): void": "Creates the quoteItems list if it is null, then appends a new QuoteItemInfo built from the sku and amount.",
+      "equals(Object): boolean": "Returns true for the same reference or when totalCost, city, customerName, dealerName, postalCode, quoteId, state, validUntil, and sorted quoteItems arrays match; it does not compare discount.",
+      "getCity(): String": "Returns the city where delivery is intended.",
+      "getCustomerName(): String": "Returns the customerName field.",
+      "getDealerName(): String": "Returns the dealerName field.",
+      "getDiscount(): double": "Returns the overall discount amount, not a percentage.",
+      "getPostalCode(): String": "Returns the postalCode field.",
+      "getQuoteId(): String": "Returns the quoteId field.",
+      "getQuoteItems(): List<QuoteItemInfo>": "Returns the quoteItems list.",
+      "getState(): String": "Returns the state where delivery is intended.",
+      "getTotalCost(): double": "Returns the overall quote cost before any discount is applied.",
+      "getValidUntil(): String": "Returns the validUntil field.",
+      "hashCode(): int": "Computes an integer hash from quoteId, validUntil, customerName, dealerName, quoteItems, totalCost, discount, city, postalCode, and state.",
+      "setCity(String): void": "Sets the city field.",
+      "setCustomerName(String): void": "Sets the customerName field.",
+      "setDealerName(String): void": "Sets the dealerName field.",
+      "setDiscount(double): void": "Sets the overall discount amount, not a percentage.",
+      "setPostalCode(String): void": "Sets the postalCode field.",
+      "setQuoteId(String): void": "Sets the quoteId field.",
+      "setQuoteItems(List<QuoteItemInfo>): void": "Sets the quoteItems list.",
+      "setState(String): void": "Sets the state field.",
+      "setTotalCost(double): void": "Sets the overall quote cost before any discount is applied.",
+      "setValidUntil(String): void": "Sets the validUntil field.",
+      "validate(): String": "Builds a JSON errors string by validating dealerName and customerName through Utility.validateStringField, returning that string when the error count is greater than 0 and null otherwise."
+    }
+  },
+  "smpl.ordering.models.QuoteItemInfo": {
+    "class": "Represents a quote line item with a SKU number and an amount, and implements Comparable by comparing SKU numbers.",
+    "methods": {
+      "compareTo(QuoteItemInfo): int": "Compares this item's skuNumber to the other item's skuNumber using String.compareTo and returns that result.",
+      "equals(Object): boolean": "Returns true for the same object, false for null or a different class, otherwise compares amount with Double.compare and skuNumber with equals.",
+      "getAmount(): double": "Returns the amount field.",
+      "getSkuNumber(): String": "Returns the skuNumber field.",
+      "hashCode(): int": "Computes a hash code from skuNumber.hashCode() and the Double bits of amount.",
+      "setAmount(double): void": "Sets the amount field to the given value.",
+      "setSkuNumber(String): void": "Sets the skuNumber field to the given SKU string."
+    }
+  },
+  "smpl.ordering.models.ShipmentEventInfo": {
+    "class": "ShipmentEventInfo holds a date and comments as String fields and provides constructors plus getters and setters for them. Its validate method checks whether comments is null or empty and returns either null or a message string.",
+    "methods": {
+      "getComments(): String": "Returns the value of the comments field.",
+      "getDate(): String": "Returns the value of the date field.",
+      "setComments(String): void": "Sets the comments field to the provided String.",
+      "setDate(String): void": "Sets the date field to the provided String.",
+      "validate(): String": "Builds and returns a message if comments is null or empty, otherwise returns null."
+    }
+  },
+  "smpl.ordering.models.ShipmentRecord": {
+    "class": "Represents a shipment record keyed by order id, holding delivery date, delivery address, contact name, primary and alternate phone info, and a list of shipment events. It can validate required fields and return error messages if any are missing or incomplete.",
+    "methods": {
+      "addEvent(ShipmentEventInfo): void": "Adds the given ShipmentEventInfo to the record's events list.",
+      "addEvent(String, String): void": "Creates a new ShipmentEventInfo from the given date and comments and adds it to the events list.",
+      "getAlternateContactPhone(): PhoneInfo": "Returns the alternate contact phone information.",
+      "getContactName(): String": "Returns the contact name.",
+      "getDeliveryAddress(): DeliveryAddress": "Returns the delivery address.",
+      "getDeliveryDate(): String": "Returns the delivery date.",
+      "getEvents(): List<ShipmentEventInfo>": "Returns the list of shipment events.",
+      "getOrderId(): String": "Returns the order id, which is the shipment record key.",
+      "getPrimaryContactPhone(): PhoneInfo": "Returns the primary contact phone information.",
+      "setAlternateContactPhone(PhoneInfo): void": "Sets the alternate contact phone information.",
+      "setContactName(String): void": "Sets the contact name.",
+      "setDeliveryAddress(DeliveryAddress): void": "Sets the delivery address.",
+      "setDeliveryDate(String): void": "Sets the delivery date.",
+      "setOrderId(String): void": "Sets the order id.",
+      "setPrimaryContactPhone(PhoneInfo): void": "Sets the primary contact phone information.",
+      "validate(): String": "Checks that order id, delivery date, delivery address, contact name, and primary contact phone are present and valid, returning null if valid or a string of error messages if not."
+    }
+  },
+  "smpl.ordering.repositories.CatalogItemsRepository": {
+    "class": "It is an interface declaring operations for storing catalog item data: listing all catalog items, fetching a single catalog item by SKU, adding or updating a catalog item for a SKU, and removing a catalog item for a SKU.",
+    "methods": {
+      "getCatalogItem(String): CatalogItem": "Returns the catalog item associated with the given SKU.",
+      "getCatalogItems(): List<CatalogItem>": "Returns a list of all catalog items.",
+      "removeCatalogItem(String, String): boolean": "Removes the catalog item for the given SKU, taking an eTag, and returns a boolean.",
+      "upsertCatalogItem(String, CatalogItem, String): boolean": "Inserts or updates the given catalog item under the given SKU with the given eTag, and returns a boolean."
+    }
+  },
+  "smpl.ordering.repositories.DealersRepository": {
+    "class": "Declares operations involving DealerInfo objects: retrieving all dealers, retrieving a dealer by name, upserting a dealer with an eTag, and removing a dealer by name with an eTag.",
+    "methods": {
+      "getDealer(String): DealerInfo": "Returns the DealerInfo for the given dealer name.",
+      "getDealers(): List<DealerInfo>": "Returns a list of DealerInfo objects.",
+      "removeDealer(String, String): boolean": "Removes a dealer by name and eTag, returning a boolean result.",
+      "upsertDealer(DealerInfo, String): boolean": "Inserts or updates the given DealerInfo with the given eTag, returning a boolean result."
+    }
+  },
+  "smpl.ordering.repositories.OrderRepository": {
+    "class": "This interface declares operations for a repository that holds order information, including checking for, retrieving, creating, updating, and removing orders. It also declares retrieval of orders by quote ID, dealer name, and status.",
+    "methods": {
+      "createOrder(String): Order": "Creates and returns an Order based on the supplied string, declaring BadRequestException.",
+      "getOrder(String): Order": "Returns the Order associated with the given ID.",
+      "getOrderByQuoteId(String): Order": "Returns the Order associated with the given quote ID.",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>": "Returns a list of Orders matching the given dealer name and status.",
+      "getOrdersByStatus(OrderStatus): List<Order>": "Returns a list of Orders matching the given status.",
+      "hasOrder(String): boolean": "Returns whether an Order exists for the given ID.",
+      "removeOrder(String, String): boolean": "Removes the Order for the given ID and ETag, returning a boolean result.",
+      "updateOrder(String, Order, String): boolean": "Updates the Order for the given ID using the supplied Order and ETag, returning a boolean result.",
+      "updateOrder(String, OrderUpdateInfo, String): boolean": "Updates the Order for the given ID using the supplied update information and ETag, returning a boolean result and declaring BadRequestException."
+    }
+  },
+  "smpl.ordering.repositories.QuoteRepository": {
+    "class": "This interface declares operations for holding quote data, including retrieving, listing, creating, updating, and removing quotes; createQuote can throw BadRequestException.",
+    "methods": {
+      "createQuote(Quote): Quote": "Takes a Quote, returns a Quote, and declares that it may throw BadRequestException.",
+      "getQuote(String): Quote": "Returns the Quote associated with the given id.",
+      "getQuoteIdsByDealerName(String): List<String>": "Returns a list of quote id strings for the given dealer name.",
+      "getQuotesByCustomerName(String): List<Quote>": "Returns a list of Quote objects for the given customer name.",
+      "removeQuote(String, String): boolean": "Takes an id and an eTag and returns a boolean indicating the removal result.",
+      "updateQuote(String, Quote, String): boolean": "Takes an id, a Quote, and an eTag and returns a boolean indicating the update result."
+    }
+  },
+  "smpl.ordering.repositories.RepositoryFactory": {
+    "class": "RepositoryFactory holds a static factory instance and two sets of repository objects, one mock and one MongoDB-backed, selected by a storage kind string. It creates both sets during initialization and returns the repository matching the current storage kind, or null if the kind does not match a known case.",
+    "methods": {
+      "getCatalogItemsRepository(): CatalogItemsRepository": "Returns the mock catalog items repository when the storage kind is memory, the MongoDB catalog items repository when it is mongodb, and otherwise null.",
+      "getDealersRepository(): DealersRepository": "Returns the mock dealers repository when the storage kind is memory, the MongoDB dealers repository when it is mongodb, and otherwise null.",
+      "getFactory(): RepositoryFactory": "Returns the static RepositoryFactory instance.",
+      "getOrderRepository(): OrderRepository": "Returns the mock orders repository when the storage kind is memory, the MongoDB orders repository when it is mongodb, and otherwise null.",
+      "getQuoteRepository(): QuoteRepository": "Returns the mock quotes repository when the storage kind is memory, the MongoDB quotes repository when it is mongodb, and otherwise null.",
+      "getShipmentRepository(): ShipmentRepository": "Returns the mock shipments repository when the storage kind is memory, the MongoDB shipments repository when it is mongodb, and otherwise null.",
+      "init(String): void": "If mongoTemplate is null, tries to obtain a MongoTemplate bean from the application context, then stores the given storage kind and creates new mock and MongoDB repository sets, wiring quote, order, and shipment repositories to their catalog, dealer, quote, or order dependencies.",
+      "reset(String): void": "Clears mongoTemplate on the existing static factory if present and replaces it with a new RepositoryFactory created with the given storage kind."
+    }
+  },
+  "smpl.ordering.repositories.ShipmentRepository": {
+    "class": "Declares operations for holding shipment data, including retrieving shipments by status or id, creating shipments, adding shipment events, updating shipments, and removing shipments.",
+    "methods": {
+      "addEvent(String, ShipmentEventInfo): boolean": "Adds a ShipmentEventInfo to the shipment identified by the given id and returns a boolean.",
+      "createShipment(ShipmentRecord): ShipmentRecord": "Creates a shipment from the given ShipmentRecord, returns a ShipmentRecord, and declares BadRequestException.",
+      "getShipmentById(String): ShipmentRecord": "Returns the ShipmentRecord for the given shipment id.",
+      "getShipments(OrderStatus): List<ShipmentRecord>": "Returns a list of ShipmentRecord objects for the given OrderStatus.",
+      "removeShipment(String, String): boolean": "Removes the shipment identified by the given id and eTag and returns a boolean.",
+      "updateShipment(ShipmentRecord): boolean": "Updates a shipment using the given ShipmentRecord and returns a boolean."
+    }
+  },
+  "smpl.ordering.repositories.mock.MockCatalogItemsRepository": {
+    "class": "Holds a List of CatalogItem objects initialized with three brake-related entries and provides operations to read, replace, add, remove, and clear them.",
+    "methods": {
+      "compareSkuNumbers(String, CatalogItem): boolean": "Returns true when the CatalogItem's SKU number and the given SKU string are equal ignoring case.",
+      "getCatalogItem(String): CatalogItem": "Scans the catalog for an item whose SKU matches the given string ignoring case, returning a new CatalogItem copy of it or null if none matches.",
+      "getCatalogItems(): List<CatalogItem>": "Returns a new List containing a new CatalogItem copy of each item currently in the catalog.",
+      "removeCatalogItem(String, String): boolean": "Scans the catalog for an item whose SKU matches the first argument ignoring case, removes it, and returns true if found; otherwise returns false, and the eTag argument is not used.",
+      "reset(): void": "Clears all items from the catalog list.",
+      "upsertCatalogItem(String, CatalogItem, String): boolean": "Scans for an item whose SKU matches the first argument ignoring case, replaces it with the supplied CatalogItem and returns true; if none matches, adds the supplied CatalogItem and returns false, and the eTag argument is not used."
+    }
+  },
+  "smpl.ordering.repositories.mock.MockDealersRepository": {
+    "class": "MockDealersRepository is an in-memory dealer repository that stores a list of DealerInfo objects and exposes methods to read, add, replace, remove, and clear them. It returns copies of stored DealerInfo objects and compares dealer names case-insensitively.",
+    "methods": {
+      "compareDealerNames(String, DealerInfo): boolean": "Returns true when the stored DealerInfo's name equals the given name ignoring case; otherwise returns false.",
+      "getDealer(String): DealerInfo": "Searches the stored dealers for the first name matching the given name ignoring case, returns a new DealerInfo copy of it, or returns null if none matches.",
+      "getDealers(): List<DealerInfo>": "Creates and returns a new list containing new DealerInfo copies of all stored dealers.",
+      "removeDealer(String, String): boolean": "Searches for a stored dealer whose name matches the given name ignoring case, removes it if found and returns true, or returns false if no match is found; the eTag parameter is not used.",
+      "reset(): void": "Clears all stored dealers from the internal list.",
+      "upsertDealer(DealerInfo, String): boolean": "Uses the given dealer's name to find an existing dealer ignoring case; if found, replaces that stored dealer with the given DealerInfo and returns true, otherwise adds the given DealerInfo and returns false; the eTag parameter is not used."
+    }
+  },
+  "smpl.ordering.repositories.mock.MockOrderRepository": {
+    "class": "In-memory order repository that holds a list of Order objects and uses a QuoteRepository to look up quotes. It supports creating, retrieving, filtering, replacing, and updating orders, but its remove operation always returns false and reset clears the held orders.",
+    "methods": {
+      "createOrder(String): Order": "Looks up the quote by id, throws BadRequestException if it is missing, throws ConflictingRequestException if an order already uses that quote, then creates an Order with a short formatted date, id \"order-<from>\", quote id, and Created status, adds it to the list, and returns it.",
+      "getOrder(String): Order": "Scans the held orders for a matching orderId and returns that Order or null if none matches.",
+      "getOrderByQuoteId(String): Order": "Scans the held orders for a matching quoteId and returns that Order or null if none matches.",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>": "Builds a list of orders whose quote has a dealer name equal case-insensitively to the given name and whose status matches the given status or is included when the status is None.",
+      "getOrdersByStatus(OrderStatus): List<Order>": "Builds a list containing every held order when the status is None, otherwise only orders whose status equals the given status.",
+      "hasOrder(String): boolean": "Scans the held orders and returns true if any order has the given orderId, otherwise false.",
+      "removeOrder(String, String): boolean": "Always returns false and does not remove any order.",
+      "reset(): void": "Clears the held orders and replaces the static counter with a new AtomicLong initialized to 0.",
+      "updateOrder(String, Order, String): boolean": "Finds the existing order by id, returns false if it is absent, otherwise replaces it at its list index with the given Order and returns true.",
+      "updateOrder(String, OrderUpdateInfo, String): boolean": "Finds the existing order by id, throws BadRequestException if it is absent, otherwise adds the event info to it, sets its status from the info, and returns true."
+    }
+  },
+  "smpl.ordering.repositories.mock.MockQuoteRepository": {
+    "class": "An in-memory repository that holds a list of Quote objects and uses a DealersRepository to check or create dealer records. It can create, look up, update, and remove quotes, and it can clear all stored quotes.",
+    "methods": {
+      "createQuote(Quote): Quote": "Checks whether the quote's dealer exists and creates a DealerInfo if not, assigns a random non-negative integer string as the quote id when the id is null or empty, throws BadRequestException if a non-empty id already exists, then adds the quote to the internal list and returns it.",
+      "getQuote(String): Quote": "Searches the stored quotes and returns the first quote whose quoteId equals the given id, or null if none matches.",
+      "getQuoteIdsByDealerName(String): List<String>": "Builds and returns a list of quote ids for stored quotes whose dealerName matches the given dealer name ignoring case.",
+      "getQuotesByCustomerName(String): List<Quote>": "Builds and returns a list of stored quotes whose customerName contains the given customer name fragment ignoring case.",
+      "removeQuote(String, String): boolean": "Finds a quote by id, returns false if it is not found, otherwise removes it from the internal list and returns true; the eTag argument is not used.",
+      "reset(): void": "Clears all quotes from the internal list.",
+      "updateQuote(String, Quote, String): boolean": "Finds an existing quote by id and returns false if it is not found; otherwise checks whether the new dealer exists and creates a DealerInfo if not, sets the new quote's id to the given id, replaces the stored quote with the new one, and returns true; the eTag argument is not used."
+    }
+  },
+  "smpl.ordering.repositories.mock.MockShipmentRepository": {
+    "class": "MockShipmentRepository keeps a list of ShipmentRecord objects and uses an OrderRepository to look up orders when filtering shipments or validating shipment creation. It also implements TestPath and provides a reset method that clears all stored shipment records.",
+    "methods": {
+      "addEvent(String, ShipmentEventInfo): boolean": "Finds the stored shipment whose order ID matches the given ID; if found, adds a new ShipmentEventInfo built from the event's date and comments and returns true, otherwise returns false.",
+      "createShipment(ShipmentRecord): ShipmentRecord": "Looks up the order by the record's order ID, throws BadRequestException if the order does not exist or a shipment for that order already exists, otherwise stores and returns a copy of the record.",
+      "getShipmentById(String): ShipmentRecord": "Scans stored records for one whose order ID equals the given ID and returns a copy of it, or null if none matches.",
+      "getShipments(OrderStatus): List<ShipmentRecord>": "Returns a new list of copied shipment records; if the status is OrderStatus.None it includes all records, otherwise it includes only records whose associated order has the given status.",
+      "removeShipment(String, String): boolean": "Always returns false and does not remove any shipment.",
+      "reset(): void": "Clears all stored shipment records.",
+      "updateShipment(ShipmentRecord): boolean": "Finds the stored record with the same order ID as the given record and replaces it with a copy at the same list position, returning true; if no matching record exists it returns false."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository": {
+    "class": "Manages catalog item records by reading, saving, removing, and dropping stored CatalogItem documents and converting them to and from smpl.ordering.models.CatalogItem.",
+    "methods": {
+      "findExistingCatalogItem(String): CatalogItem": "Queries stored CatalogItem records for one whose skuNumber equals the given sku and returns it, or null if none is found.",
+      "getCatalogItem(String): smpl.ordering.models.CatalogItem": "Finds the stored CatalogItem for the given sku and returns its converted model, or null if no stored item exists.",
+      "getCatalogItems(): List<smpl.ordering.models.CatalogItem>": "Finds all stored CatalogItem records, converts each to a model, and returns the resulting list.",
+      "removeCatalogItem(String, String): boolean": "Finds and removes the stored CatalogItem whose skuNumber equals the given sku, returning true if one was removed and false otherwise; the eTag argument is not used.",
+      "reset(): void": "Drops the stored collection of CatalogItem records.",
+      "upsertCatalogItem(String, smpl.ordering.models.CatalogItem, String): boolean": "Finds an existing CatalogItem by the given sku, creates a stored CatalogItem from the supplied model, copies the existing id if one was found, saves it, and returns true if an existing item was found; the eTag argument is not used."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoDealersRepository": {
+    "class": "MongoDealersRepository implements DealersRepository and TestPath, using a MongoOperations instance created from a MongoTemplate to read, save, remove, and drop Dealer documents in the \"dealers\" collection and convert them to DealerInfo objects.",
+    "methods": {
+      "getDealer(String): DealerInfo": "Builds a query matching Dealer name, finds one Dealer, and returns its DealerInfo or null if none is found.",
+      "getDealers(): List<DealerInfo>": "Finds all Dealer documents, converts each to DealerInfo, and returns them in a list.",
+      "removeDealer(String, String): boolean": "Builds a query matching Dealer name, removes and returns the matching Dealer, and returns true if one was found; the eTag argument is unused.",
+      "reset(): void": "Drops the \"dealers\" collection through the MongoOperations instance.",
+      "upsertDealer(DealerInfo, String): boolean": "Finds an existing Dealer by the DealerInfo name, creates a Dealer from the DealerInfo, copies the existing Dealer id if found, saves it, and returns true if an existing Dealer was found; the eTag argument is unused."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+    "class": "MongoOperationsWithRetry implements MongoOperations and holds a wrapped MongoOperations instance; most methods delegate directly to it, while some operations retry once on a DataAccessResourceFailureException whose root cause is SocketTimeoutException and record Application Insights telemetry.",
+    "methods": {
+      "aggregate(Aggregation, Class<?>, Class<O>): AggregationResults<O>": "Delegates to the underlying aggregate call with the aggregation, input type and output type and returns its AggregationResults.",
+      "aggregate(Aggregation, String, Class<O>): AggregationResults<O>": "Delegates to the underlying aggregate call with the aggregation, collection name and output type and returns its AggregationResults.",
+      "aggregate(TypedAggregation<?>, Class<O>): AggregationResults<O>": "Delegates to the underlying aggregate call with the typed aggregation and output type and returns its AggregationResults.",
+      "aggregate(TypedAggregation<?>, String, Class<O>): AggregationResults<O>": "Delegates to the underlying aggregate call with the typed aggregation, collection name and output type and returns its AggregationResults.",
+      "collectionExists(Class<T>): boolean": "Delegates to the underlying collectionExists call for the entity class and returns the boolean result.",
+      "collectionExists(String): boolean": "Delegates to the underlying collectionExists call for the collection name and returns the boolean result.",
+      "count(Query, Class<?>): long": "Delegates to the underlying count call for the query and entity class and returns the count.",
+      "count(Query, String): long": "Delegates to the underlying count call for the query and collection name and returns the count.",
+      "createCollection(Class<T>): DBCollection": "Delegates to the underlying createCollection call for the entity class and returns the DBCollection.",
+      "createCollection(Class<T>, CollectionOptions): DBCollection": "Delegates to the underlying createCollection call with the entity class and collection options and returns the DBCollection.",
+      "createCollection(String): DBCollection": "Delegates to the underlying createCollection call for the collection name and returns the DBCollection.",
+      "createCollection(String, CollectionOptions): DBCollection": "Delegates to the underlying createCollection call with the collection name and collection options and returns the DBCollection.",
+      "dropCollection(Class<T>): void": "Records a start time, drops the collection for the entity class through the underlying object, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, and sends telemetry in a finally block.",
+      "dropCollection(String): void": "Records a start time, drops the named collection through the underlying object, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, and sends telemetry in a finally block.",
+      "execute(Class<?>, CollectionCallback<T>): T": "Delegates to the underlying execute call with the entity class and collection callback and returns its result.",
+      "execute(DbCallback<T>): T": "Delegates to the underlying execute call with the DbCallback and returns its result.",
+      "execute(String, CollectionCallback<T>): T": "Delegates to the underlying execute call with the collection name and collection callback and returns its result.",
+      "executeCommand(DBObject): CommandResult": "Delegates to the underlying executeCommand call with the DBObject command and returns the CommandResult.",
+      "executeCommand(DBObject, int): CommandResult": "Delegates to the underlying executeCommand call with the DBObject command and options and returns the CommandResult.",
+      "executeCommand(String): CommandResult": "Delegates to the underlying executeCommand call with the JSON command string and returns the CommandResult.",
+      "executeInSession(DbCallback<T>): T": "Delegates to the underlying executeInSession call with the DbCallback and returns its result.",
+      "executeQuery(Query, String, DocumentCallbackHandler): void": "Delegates to the underlying executeQuery call with the query, collection name and document callback handler.",
+      "exists(Query, Class<?>): boolean": "Calls the underlying exists method with the query and entity class, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, and sends telemetry in a finally block with the success flag left false.",
+      "exists(Query, Class<?>, String): boolean": "Delegates to the underlying exists call with the query, entity class and collection name and returns the boolean result.",
+      "exists(Query, String): boolean": "Delegates to the underlying exists call with the query and collection name and returns the boolean result.",
+      "find(Query, Class<T>): List<T>": "Calls the underlying find method with the query and entity class, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, returns the list, and sends telemetry in a finally block with the success flag left false.",
+      "find(Query, Class<T>, String): List<T>": "Delegates to the underlying find call with the query, entity class and collection name and returns the list.",
+      "findAll(Class<T>): List<T>": "Calls the underlying findAll method for the entity class, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, returns the list, and sends telemetry marked successful.",
+      "findAll(Class<T>, String): List<T>": "Delegates to the underlying findAll call with the entity class and collection name and returns the list.",
+      "findAllAndRemove(Query, Class<T>): List<T>": "Delegates to the underlying findAllAndRemove call with the query and entity class and returns the removed list.",
+      "findAllAndRemove(Query, Class<T>, String): List<T>": "Delegates to the underlying findAllAndRemove call with the query, entity class and collection name and returns the removed list.",
+      "findAllAndRemove(Query, String): List<T>": "Delegates to the underlying findAllAndRemove call with the query and collection name and returns the removed list.",
+      "findAndModify(Query, Update, Class<T>): T": "Delegates to the underlying findAndModify call with the query, update and entity class and returns the result.",
+      "findAndModify(Query, Update, Class<T>, String): T": "Delegates to the underlying findAndModify call with the query, update, entity class and collection name and returns the result.",
+      "findAndModify(Query, Update, FindAndModifyOptions, Class<T>): T": "Delegates to the underlying findAndModify call with the query, update, options and entity class and returns the result.",
+      "findAndModify(Query, Update, FindAndModifyOptions, Class<T>, String): T": "Delegates to the underlying findAndModify call with the query, update, options, entity class and collection name and returns the result.",
+      "findAndRemove(Query, Class<T>): T": "Calls the underlying findAndRemove method with the query and entity class, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, returns the result, and sends telemetry in a finally block with the success flag left false.",
+      "findAndRemove(Query, Class<T>, String): T": "Delegates to the underlying findAndRemove call with the query, entity class and collection name and returns the result.",
+      "findById(Object, Class<T>): T": "Delegates to the underlying findById call with the id and entity class and returns the result.",
+      "findById(Object, Class<T>, String): T": "Delegates to the underlying findById call with the id, entity class and collection name and returns the result.",
+      "findOne(Query, Class<T>): T": "Calls the underlying findOne method with the query and entity class, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, returns the result, and sends telemetry marked successful.",
+      "findOne(Query, Class<T>, String): T": "Delegates to the underlying findOne call with the query, entity class and collection name and returns the result.",
+      "geoNear(NearQuery, Class<T>): GeoResults<T>": "Delegates to the underlying geoNear call with the near query and entity class and returns GeoResults.",
+      "geoNear(NearQuery, Class<T>, String): GeoResults<T>": "Delegates to the underlying geoNear call with the near query, entity class and collection name and returns GeoResults.",
+      "getCollection(String): DBCollection": "Delegates to the underlying getCollection call for the collection name and returns the DBCollection.",
+      "getCollectionName(Class<?>): String": "Delegates to the underlying getCollectionName call for the entity class and returns the collection name.",
+      "getCollectionNames(): Set<String>": "Delegates to the underlying getCollectionNames call and returns the set of collection names.",
+      "getConverter(): MongoConverter": "Delegates to the underlying getConverter call and returns the MongoConverter.",
+      "group(Criteria, String, GroupBy, Class<T>): GroupByResults<T>": "Delegates to the underlying group call with the criteria, input collection name, GroupBy and entity class and returns GroupByResults.",
+      "group(String, GroupBy, Class<T>): GroupByResults<T>": "Delegates to the underlying group call with the input collection name, GroupBy and entity class and returns GroupByResults.",
+      "indexOps(Class<?>): IndexOperations": "Delegates to the underlying indexOps call for the entity class and returns IndexOperations.",
+      "indexOps(String): IndexOperations": "Delegates to the underlying indexOps call for the collection name and returns IndexOperations.",
+      "insert(Collection<? extends Object>, Class<?>): void": "Delegates to the underlying insert call with the batch of objects and entity class.",
+      "insert(Collection<? extends Object>, String): void": "Delegates to the underlying insert call with the batch of objects and collection name.",
+      "insert(Object): void": "Calls the underlying insert method for the object, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, and sends telemetry in a finally block with the success flag left false.",
+      "insert(Object, String): void": "Delegates to the underlying insert call with the object and collection name.",
+      "insertAll(Collection<? extends Object>): void": "Delegates to the underlying insertAll call with the collection of objects.",
+      "mapReduce(Query, String, String, String, Class<T>): MapReduceResults<T>": "Delegates to the underlying mapReduce call with the query, input collection name, map function, reduce function and entity class and returns MapReduceResults.",
+      "mapReduce(Query, String, String, String, MapReduceOptions, Class<T>): MapReduceResults<T>": "Delegates to the underlying mapReduce call with the query, input collection name, map function, reduce function, options and entity class and returns MapReduceResults.",
+      "mapReduce(String, String, String, Class<T>): MapReduceResults<T>": "Delegates to the underlying mapReduce call with the input collection name, map function, reduce function and entity class and returns MapReduceResults.",
+      "mapReduce(String, String, String, MapReduceOptions, Class<T>): MapReduceResults<T>": "Delegates to the underlying mapReduce call with the input collection name, map function, reduce function, options and entity class and returns MapReduceResults.",
+      "remove(Object): WriteResult": "Delegates to the underlying remove call for the object and returns the WriteResult.",
+      "remove(Object, String): WriteResult": "Delegates to the underlying remove call for the object and collection name and returns the WriteResult.",
+      "remove(Query, Class<?>): WriteResult": "Delegates to the underlying remove call with the query and entity class and returns the WriteResult.",
+      "remove(Query, Class<?>, String): WriteResult": "Delegates to the underlying remove call with the query, entity class and collection name and returns the WriteResult.",
+      "remove(Query, String): WriteResult": "Delegates to the underlying remove call with the query and collection name and returns the WriteResult.",
+      "save(Object): void": "Calls the underlying save method for the object, retries once if a DataAccessResourceFailureException has a SocketTimeoutException root cause, and sends telemetry in a finally block with the success flag left false.",
+      "save(Object, String): void": "Delegates to the underlying save call with the object and collection name.",
+      "sendTelemetry(Date, Date, String, boolean): void": "Gets the telemetry client from Utility, and if non-null, builds a RemoteDependencyTelemetry named \"MongoDB.<operation>\", sets its duration, count, dependency kind Other and success flag, and tracks it.",
+      "updateFirst(Query, Update, Class<?>): WriteResult": "Delegates to the underlying updateFirst call with the query, update and entity class and returns the WriteResult.",
+      "updateFirst(Query, Update, Class<?>, String): WriteResult": "Delegates to the underlying updateFirst call with the query, update, entity class and collection name and returns the WriteResult.",
+      "updateFirst(Query, Update, String): WriteResult": "Delegates to the underlying updateFirst call with the query, update and collection name and returns the WriteResult.",
+      "updateMulti(Query, Update, Class<?>): WriteResult": "Delegates to the underlying updateMulti call with the query, update and entity class and returns the WriteResult.",
+      "updateMulti(Query, Update, Class<?>, String): WriteResult": "Delegates to the underlying updateMulti call with the query, update, entity class and collection name and returns the WriteResult.",
+      "updateMulti(Query, Update, String): WriteResult": "Delegates to the underlying updateMulti call with the query, update and collection name and returns the WriteResult.",
+      "upsert(Query, Update, Class<?>): WriteResult": "Delegates to the underlying upsert call with the query, update and entity class and returns the WriteResult.",
+      "upsert(Query, Update, Class<?>, String): WriteResult": "Delegates to the underlying upsert call with the query, update, entity class and collection name and returns the WriteResult.",
+      "upsert(Query, Update, String): WriteResult": "Delegates to the underlying upsert call with the query, update and collection name and returns the WriteResult."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoOrderRepository": {
+    "class": "MongoOrderRepository uses a MongoOperations object to read, insert, save, find-and-remove, and drop order documents, and a QuoteRepository to look up quotes and quote ids by dealer name. It also keeps a static AtomicLong counter that reset sets back to zero.",
+    "methods": {
+      "createOrder(String): Order": "Looks up the quote by id, throws BadRequestException if it is missing, throws ConflictingRequestException if an order already exists for that quote, builds a new Order with a short date, order id prefixed with order-, quote id, and Created status, inserts its OrderDetails, and returns it.",
+      "findExistingOrder(String): OrderDetails": "Queries OrderDetails where orderId equals the given id and returns the single found document or null.",
+      "getOrder(String): Order": "Calls findExistingOrder for the id and returns its toOrder result, or null if no order document is found.",
+      "getOrderByQuoteId(String): Order": "Queries OrderDetails where quoteId equals the given id and returns its toOrder result, or null if none is found.",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>": "Gets quote ids for the dealer from the QuoteRepository, queries orders whose quoteId is in those ids and optionally whose status matches, maps found OrderDetails to Orders, and returns the list.",
+      "getOrdersByStatus(OrderStatus): List<Order>": "If the status is None, reads all OrderDetails; otherwise queries OrderDetails by status, maps found documents to Orders, and returns the list.",
+      "hasOrder(String): boolean": "Checks whether an OrderDetails document exists with orderId equal to the given id.",
+      "removeOrder(String, String): boolean": "Finds and removes the OrderDetails document with orderId equal to the given id and returns true only if a document was removed.",
+      "reset(): void": "Drops the orders collection and replaces the static counter with a new AtomicLong initialized to zero.",
+      "saveOrder(String, Order, OrderDetails): boolean": "Sets the order id on the Order, creates new OrderDetails from it, copies the existing document id, saves the document, and returns true.",
+      "updateOrder(String, Order, String): boolean": "Finds the existing order document by id and, if found, saves the supplied Order using the existing document, returning the save result; otherwise returns false and does not use the eTag.",
+      "updateOrder(String, OrderUpdateInfo, String): boolean": "Finds the existing order document by id, converts it to an Order, adds the event info and sets the status from the update info, saves it using the existing document, and returns the save result without using the eTag."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoQuoteRepository": {
+    "class": "MongoQuoteRepository implements quote storage using MongoOperations, holds a DealersRepository and a static Random, and stores quotes as QuoteDetails documents in the \"quotes\" collection. It provides methods to create, read, update, remove, list, and reset quotes.",
+    "methods": {
+      "createQuote(Quote): Quote": "Copies the supplied Quote, ensures the dealer exists by looking it up and upserting a DealerInfo if missing, assigns a random positive quote id when the id is null or empty, throws BadRequestException when a non-empty id already exists, inserts a new QuoteDetails, and returns the quote.",
+      "findExistingQuote(String): QuoteDetails": "Queries MongoOperations with a criteria matching quoteId to the given id and returns the found QuoteDetails or null.",
+      "getQuote(String): Quote": "Calls findExistingQuote for the id and returns the resulting Quote via toQuote(), or null when no QuoteDetails is found.",
+      "getQuoteIdsByDealerName(String): List<String>": "Finds QuoteDetails whose dealerName equals the given name and returns a list of their quote ids.",
+      "getQuotesByCustomerName(String): List<Quote>": "Loads all QuoteDetails with findAll, filters them in memory where the customer name contains the given name case-insensitively, and returns the matching quotes via toQuote().",
+      "removeQuote(String, String): boolean": "Finds and removes a QuoteDetails document whose quoteId matches the given id, returning true when a document was removed and false otherwise.",
+      "reset(): void": "Drops the \"quotes\" collection through MongoOperations.",
+      "updateQuote(String, Quote, String): boolean": "Looks up existing QuoteDetails by id and returns false if none exists; otherwise sets the quote id on the supplied Quote, ensures the dealer exists by lookup and upsert, creates QuoteDetails from the Quote, sets its id to the existing document id, saves it, and returns true."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.MongoShipmentRepository": {
+    "class": "MongoShipmentRepository stores shipment records as ShipmentDetails documents in MongoDB, using an OrderRepository to look up related orders and MongoOperations to query, insert, save, find-and-remove, and drop the 'shipments' collection.",
+    "methods": {
+      "addEvent(String, ShipmentEventInfo): boolean": "Finds ShipmentDetails by order id; if none exist it returns false, otherwise it converts them to a ShipmentRecord, adds the event, saves the updated shipment while keeping the existing document id, and returns true.",
+      "createShipment(ShipmentRecord): ShipmentRecord": "Looks up the associated order by order id and throws BadRequestException if it is missing, throws ConflictingRequestException if ShipmentDetails already exist for that order id, otherwise inserts new ShipmentDetails and returns a new ShipmentRecord.",
+      "findExistingShipmentDetails(String): ShipmentDetails": "Queries MongoDB for a single ShipmentDetails document whose orderId matches the given id and returns it or null.",
+      "getShipmentById(String): ShipmentRecord": "Queries MongoDB for ShipmentDetails whose orderId matches the given id and returns the converted ShipmentRecord or null.",
+      "getShipments(OrderStatus): List<ShipmentRecord>": "Gets orders with the given status from the OrderRepository, collects their order ids, finds matching ShipmentDetails whose orderId is in that list, converts each to a ShipmentRecord, and returns the resulting list.",
+      "removeShipment(String, String): boolean": "Builds a query for ShipmentDetails by orderId, finds and removes one matching document, and returns true if a document was found and removed, otherwise false.",
+      "reset(): void": "Drops the 'shipments' collection through MongoOperations.",
+      "saveUpdates(ShipmentDetails, ShipmentRecord): boolean": "Creates new ShipmentDetails from the ShipmentRecord, sets its id to the existing document id, saves it through MongoOperations, and returns true.",
+      "updateShipment(ShipmentRecord): boolean": "Finds existing ShipmentDetails by the record's order id and, if found, saves the updated shipment and returns true; otherwise returns false."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.models.CatalogItem": {
+    "class": "CatalogItem is a MongoDB document in the \"catalog\" collection that holds an id, an indexed skuNumber, description, price, inventory, and leadTime, and can be constructed from or converted to smpl.ordering.models.CatalogItem.",
+    "methods": {
+      "getId(): String": "Returns the value of the id field.",
+      "setId(String): void": "Sets the id field to the given String value.",
+      "toCatalogItem(): smpl.ordering.models.CatalogItem": "Creates and returns a new smpl.ordering.models.CatalogItem with the stored skuNumber, description, price, inventory, and a leadTime of 0 when inventory is greater than 0, otherwise the stored leadTime."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.models.Dealer": {
+    "class": "The Dealer class holds a dealer's id, name, contact, address, email, and phone values, and can be created from a DealerInfo or converted back into one. It exposes getters and setters for the stored id.",
+    "methods": {
+      "getId(): String": "Returns the stored dealer id.",
+      "setId(String): void": "Sets the stored dealer id to the given value.",
+      "toDealerInfo(): DealerInfo": "Creates a new DealerInfo and copies the dealer's name, contact, address, email, and phone into it."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.models.OrderDetails": {
+    "class": "OrderDetails holds an id, orderId, quoteId, orderDate, an OrderStatus, and an array of OrderEventInfo events, and is annotated as a document in the \"orders\" collection. It can be created empty or from an Order, copying the order ID, quote ID, date, status, and events into its fields.",
+    "methods": {
+      "getId(): String": "Returns the value of the id field.",
+      "setId(String): void": "Sets the id field to the given string.",
+      "toOrder(): Order": "Creates a new Order, sets its orderId, quoteId, status, and orderDate from this object's fields, adds each event from the events array if that array is not null, and returns the Order."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.models.QuoteDetails": {
+    "class": "QuoteDetails holds quote details in fields including id, quoteId, validUntil, customerName, dealerName, quoteItems, totalCost, discount, city, postalCode and state. It can be constructed empty or from a Quote, and toQuote() creates a Quote from its stored fields.",
+    "methods": {
+      "getCustomerName(): String": "Returns the customerName field.",
+      "getDealerName(): String": "Returns the dealerName field.",
+      "getId(): String": "Returns the id field.",
+      "getQuoteId(): String": "Returns the quoteId field.",
+      "setId(String): void": "Sets the id field to the given String.",
+      "toQuote(): Quote": "Creates a new Quote, sets its quoteId, validUntil, customerName, dealerName, totalCost, discount, city, postalCode and state from this object, adds each QuoteItemInfo from quoteItems by skuNumber and amount if quoteItems is not null, and returns the Quote."
+    }
+  },
+  "smpl.ordering.repositories.mongodb.models.ShipmentDetails": {
+    "class": "ShipmentDetails represents a shipment document in the \"shipments\" collection, holding an id, orderId, shipment events, deliveryAddress, contactName, primaryContactPhone, and alternateContactPhone. It can be built from a ShipmentRecord and converted back into one.",
+    "methods": {
+      "getId(): String": "Returns the id field.",
+      "setId(String): void": "Sets the id field to the given String.",
+      "toShipmentRecord(): ShipmentRecord": "Creates a new ShipmentRecord, copies orderId, deliveryAddress, primaryContactPhone, contactName, and alternateContactPhone into it, adds every non-null events entry to it, and returns it."
+    }
+  }
+}

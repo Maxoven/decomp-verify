@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"services\":[{\"name\":\"account\",\"description\":\"Manages user accounts, authentication, profiles, signon data, and account-related business rules. Owns account persistence and profile updates.\"},{\"name\":\"catalog\",\"description\":\"Manages the product catalog including categories, products, items, and inventory quantities. Provides product search, category browsing, and stock checks.\"},{\"name\":\"order\",\"description\":\"Manages shopping carts, checkout, order creation, line items, order status, and sequence-based ID generation. Handles the conversion of cart contents into orders.\"},{\"name\":\"web\",\"description\":\"Frontend/BFF layer hosting Stripes action beans and HTTP session state. Orchestrates calls to account, catalog, and order services and renders JSP views.\"}]}",
+ "prompt_tokens": 8582,
+ "completion_tokens": 3166,
+ "seconds": 18.290211790998
+}

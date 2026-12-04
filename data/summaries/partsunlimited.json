@@ -1,0 +1,1830 @@
+{
+  "smpl.ordering.AppInsightsFilter": {
+    "fqcn": "smpl.ordering.AppInsightsFilter",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/AppInsightsFilter.java",
+    "annotations": [
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [
+      "Filter"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "destroy(): void",
+      "doFilter(ServletRequest, ServletResponse, FilterChain): void",
+      "init(FilterConfig): void"
+    ],
+    "uses": [
+      "smpl.ordering.Utility"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.BadRequestException": {
+    "fqcn": "smpl.ordering.BadRequestException",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/BadRequestException.java",
+    "annotations": [],
+    "extends": [
+      "Exception"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "Communicating a bad REST request from a called API to the controller, which should use it to create a BAD_REQUEST HTTP response.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.ConflictingRequestException": {
+    "fqcn": "smpl.ordering.ConflictingRequestException",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/ConflictingRequestException.java",
+    "annotations": [],
+    "extends": [
+      "BadRequestException"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [],
+    "uses": [
+      "smpl.ordering.BadRequestException"
+    ],
+    "tables": [],
+    "doc": "Communicating a conflicting REST request from a called API to the controller, which should use it to create a CONFLICT HTTP response.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.MongoDBProperties": {
+    "fqcn": "smpl.ordering.MongoDBProperties",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/MongoDBProperties.java",
+    "annotations": [
+      "@ConfigurationProperties"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String host",
+      "String database"
+    ],
+    "methods": [
+      "getDatabase(): String",
+      "getHost(): String",
+      "setDatabase(String): void",
+      "setHost(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Holds configuration properties pertaining to the MongoDB connection.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.OrderingConfiguration": {
+    "fqcn": "smpl.ordering.OrderingConfiguration",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/OrderingConfiguration.java",
+    "annotations": [
+      "@SuppressWarnings",
+      "@Configuration",
+      "@ComponentScan",
+      "@EnableAutoConfiguration",
+      "@ConditionalOnClass",
+      "@EnableConfigurationProperties"
+    ],
+    "extends": [],
+    "implements": [
+      "ApplicationContextAware"
+    ],
+    "constants": [],
+    "fields": [
+      "OrderingServiceProperties orderingServiceProperties",
+      "MongoDBProperties mongoDBProperties",
+      "ApplicationContext applicationContext",
+      "ThreadLocal<TelemetryClient> t_ambientTelemetryClient"
+    ],
+    "methods": [
+      "getApplicationContext(): ApplicationContext",
+      "getTelemetryClient(): TelemetryClient",
+      "main(String[]): void",
+      "mongoTemplate(): MongoTemplate",
+      "orderingServiceProperties(): OrderingServiceProperties",
+      "repositoryFactory(): RepositoryFactory",
+      "setApplicationContext(ApplicationContext): void"
+    ],
+    "uses": [
+      "smpl.ordering.MongoDBProperties",
+      "smpl.ordering.OrderingServiceProperties",
+      "smpl.ordering.Utility",
+      "smpl.ordering.repositories.RepositoryFactory"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.OrderingInitializer": {
+    "fqcn": "smpl.ordering.OrderingInitializer",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/OrderingInitializer.java",
+    "annotations": [],
+    "extends": [
+      "SpringBootServletInitializer"
+    ],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String s_applicationPath"
+    ],
+    "methods": [
+      "configure(SpringApplicationBuilder): SpringApplicationBuilder",
+      "getApplicationPath(): String",
+      "onStartup(ServletContext): void"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingConfiguration"
+    ],
+    "tables": [],
+    "doc": "This is the application starting point when the application is deployed in Tomcat on a server.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.OrderingServiceProperties": {
+    "fqcn": "smpl.ordering.OrderingServiceProperties",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/OrderingServiceProperties.java",
+    "annotations": [
+      "@ConfigurationProperties"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String storage",
+      "String pingMessage",
+      "String validationMessage",
+      "String instrumentationKey"
+    ],
+    "methods": [
+      "getInstrumentationKey(): String",
+      "getPingMessage(): String",
+      "getStorage(): String",
+      "getValidationMessage(): String",
+      "setInstrumentationKey(String): void",
+      "setPingMessage(String): void",
+      "setStorage(String): void",
+      "setValidationMessage(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Holds general service configuration properties.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.PostgresqlProperties": {
+    "fqcn": "smpl.ordering.PostgresqlProperties",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/PostgresqlProperties.java",
+    "annotations": [
+      "@ConfigurationProperties"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String username",
+      "String password",
+      "String driverClass",
+      "String url"
+    ],
+    "methods": [
+      "getDriverClass(): String",
+      "getPassword(): String",
+      "getUrl(): String",
+      "getUsername(): String",
+      "setDriverClass(String): void",
+      "setPassword(String): void",
+      "setUrl(String): void",
+      "setUsername(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Holds configuration properties pertaining to the PostgreSQL connection.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.PropertyHelper": {
+    "fqcn": "smpl.ordering.PropertyHelper",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/PropertyHelper.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Properties s_props"
+    ],
+    "methods": [
+      "getPropValues(String): Properties",
+      "getProperties(): Properties"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Helper class for getting data out of the 'application.properties' file found on the class path.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.SimpleCORSFilter": {
+    "fqcn": "smpl.ordering.SimpleCORSFilter",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/SimpleCORSFilter.java",
+    "annotations": [
+      "@Component"
+    ],
+    "extends": [],
+    "implements": [
+      "Filter"
+    ],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "destroy(): void",
+      "doFilter(ServletRequest, ServletResponse, FilterChain): void",
+      "init(FilterConfig): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.TestPath": {
+    "fqcn": "smpl.ordering.TestPath",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/TestPath.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "reset(): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Interface for unit test hooks into various backend components.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.Utility": {
+    "fqcn": "smpl.ordering.Utility",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/Utility.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getTelemetryClient(): TelemetryClient",
+      "isNullOrEmpty(String): boolean",
+      "validateStringField(String, String, int, StringBuilder): int"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingConfiguration"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.CatalogController": {
+    "fqcn": "smpl.ordering.controllers.CatalogController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/CatalogController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addCatalogItem(CatalogItem): ResponseEntity",
+      "getCatalogItem(String): ResponseEntity",
+      "getCatalogItems(): ResponseEntity",
+      "getRepository(): CatalogItemsRepository",
+      "removeCatalogItem(String): ResponseEntity",
+      "upsertCatalogItem(String, CatalogItem): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingInitializer",
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.CatalogItem",
+      "smpl.ordering.repositories.CatalogItemsRepository",
+      "smpl.ordering.repositories.RepositoryFactory"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.DealerController": {
+    "fqcn": "smpl.ordering.controllers.DealerController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/DealerController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addDealer(DealerInfo): ResponseEntity",
+      "getDealer(String): ResponseEntity",
+      "getDealers(): ResponseEntity",
+      "getRepository(): DealersRepository",
+      "removeDealer(String): ResponseEntity",
+      "updateDealer(String, DealerInfo): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingInitializer",
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.DealerInfo",
+      "smpl.ordering.repositories.DealersRepository",
+      "smpl.ordering.repositories.RepositoryFactory"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.OrderController": {
+    "fqcn": "smpl.ordering.controllers.OrderController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/OrderController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addEvent(String, OrderEventInfo): ResponseEntity",
+      "createOrder(String): ResponseEntity",
+      "deleteOrder(String): ResponseEntity",
+      "getOrderById(String): ResponseEntity",
+      "getOrders(): OrderRepository",
+      "getOrdersByDealerName(String, OrderStatus): ResponseEntity",
+      "getQuotes(): QuoteRepository",
+      "updateOrder(String, Order): ResponseEntity",
+      "updateStatus(String, OrderUpdateInfo): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.ConflictingRequestException",
+      "smpl.ordering.OrderingInitializer",
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderEventInfo",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.OrderUpdateInfo",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.RepositoryFactory"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.PingController": {
+    "fqcn": "smpl.ordering.controllers.PingController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/PingController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OrderingServiceProperties orderingServiceProperties",
+      "Properties props"
+    ],
+    "methods": [
+      "getStatus(): ResponseEntity",
+      "ping(): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingServiceProperties",
+      "smpl.ordering.PropertyHelper",
+      "smpl.ordering.Utility"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.QuoteController": {
+    "fqcn": "smpl.ordering.controllers.QuoteController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/QuoteController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "createQuote(Quote): ResponseEntity",
+      "deleteQuote(String): ResponseEntity",
+      "getQuoteById(String): ResponseEntity",
+      "getQuotesByCustomerName(String): ResponseEntity",
+      "getRepository(): QuoteRepository",
+      "updateQuote(String, Quote): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.OrderingInitializer",
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.RepositoryFactory"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.controllers.ShipmentController": {
+    "fqcn": "smpl.ordering.controllers.ShipmentController",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/controllers/ShipmentController.java",
+    "annotations": [
+      "@Controller",
+      "@RequestMapping"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addEvent(String, ShipmentEventInfo): ResponseEntity",
+      "createShipmentRecord(ShipmentRecord): ResponseEntity",
+      "deleteShipment(String): ResponseEntity",
+      "getDeliveries(): ResponseEntity",
+      "getOrderRepository(): OrderRepository",
+      "getQuoteRepository(): QuoteRepository",
+      "getShipment(String): ResponseEntity",
+      "getShipmentRepository(): ShipmentRepository",
+      "getShipments(OrderStatus): ResponseEntity",
+      "updateShipment(String, ShipmentRecord): ResponseEntity"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.OrderingInitializer",
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.Delivery",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.models.ShipmentEventInfo",
+      "smpl.ordering.models.ShipmentRecord",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.RepositoryFactory",
+      "smpl.ordering.repositories.ShipmentRepository"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.CatalogItem": {
+    "fqcn": "smpl.ordering.models.CatalogItem",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/CatalogItem.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String skuNumber",
+      "String description",
+      "double price",
+      "int inventory",
+      "int leadTime"
+    ],
+    "methods": [
+      "getDescription(): String",
+      "getInventory(): int",
+      "getLeadTime(): int",
+      "getPrice(): double",
+      "getSkuNumber(): String",
+      "setDescription(String): void",
+      "setInventory(int): void",
+      "setLeadTime(int): void",
+      "setPrice(double): void",
+      "setSkuNumber(String): void",
+      "validate(): String"
+    ],
+    "uses": [
+      "smpl.ordering.Utility"
+    ],
+    "tables": [],
+    "doc": "Represents an catalog item item description",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.DealerInfo": {
+    "fqcn": "smpl.ordering.models.DealerInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/DealerInfo.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String name",
+      "String contact",
+      "String address",
+      "String email",
+      "String phone"
+    ],
+    "methods": [
+      "getAddress(): String",
+      "getContact(): String",
+      "getEmail(): String",
+      "getName(): String",
+      "getPhone(): String",
+      "setAddress(String): void",
+      "setContact(String): void",
+      "setEmail(String): void",
+      "setName(String): void",
+      "setPhone(String): void",
+      "validate(): String"
+    ],
+    "uses": [
+      "smpl.ordering.Utility"
+    ],
+    "tables": [],
+    "doc": "Represents the information stored about an individual dealer.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.Delivery": {
+    "fqcn": "smpl.ordering.models.Delivery",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/Delivery.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "Quote quote",
+      "Order order",
+      "ShipmentRecord shipmentRecord"
+    ],
+    "methods": [
+      "getOrder(): Order",
+      "getQuote(): Quote",
+      "getShipmentRecord(): ShipmentRecord",
+      "setOrder(Order): void",
+      "setQuote(Quote): void",
+      "setShipmentRecord(ShipmentRecord): void"
+    ],
+    "uses": [
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.models.ShipmentRecord"
+    ],
+    "tables": [],
+    "doc": "Represents the aggregate information stored about delivery (Quote, Order, Shipment).",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.DeliveryAddress": {
+    "fqcn": "smpl.ordering.models.DeliveryAddress",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/DeliveryAddress.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String street",
+      "String city",
+      "String state",
+      "String postalCode",
+      "String specialInstructions"
+    ],
+    "methods": [
+      "getCity(): String",
+      "getPostalCode(): String",
+      "getSpecialInstructions(): String",
+      "getState(): String",
+      "getStreet(): String",
+      "isNotEmpty(String): boolean",
+      "setCity(String): void",
+      "setPostalCode(String): void",
+      "setSpecialInstructions(String): void",
+      "setState(String): void",
+      "setStreet(String): void",
+      "validate(): boolean"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.Order": {
+    "fqcn": "smpl.ordering.models.Order",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/Order.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String orderId",
+      "String quoteId",
+      "String orderDate",
+      "OrderStatus status",
+      "List<OrderEventInfo> events"
+    ],
+    "methods": [
+      "addEvent(OrderEventInfo): void",
+      "equals(Object): boolean",
+      "getEvents(): List<OrderEventInfo>",
+      "getOrderDate(): String",
+      "getOrderId(): String",
+      "getQuoteId(): String",
+      "getStatus(): OrderStatus",
+      "hashCode(): int",
+      "setEvents(List<OrderEventInfo>): void",
+      "setOrderDate(String): void",
+      "setOrderId(String): void",
+      "setQuoteId(String): void",
+      "setStatus(OrderStatus): void",
+      "validate(): String"
+    ],
+    "uses": [
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.OrderEventInfo",
+      "smpl.ordering.models.OrderStatus"
+    ],
+    "tables": [],
+    "doc": "Represents an agreed-upon order of a refrigeration or freezer room, along with any catalog item, such as shelving and cooling equipment.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.OrderEventInfo": {
+    "fqcn": "smpl.ordering.models.OrderEventInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/OrderEventInfo.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String date",
+      "String comments"
+    ],
+    "methods": [
+      "getComments(): String",
+      "getDate(): String",
+      "setComments(String): void",
+      "setDate(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Information on order-related events (comments).",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.OrderStatus": {
+    "fqcn": "smpl.ordering.models.OrderStatus",
+    "kind": "enum",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/OrderStatus.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "None",
+      "Created",
+      "Confirmed",
+      "Started",
+      "Built",
+      "DeliveryConfirmed",
+      "Shipped",
+      "Delivered",
+      "Installed"
+    ],
+    "fields": [],
+    "methods": [],
+    "uses": [],
+    "tables": [],
+    "doc": "Order status enumeration",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.OrderUpdateInfo": {
+    "fqcn": "smpl.ordering.models.OrderUpdateInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/OrderUpdateInfo.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "OrderStatus status",
+      "OrderEventInfo eventInfo"
+    ],
+    "methods": [
+      "getEventInfo(): OrderEventInfo",
+      "getStatus(): OrderStatus",
+      "setEventInfo(OrderEventInfo): void",
+      "setStatus(OrderStatus): void"
+    ],
+    "uses": [
+      "smpl.ordering.models.OrderEventInfo",
+      "smpl.ordering.models.OrderStatus"
+    ],
+    "tables": [],
+    "doc": "Order update record",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.PhoneInfo": {
+    "fqcn": "smpl.ordering.models.PhoneInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/PhoneInfo.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String phoneNumber",
+      "String kind"
+    ],
+    "methods": [
+      "getKind(): String",
+      "getPhoneNumber(): String",
+      "setKind(String): void",
+      "setPhoneNumber(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Information regarding phone numbers for individuals related to quotes, orders, and shipments.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.Quote": {
+    "fqcn": "smpl.ordering.models.Quote",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/Quote.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String quoteId",
+      "String validUntil",
+      "String customerName",
+      "String dealerName",
+      "List<QuoteItemInfo> quoteItems",
+      "double totalCost",
+      "double discount",
+      "String city",
+      "String postalCode",
+      "String state"
+    ],
+    "methods": [
+      "addQuoteItem(String, double): void",
+      "equals(Object): boolean",
+      "getCity(): String",
+      "getCustomerName(): String",
+      "getDealerName(): String",
+      "getDiscount(): double",
+      "getPostalCode(): String",
+      "getQuoteId(): String",
+      "getQuoteItems(): List<QuoteItemInfo>",
+      "getState(): String",
+      "getTotalCost(): double",
+      "getValidUntil(): String",
+      "hashCode(): int",
+      "setCity(String): void",
+      "setCustomerName(String): void",
+      "setDealerName(String): void",
+      "setDiscount(double): void",
+      "setPostalCode(String): void",
+      "setQuoteId(String): void",
+      "setQuoteItems(List<QuoteItemInfo>): void",
+      "setState(String): void",
+      "setTotalCost(double): void",
+      "setValidUntil(String): void",
+      "validate(): String"
+    ],
+    "uses": [
+      "smpl.ordering.Utility",
+      "smpl.ordering.models.QuoteItemInfo"
+    ],
+    "tables": [],
+    "doc": "Represents quote information sent from the service to the client.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.QuoteItemInfo": {
+    "fqcn": "smpl.ordering.models.QuoteItemInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/QuoteItemInfo.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "Comparable<QuoteItemInfo>"
+    ],
+    "constants": [],
+    "fields": [
+      "String skuNumber",
+      "double amount"
+    ],
+    "methods": [
+      "compareTo(QuoteItemInfo): int",
+      "equals(Object): boolean",
+      "getAmount(): double",
+      "getSkuNumber(): String",
+      "hashCode(): int",
+      "setAmount(double): void",
+      "setSkuNumber(String): void"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "Represents a line item of catalog item products, coming from the client to the service",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.ShipmentEventInfo": {
+    "fqcn": "smpl.ordering.models.ShipmentEventInfo",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/ShipmentEventInfo.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String date",
+      "String comments"
+    ],
+    "methods": [
+      "getComments(): String",
+      "getDate(): String",
+      "setComments(String): void",
+      "setDate(String): void",
+      "validate(): String"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.models.ShipmentRecord": {
+    "fqcn": "smpl.ordering.models.ShipmentRecord",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/models/ShipmentRecord.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String orderId",
+      "String deliveryDate",
+      "List<ShipmentEventInfo> events",
+      "DeliveryAddress deliveryAddress",
+      "String contactName",
+      "PhoneInfo primaryContactPhone",
+      "PhoneInfo alternateContactPhone"
+    ],
+    "methods": [
+      "addEvent(ShipmentEventInfo): void",
+      "addEvent(String, String): void",
+      "getAlternateContactPhone(): PhoneInfo",
+      "getContactName(): String",
+      "getDeliveryAddress(): DeliveryAddress",
+      "getDeliveryDate(): String",
+      "getEvents(): List<ShipmentEventInfo>",
+      "getOrderId(): String",
+      "getPrimaryContactPhone(): PhoneInfo",
+      "setAlternateContactPhone(PhoneInfo): void",
+      "setContactName(String): void",
+      "setDeliveryAddress(DeliveryAddress): void",
+      "setDeliveryDate(String): void",
+      "setOrderId(String): void",
+      "setPrimaryContactPhone(PhoneInfo): void",
+      "validate(): String"
+    ],
+    "uses": [
+      "smpl.ordering.models.DeliveryAddress",
+      "smpl.ordering.models.PhoneInfo",
+      "smpl.ordering.models.ShipmentEventInfo"
+    ],
+    "tables": [],
+    "doc": "Represents data fpr a particular shipment.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.CatalogItemsRepository": {
+    "fqcn": "smpl.ordering.repositories.CatalogItemsRepository",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/CatalogItemsRepository.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getCatalogItem(String): CatalogItem",
+      "getCatalogItems(): List<CatalogItem>",
+      "removeCatalogItem(String, String): boolean",
+      "upsertCatalogItem(String, CatalogItem, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.models.CatalogItem"
+    ],
+    "tables": [
+      "CATALOG"
+    ],
+    "doc": "Interface for repositories holding catalog item data.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.DealersRepository": {
+    "fqcn": "smpl.ordering.repositories.DealersRepository",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/DealersRepository.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "getDealer(String): DealerInfo",
+      "getDealers(): List<DealerInfo>",
+      "removeDealer(String, String): boolean",
+      "upsertDealer(DealerInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.models.DealerInfo"
+    ],
+    "tables": [
+      "DEALERS"
+    ],
+    "doc": "Represents the interface of repositories holding dealer information.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.OrderRepository": {
+    "fqcn": "smpl.ordering.repositories.OrderRepository",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/OrderRepository.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "createOrder(String): Order",
+      "getOrder(String): Order",
+      "getOrderByQuoteId(String): Order",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>",
+      "getOrdersByStatus(OrderStatus): List<Order>",
+      "hasOrder(String): boolean",
+      "removeOrder(String, String): boolean",
+      "updateOrder(String, Order, String): boolean",
+      "updateOrder(String, OrderUpdateInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.OrderUpdateInfo"
+    ],
+    "tables": [
+      "ORDERS"
+    ],
+    "doc": "Interface for repositories holding order information",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.QuoteRepository": {
+    "fqcn": "smpl.ordering.repositories.QuoteRepository",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/QuoteRepository.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "createQuote(Quote): Quote",
+      "getQuote(String): Quote",
+      "getQuoteIdsByDealerName(String): List<String>",
+      "getQuotesByCustomerName(String): List<Quote>",
+      "removeQuote(String, String): boolean",
+      "updateQuote(String, Quote, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.models.Quote"
+    ],
+    "tables": [
+      "QUOTES"
+    ],
+    "doc": "Interface for repositories holding quote data.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.RepositoryFactory": {
+    "fqcn": "smpl.ordering.repositories.RepositoryFactory",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/RepositoryFactory.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [
+      "MEMORY",
+      "MONGODB"
+    ],
+    "fields": [
+      "MongoTemplate mongoTemplate",
+      "Repositories mockRepos",
+      "Repositories mongodbRepos",
+      "String storageKind",
+      "RepositoryFactory s_factory"
+    ],
+    "methods": [
+      "getCatalogItemsRepository(): CatalogItemsRepository",
+      "getDealersRepository(): DealersRepository",
+      "getFactory(): RepositoryFactory",
+      "getOrderRepository(): OrderRepository",
+      "getQuoteRepository(): QuoteRepository",
+      "getShipmentRepository(): ShipmentRepository",
+      "init(String): void",
+      "reset(String): void"
+    ],
+    "uses": [
+      "smpl.ordering.OrderingConfiguration",
+      "smpl.ordering.repositories.CatalogItemsRepository",
+      "smpl.ordering.repositories.DealersRepository",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.ShipmentRepository",
+      "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+      "smpl.ordering.repositories.mock.MockDealersRepository",
+      "smpl.ordering.repositories.mock.MockOrderRepository",
+      "smpl.ordering.repositories.mock.MockQuoteRepository",
+      "smpl.ordering.repositories.mock.MockShipmentRepository",
+      "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+      "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+      "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+      "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+      "smpl.ordering.repositories.mongodb.MongoShipmentRepository"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.ShipmentRepository": {
+    "fqcn": "smpl.ordering.repositories.ShipmentRepository",
+    "kind": "interface",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/ShipmentRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [],
+    "methods": [
+      "addEvent(String, ShipmentEventInfo): boolean",
+      "createShipment(ShipmentRecord): ShipmentRecord",
+      "getShipmentById(String): ShipmentRecord",
+      "getShipments(OrderStatus): List<ShipmentRecord>",
+      "removeShipment(String, String): boolean",
+      "updateShipment(ShipmentRecord): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.ShipmentEventInfo",
+      "smpl.ordering.models.ShipmentRecord"
+    ],
+    "tables": [
+      "SHIPMENTS"
+    ],
+    "doc": "Interface for repositories holding shipment data.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mock.MockCatalogItemsRepository": {
+    "fqcn": "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mock/MockCatalogItemsRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "CatalogItemsRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "List<CatalogItem> catalog"
+    ],
+    "methods": [
+      "compareSkuNumbers(String, CatalogItem): boolean",
+      "getCatalogItem(String): CatalogItem",
+      "getCatalogItems(): List<CatalogItem>",
+      "removeCatalogItem(String, String): boolean",
+      "reset(): void",
+      "upsertCatalogItem(String, CatalogItem, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.CatalogItem",
+      "smpl.ordering.repositories.CatalogItemsRepository"
+    ],
+    "tables": [],
+    "doc": "An in-memory repository of catalog items.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mock.MockDealersRepository": {
+    "fqcn": "smpl.ordering.repositories.mock.MockDealersRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mock/MockDealersRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "DealersRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "List<DealerInfo> dealers"
+    ],
+    "methods": [
+      "compareDealerNames(String, DealerInfo): boolean",
+      "getDealer(String): DealerInfo",
+      "getDealers(): List<DealerInfo>",
+      "removeDealer(String, String): boolean",
+      "reset(): void",
+      "upsertDealer(DealerInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.DealerInfo",
+      "smpl.ordering.repositories.DealersRepository"
+    ],
+    "tables": [],
+    "doc": "In-memory dealer repository.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mock.MockOrderRepository": {
+    "fqcn": "smpl.ordering.repositories.mock.MockOrderRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mock/MockOrderRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "OrderRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "List<Order> orders",
+      "AtomicLong s_counter",
+      "QuoteRepository quotes"
+    ],
+    "methods": [
+      "createOrder(String): Order",
+      "getOrder(String): Order",
+      "getOrderByQuoteId(String): Order",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>",
+      "getOrdersByStatus(OrderStatus): List<Order>",
+      "hasOrder(String): boolean",
+      "removeOrder(String, String): boolean",
+      "reset(): void",
+      "updateOrder(String, Order, String): boolean",
+      "updateOrder(String, OrderUpdateInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.ConflictingRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.OrderUpdateInfo",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.QuoteRepository"
+    ],
+    "tables": [],
+    "doc": "In-memory order repository implementation class",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mock.MockQuoteRepository": {
+    "fqcn": "smpl.ordering.repositories.mock.MockQuoteRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mock/MockQuoteRepository.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [
+      "QuoteRepository",
+      "TestPath"
+    ],
+    "constants": [
+      "s_counter"
+    ],
+    "fields": [
+      "List<Quote> quotes",
+      "DealersRepository dealers"
+    ],
+    "methods": [
+      "createQuote(Quote): Quote",
+      "getQuote(String): Quote",
+      "getQuoteIdsByDealerName(String): List<String>",
+      "getQuotesByCustomerName(String): List<Quote>",
+      "removeQuote(String, String): boolean",
+      "reset(): void",
+      "updateQuote(String, Quote, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.DealerInfo",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.CatalogItemsRepository",
+      "smpl.ordering.repositories.DealersRepository",
+      "smpl.ordering.repositories.QuoteRepository"
+    ],
+    "tables": [],
+    "doc": "An in-memory repository of quotes.",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mock.MockShipmentRepository": {
+    "fqcn": "smpl.ordering.repositories.mock.MockShipmentRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mock/MockShipmentRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ShipmentRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "List<ShipmentRecord> records",
+      "OrderRepository orders"
+    ],
+    "methods": [
+      "addEvent(String, ShipmentEventInfo): boolean",
+      "createShipment(ShipmentRecord): ShipmentRecord",
+      "getShipmentById(String): ShipmentRecord",
+      "getShipments(OrderStatus): List<ShipmentRecord>",
+      "removeShipment(String, String): boolean",
+      "reset(): void",
+      "updateShipment(ShipmentRecord): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.ShipmentEventInfo",
+      "smpl.ordering.models.ShipmentRecord",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.ShipmentRepository"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoCatalogItemsRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "CatalogItemsRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoOperations operations"
+    ],
+    "methods": [
+      "findExistingCatalogItem(String): CatalogItem",
+      "getCatalogItem(String): smpl.ordering.models.CatalogItem",
+      "getCatalogItems(): List<smpl.ordering.models.CatalogItem>",
+      "removeCatalogItem(String, String): boolean",
+      "reset(): void",
+      "upsertCatalogItem(String, smpl.ordering.models.CatalogItem, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.TestPath",
+      "smpl.ordering.repositories.CatalogItemsRepository",
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+      "smpl.ordering.repositories.mongodb.models.CatalogItem"
+    ],
+    "tables": [
+      "CATALOG"
+    ],
+    "doc": "MongoDB-based catalog items repository implementation class",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoDealersRepository": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoDealersRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "DealersRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoOperations operations"
+    ],
+    "methods": [
+      "getDealer(String): DealerInfo",
+      "getDealers(): List<DealerInfo>",
+      "removeDealer(String, String): boolean",
+      "reset(): void",
+      "upsertDealer(DealerInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.DealerInfo",
+      "smpl.ordering.repositories.DealersRepository",
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+      "smpl.ordering.repositories.mongodb.models.Dealer"
+    ],
+    "tables": [
+      "DEALERS"
+    ],
+    "doc": "MongoDB-based dealers repository implementation class",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoOperationsWithRetry.java",
+    "annotations": [
+      "@SuppressWarnings"
+    ],
+    "extends": [],
+    "implements": [
+      "MongoOperations"
+    ],
+    "constants": [],
+    "fields": [
+      "MongoOperations underlying"
+    ],
+    "methods": [
+      "aggregate(Aggregation, Class<?>, Class<O>): AggregationResults<O>",
+      "aggregate(Aggregation, String, Class<O>): AggregationResults<O>",
+      "aggregate(TypedAggregation<?>, Class<O>): AggregationResults<O>",
+      "aggregate(TypedAggregation<?>, String, Class<O>): AggregationResults<O>",
+      "collectionExists(Class<T>): boolean",
+      "collectionExists(String): boolean",
+      "count(Query, Class<?>): long",
+      "count(Query, String): long",
+      "createCollection(Class<T>): DBCollection",
+      "createCollection(Class<T>, CollectionOptions): DBCollection",
+      "createCollection(String): DBCollection",
+      "createCollection(String, CollectionOptions): DBCollection",
+      "dropCollection(Class<T>): void",
+      "dropCollection(String): void",
+      "execute(Class<?>, CollectionCallback<T>): T",
+      "execute(DbCallback<T>): T",
+      "execute(String, CollectionCallback<T>): T",
+      "executeCommand(DBObject): CommandResult",
+      "executeCommand(DBObject, int): CommandResult",
+      "executeCommand(String): CommandResult",
+      "executeInSession(DbCallback<T>): T",
+      "executeQuery(Query, String, DocumentCallbackHandler): void",
+      "exists(Query, Class<?>): boolean",
+      "exists(Query, Class<?>, String): boolean",
+      "exists(Query, String): boolean",
+      "find(Query, Class<T>): List<T>",
+      "find(Query, Class<T>, String): List<T>",
+      "findAll(Class<T>): List<T>",
+      "findAll(Class<T>, String): List<T>",
+      "findAllAndRemove(Query, Class<T>): List<T>",
+      "findAllAndRemove(Query, Class<T>, String): List<T>",
+      "findAllAndRemove(Query, String): List<T>",
+      "findAndModify(Query, Update, Class<T>): T",
+      "findAndModify(Query, Update, Class<T>, String): T",
+      "findAndModify(Query, Update, FindAndModifyOptions, Class<T>): T",
+      "findAndModify(Query, Update, FindAndModifyOptions, Class<T>, String): T",
+      "findAndRemove(Query, Class<T>): T",
+      "findAndRemove(Query, Class<T>, String): T",
+      "findById(Object, Class<T>): T",
+      "findById(Object, Class<T>, String): T",
+      "findOne(Query, Class<T>): T",
+      "findOne(Query, Class<T>, String): T",
+      "geoNear(NearQuery, Class<T>): GeoResults<T>",
+      "geoNear(NearQuery, Class<T>, String): GeoResults<T>",
+      "getCollection(String): DBCollection",
+      "getCollectionName(Class<?>): String",
+      "getCollectionNames(): Set<String>",
+      "getConverter(): MongoConverter",
+      "group(Criteria, String, GroupBy, Class<T>): GroupByResults<T>",
+      "group(String, GroupBy, Class<T>): GroupByResults<T>",
+      "indexOps(Class<?>): IndexOperations",
+      "indexOps(String): IndexOperations",
+      "insert(Collection<? extends Object>, Class<?>): void",
+      "insert(Collection<? extends Object>, String): void",
+      "insert(Object): void",
+      "insert(Object, String): void",
+      "insertAll(Collection<? extends Object>): void",
+      "mapReduce(Query, String, String, String, Class<T>): MapReduceResults<T>",
+      "mapReduce(Query, String, String, String, MapReduceOptions, Class<T>): MapReduceResults<T>",
+      "mapReduce(String, String, String, Class<T>): MapReduceResults<T>",
+      "mapReduce(String, String, String, MapReduceOptions, Class<T>): MapReduceResults<T>",
+      "remove(Object): WriteResult",
+      "remove(Object, String): WriteResult",
+      "remove(Query, Class<?>): WriteResult",
+      "remove(Query, Class<?>, String): WriteResult",
+      "remove(Query, String): WriteResult",
+      "save(Object): void",
+      "save(Object, String): void",
+      "sendTelemetry(Date, Date, String, boolean): void",
+      "updateFirst(Query, Update, Class<?>): WriteResult",
+      "updateFirst(Query, Update, Class<?>, String): WriteResult",
+      "updateFirst(Query, Update, String): WriteResult",
+      "updateMulti(Query, Update, Class<?>): WriteResult",
+      "updateMulti(Query, Update, Class<?>, String): WriteResult",
+      "updateMulti(Query, Update, String): WriteResult",
+      "upsert(Query, Update, Class<?>): WriteResult",
+      "upsert(Query, Update, Class<?>, String): WriteResult",
+      "upsert(Query, Update, String): WriteResult"
+    ],
+    "uses": [
+      "smpl.ordering.Utility"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoOrderRepository": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoOrderRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "OrderRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "AtomicLong s_counter",
+      "QuoteRepository quotes",
+      "MongoOperations operations"
+    ],
+    "methods": [
+      "createOrder(String): Order",
+      "findExistingOrder(String): OrderDetails",
+      "getOrder(String): Order",
+      "getOrderByQuoteId(String): Order",
+      "getOrdersByDealerName(String, OrderStatus): List<Order>",
+      "getOrdersByStatus(OrderStatus): List<Order>",
+      "hasOrder(String): boolean",
+      "removeOrder(String, String): boolean",
+      "reset(): void",
+      "saveOrder(String, Order, OrderDetails): boolean",
+      "updateOrder(String, Order, String): boolean",
+      "updateOrder(String, OrderUpdateInfo, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.ConflictingRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.OrderUpdateInfo",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+      "smpl.ordering.repositories.mongodb.models.OrderDetails"
+    ],
+    "tables": [
+      "ORDERS"
+    ],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoQuoteRepository": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoQuoteRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "QuoteRepository",
+      "TestPath"
+    ],
+    "constants": [
+      "s_counter"
+    ],
+    "fields": [
+      "DealersRepository dealers",
+      "MongoOperations operations"
+    ],
+    "methods": [
+      "createQuote(Quote): Quote",
+      "findExistingQuote(String): QuoteDetails",
+      "getQuote(String): Quote",
+      "getQuoteIdsByDealerName(String): List<String>",
+      "getQuotesByCustomerName(String): List<Quote>",
+      "removeQuote(String, String): boolean",
+      "reset(): void",
+      "updateQuote(String, Quote, String): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.DealerInfo",
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.repositories.DealersRepository",
+      "smpl.ordering.repositories.QuoteRepository",
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+      "smpl.ordering.repositories.mongodb.models.QuoteDetails"
+    ],
+    "tables": [
+      "QUOTES"
+    ],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.MongoShipmentRepository": {
+    "fqcn": "smpl.ordering.repositories.mongodb.MongoShipmentRepository",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/MongoShipmentRepository.java",
+    "annotations": [],
+    "extends": [],
+    "implements": [
+      "ShipmentRepository",
+      "TestPath"
+    ],
+    "constants": [],
+    "fields": [
+      "OrderRepository orders",
+      "MongoOperations operations"
+    ],
+    "methods": [
+      "addEvent(String, ShipmentEventInfo): boolean",
+      "createShipment(ShipmentRecord): ShipmentRecord",
+      "findExistingShipmentDetails(String): ShipmentDetails",
+      "getShipmentById(String): ShipmentRecord",
+      "getShipments(OrderStatus): List<ShipmentRecord>",
+      "removeShipment(String, String): boolean",
+      "reset(): void",
+      "saveUpdates(ShipmentDetails, ShipmentRecord): boolean",
+      "updateShipment(ShipmentRecord): boolean"
+    ],
+    "uses": [
+      "smpl.ordering.BadRequestException",
+      "smpl.ordering.ConflictingRequestException",
+      "smpl.ordering.TestPath",
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderStatus",
+      "smpl.ordering.models.ShipmentEventInfo",
+      "smpl.ordering.models.ShipmentRecord",
+      "smpl.ordering.repositories.OrderRepository",
+      "smpl.ordering.repositories.ShipmentRepository",
+      "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+      "smpl.ordering.repositories.mongodb.models.ShipmentDetails"
+    ],
+    "tables": [
+      "SHIPMENTS"
+    ],
+    "doc": "MongoDB-based shipment repository implementation class",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.models.CatalogItem": {
+    "fqcn": "smpl.ordering.repositories.mongodb.models.CatalogItem",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/models/CatalogItem.java",
+    "annotations": [
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "String skuNumber",
+      "String description",
+      "double price",
+      "int inventory",
+      "int leadTime"
+    ],
+    "methods": [
+      "getId(): String",
+      "setId(String): void",
+      "toCatalogItem(): smpl.ordering.models.CatalogItem"
+    ],
+    "uses": [],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.models.Dealer": {
+    "fqcn": "smpl.ordering.repositories.mongodb.models.Dealer",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/models/Dealer.java",
+    "annotations": [
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "String name",
+      "String contact",
+      "String address",
+      "String email",
+      "String phone"
+    ],
+    "methods": [
+      "getId(): String",
+      "setId(String): void",
+      "toDealerInfo(): DealerInfo"
+    ],
+    "uses": [
+      "smpl.ordering.models.DealerInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.models.OrderDetails": {
+    "fqcn": "smpl.ordering.repositories.mongodb.models.OrderDetails",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/models/OrderDetails.java",
+    "annotations": [
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "String orderId",
+      "String quoteId",
+      "String orderDate",
+      "OrderStatus status",
+      "OrderEventInfo[] events"
+    ],
+    "methods": [
+      "getId(): String",
+      "setId(String): void",
+      "toOrder(): Order"
+    ],
+    "uses": [
+      "smpl.ordering.models.Order",
+      "smpl.ordering.models.OrderEventInfo",
+      "smpl.ordering.models.OrderStatus"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.models.QuoteDetails": {
+    "fqcn": "smpl.ordering.repositories.mongodb.models.QuoteDetails",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/models/QuoteDetails.java",
+    "annotations": [
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "String quoteId",
+      "String validUntil",
+      "String customerName",
+      "String dealerName",
+      "QuoteItemInfo[] quoteItems",
+      "double totalCost",
+      "double discount",
+      "String city",
+      "String postalCode",
+      "String state"
+    ],
+    "methods": [
+      "getCustomerName(): String",
+      "getDealerName(): String",
+      "getId(): String",
+      "getQuoteId(): String",
+      "setId(String): void",
+      "toQuote(): Quote"
+    ],
+    "uses": [
+      "smpl.ordering.models.Quote",
+      "smpl.ordering.models.QuoteItemInfo"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  },
+  "smpl.ordering.repositories.mongodb.models.ShipmentDetails": {
+    "fqcn": "smpl.ordering.repositories.mongodb.models.ShipmentDetails",
+    "kind": "class",
+    "path": "src/Backend/OrderService/src/main/java/smpl/ordering/repositories/mongodb/models/ShipmentDetails.java",
+    "annotations": [
+      "@Document"
+    ],
+    "extends": [],
+    "implements": [],
+    "constants": [],
+    "fields": [
+      "String id",
+      "String orderId",
+      "ShipmentEventInfo[] events",
+      "DeliveryAddress deliveryAddress",
+      "String contactName",
+      "PhoneInfo primaryContactPhone",
+      "PhoneInfo alternateContactPhone"
+    ],
+    "methods": [
+      "getId(): String",
+      "setId(String): void",
+      "toShipmentRecord(): ShipmentRecord"
+    ],
+    "uses": [
+      "smpl.ordering.models.DeliveryAddress",
+      "smpl.ordering.models.PhoneInfo",
+      "smpl.ordering.models.ShipmentEventInfo",
+      "smpl.ordering.models.ShipmentRecord"
+    ],
+    "tables": [],
+    "doc": "",
+    "description": "",
+    "method_descriptions": {}
+  }
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "attempt": 1,
+    "services": {
+      "account": "Manages customer accounts, authentication/signon, profiles, preferences, and account-related data and operations.",
+      "catalog": "Manages categories, products, items, inventory quantities, and catalog search/browsing operations.",
+      "cart": "Manages shopping cart state and cart item operations such as adding, removing, and updating quantities.",
+      "order": "Manages order creation, order history, line items, order status, and order ID sequence generation.",
+      "storefront": "Provides the web/UI layer and session orchestration for account, catalog, cart, and order interactions via the backend services."
+    },
+    "p_list": 0.9,
+    "mean_fit": 0.9579166666666666,
+    "unclaimed_services": [],
+    "weakest_classes": {
+      "org.mybatis.jpetstore.web.actions.CartActionBean": {
+        "service": "storefront",
+        "p": 0.78
+      },
+      "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+        "service": "storefront",
+        "p": 0.85
+      },
+      "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+        "service": "storefront",
+        "p": 0.86
+      },
+      "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+        "service": "storefront",
+        "p": 0.86
+      },
+      "org.mybatis.jpetstore.domain.CartItem": {
+        "service": "cart",
+        "p": 0.94
+      },
+      "org.mybatis.jpetstore.domain.LineItem": {
+        "service": "order",
+        "p": 0.94
+      },
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+        "service": "storefront",
+        "p": 0.95
+      },
+      "org.mybatis.jpetstore.domain.Sequence": {
+        "service": "order",
+        "p": 0.96
+      }
+    },
+    "ranking": {
+      "org.mybatis.jpetstore.domain.Account": {
+        "account": 0.97,
+        "catalog": 0.003,
+        "cart": 0.002,
+        "order": 0.005,
+        "storefront": 0.02
+      },
+      "org.mybatis.jpetstore.domain.Cart": {
+        "account": 0.0,
+        "catalog": 0.0,
+        "cart": 0.99,
+        "order": 0.0,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.domain.CartItem": {
+        "account": 0.005,
+        "catalog": 0.02,
+        "cart": 0.94,
+        "order": 0.03,
+        "storefront": 0.005
+      },
+      "org.mybatis.jpetstore.domain.Category": {
+        "account": 0.002,
+        "catalog": 0.98,
+        "cart": 0.006,
+        "order": 0.004,
+        "storefront": 0.008
+      },
+      "org.mybatis.jpetstore.domain.Item": {
+        "account": 0.0,
+        "catalog": 0.98,
+        "cart": 0.005,
+        "order": 0.005,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.domain.LineItem": {
+        "account": 0.0,
+        "catalog": 0.02,
+        "cart": 0.03,
+        "order": 0.94,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.domain.Order": {
+        "account": 0.0,
+        "catalog": 0.0,
+        "cart": 0.01,
+        "order": 0.98,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.domain.Product": {
+        "account": 0.0,
+        "catalog": 1.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.domain.Sequence": {
+        "account": 0.01,
+        "catalog": 0.01,
+        "cart": 0.01,
+        "order": 0.96,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.mapper.AccountMapper": {
+        "account": 0.98,
+        "catalog": 0.003,
+        "cart": 0.003,
+        "order": 0.004,
+        "storefront": 0.01
+      },
+      "org.mybatis.jpetstore.mapper.CategoryMapper": {
+        "account": 0.0,
+        "catalog": 1.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.mapper.ItemMapper": {
+        "account": 0.0,
+        "catalog": 1.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.mapper.LineItemMapper": {
+        "account": 0.0,
+        "catalog": 0.0,
+        "cart": 0.0,
+        "order": 1.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.mapper.OrderMapper": {
+        "account": 0.0,
+        "catalog": 0.0,
+        "cart": 0.0,
+        "order": 1.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.mapper.ProductMapper": {
+        "account": 0.0,
+        "catalog": 1.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.mapper.SequenceMapper": {
+        "account": 0.0025,
+        "catalog": 0.0025,
+        "cart": 0.0025,
+        "order": 0.99,
+        "storefront": 0.0025
+      },
+      "org.mybatis.jpetstore.service.AccountService": {
+        "account": 1.0,
+        "catalog": 0.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.service.CatalogService": {
+        "account": 0.0,
+        "catalog": 1.0,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.0
+      },
+      "org.mybatis.jpetstore.service.OrderService": {
+        "account": 0.002,
+        "catalog": 0.012,
+        "cart": 0.004,
+        "order": 0.98,
+        "storefront": 0.002
+      },
+      "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+        "account": 0.02,
+        "catalog": 0.01,
+        "cart": 0.01,
+        "order": 0.01,
+        "storefront": 0.95
+      },
+      "org.mybatis.jpetstore.web.actions.AccountActionBean": {
+        "account": 0.11,
+        "catalog": 0.02,
+        "cart": 0.005,
+        "order": 0.005,
+        "storefront": 0.86
+      },
+      "org.mybatis.jpetstore.web.actions.CartActionBean": {
+        "account": 0.0,
+        "catalog": 0.02,
+        "cart": 0.2,
+        "order": 0.0,
+        "storefront": 0.78
+      },
+      "org.mybatis.jpetstore.web.actions.CatalogActionBean": {
+        "account": 0.0,
+        "catalog": 0.15,
+        "cart": 0.0,
+        "order": 0.0,
+        "storefront": 0.85
+      },
+      "org.mybatis.jpetstore.web.actions.OrderActionBean": {
+        "account": 0.01,
+        "catalog": 0.005,
+        "cart": 0.005,
+        "order": 0.12,
+        "storefront": 0.86
+      }
+    }
+  }
+]

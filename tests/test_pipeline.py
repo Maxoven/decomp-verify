@@ -1,0 +1,195 @@
+"""End-to-end pipeline tests with a scripted LLM and an oracle validator (no network, no GPU)."""
+import json
+from types import SimpleNamespace
+
+from decomp_verify.cli import SUMMARY_DIR
+from decomp_verify.describe import apply_descriptions, coverage, describe_class
+from decomp_verify.javasrc import load_classes
+from decomp_verify.pairs import reference_choices, reference_pairs
+from decomp_verify.pipeline import PipelineConfig, run_pipeline
+from decomp_verify.proposer import Proposer
+from decomp_verify.reference import load_reference
+from decomp_verify.verifiers import FunctionVerifier, RandomVerifier, build_list_state, build_state
+
+APP = "jpetstore"
+WRONG = {  # three deliberately misplaced classes: class -> wrong service
+    "org.mybatis.jpetstore.domain.Order": "catalog",
+    "org.mybatis.jpetstore.mapper.AccountMapper": "order",
+    "org.mybatis.jpetstore.domain.Product": "account",
+}
+BAD_LIST = {"everything": "The whole application."}
+
+
+class ScriptedLLM:
+    """First proposes a one-service list, then (given feedback) the reference services. Assigns the reference
+    with three errors; on repair, moves every doubted class to its right service."""
+
+    def __init__(self, ref, bad_first_list=False):
+        self.ref, self.bad_first_list = ref, bad_first_list
+        self.cfg = SimpleNamespace(model="scripted")
+        self.tags, self.prompts = [], []
+
+    def chat(self, system, user, tag=""):
+        self.tags.append(tag)
+        self.prompts.append(user)
+        truth = {c: sorted(self.ref.allowed[c])[0] for c in self.ref.classes}
+        if tag == "services":
+            if self.bad_first_list and "Your previous proposal" not in user:
+                services = BAD_LIST
+            else:
+                services = {s: f"Handles {s}." for s in self.ref.services}
+            return json.dumps({"services": [{"name": n, "description": d} for n, d in services.items()]})
+        if tag == "assign":
+            if '"everything"' in user:
+                return json.dumps({"assignments": {c: "everything" for c in truth}})
+            return json.dumps({"assignments": {c: WRONG.get(c, s) for c, s in truth.items()}})
+        if tag == "repair":
+            doubted = [c for c in truth if f"[{c}]" in user]
+            return "```json\n" + json.dumps({"assignments": {c: truth[c] for c in doubted}}) + "\n```"
+        raise AssertionError(tag)
+
+    def usage(self):
+        return {"calls": len(self.tags)}
+
+
+def _setup(**kwargs):
+    ref = load_reference(APP)
+    classes = load_classes(SUMMARY_DIR / f"{APP}.json")
+    return ref, classes, ScriptedLLM(ref, **kwargs)
+
+
+def _oracle(ref):
+    def rank(cls, services):
+        hit = [s for s in services if s in ref.allowed[cls.fqcn]]
+        return {s: (0.9 / len(hit) if s in hit else 0.1 / max(len(services) - len(hit), 1)) if hit
+                else 1.0 / len(services) for s in services}
+
+    return FunctionVerifier(
+        score_fn=lambda item: 0.95 if item.service in ref.allowed[item.cls.fqcn] else 0.05,
+        rank_fn=rank,
+        list_fn=lambda services: 0.9 if set(services) == set(ref.services) else 0.1,
+        name="oracle")
+
+
+def test_no_verifier_proposes_once_and_keeps_the_assignment():
+    ref, classes, llm = _setup()
+    result = run_pipeline(APP, classes, Proposer(llm), None, PipelineConfig(), ref)
+    assert llm.tags == ["services", "assign"]
+    assert result["service_list_attempts"] == []
+    assert result["metrics_final"] == result["metrics_initial"]
+    assert result["metrics_initial"]["assignment_accuracy"] < 1.0
+
+
+def test_oracle_validator_repairs_all_errors(tmp_path):
+    ref, classes, llm = _setup()
+    result = run_pipeline(APP, classes, Proposer(llm), _oracle(ref), PipelineConfig(max_rounds=2), ref, tmp_path)
+    assert len(result["service_list_attempts"]) == 1  # the first list is accepted
+    assert result["history"][0]["rejected"] == 3 and result["history"][0]["moved"] == 3
+    assert result["history"][1] == {"round": 2, "checked": 3, "rejected": 0, "moved": 0, "moves": {}}
+    assert result["metrics_final"]["assignment_accuracy"] == 1.0
+    assert result["metrics_final"]["mojofm"] > result["metrics_initial"]["mojofm"]
+    assert (tmp_path / "result.json").exists() and (tmp_path / "service_list_attempts.json").exists()
+    assert len((tmp_path / "decisions.jsonl").read_text().splitlines()) == len(ref.classes) + 3
+
+
+def test_rejected_service_list_is_proposed_again_with_feedback():
+    ref, classes, llm = _setup(bad_first_list=True)
+    result = run_pipeline(APP, classes, Proposer(llm), _oracle(ref), PipelineConfig(), ref)
+    attempts = result["service_list_attempts"]
+    assert [a["p_list"] for a in attempts] == [0.1, 0.9]
+    assert list(attempts[0]["services"]) == ["everything"] and len(attempts[0]["weakest_classes"]) == 8
+    assert llm.tags[:3] == ["services", "services", "assign"]
+    assert "rated the probability that this list is suitable at 0.10" in llm.prompts[1]
+    assert {s["name"] for s in result["final"]["services"]} == set(ref.services)
+
+
+def test_best_list_is_kept_when_none_passes():
+    ref, classes, llm = _setup()
+    always_low = FunctionVerifier(lambda item: 0.9, list_fn=lambda services: 0.2)
+    result = run_pipeline(APP, classes, Proposer(llm), always_low, PipelineConfig(list_max_attempts=2), ref)
+    assert len(result["service_list_attempts"]) == 2
+    assert {s["name"] for s in result["final"]["services"]} == set(ref.services)
+
+
+def test_random_validator_runs():
+    ref, classes, llm = _setup()
+    result = run_pipeline(APP, classes, Proposer(llm), RandomVerifier(0.3, seed=1), PipelineConfig(), ref)
+    assert result["verifier"] == "random:0.3"
+    assert result["history"][0]["checked"] == len(ref.classes)
+
+
+def test_pilot_tasks_do_not_leak_the_class_into_the_member_list():
+    ref, classes, _ = _setup()
+    pairs = reference_pairs(ref, classes)
+    assert len(pairs) == len(ref.scored_classes) * len(ref.services)
+    for item, _label in pairs:
+        assert item.cls.short not in item.members
+        assert f'Candidate microservice: "{item.service}"' in build_state(item, "members")
+    assert all(not item.members for item, _ in reference_pairs(ref, classes, members=False))
+    for cls, services, correct in reference_choices(ref, classes):
+        assert correct <= set(services)
+        assert all(f" {cls.short}," not in text and not text.endswith(f" {cls.short}") for text in services.values())
+
+
+def test_describe_keeps_only_bones_of_the_skeleton():
+    _, classes, _ = _setup()
+    cls = classes["org.mybatis.jpetstore.service.OrderService"]
+    reply = {"class": "Creates and loads orders.",
+             "methods": {"getOrder(int): Order": "Loads one order with its line items.",
+                         "insertOrder": "Stores an order and updates stock.",  # shortened signature
+                         "inventedMethod(): void": "Does not exist."}}
+    llm = SimpleNamespace(chat=lambda system, user, tag="": json.dumps(reply))
+    description, methods = describe_class(llm, cls, "class OrderService {}")
+    assert description == "Creates and loads orders."
+    assert methods == {"getOrder(int): Order": "Loads one order with its line items.",
+                       "insertOrder(Order): void": "Stores an order and updates stock."}
+
+    apply_descriptions(classes, {cls.fqcn: {"class": description, "methods": methods}})
+    text = cls.summary()
+    assert "Purpose: Creates and loads orders." in text
+    assert "- getOrder(int): Order - Loads one order with its line items." in text
+    assert coverage(classes)["classes_described"] == 1
+
+
+def test_describe_prompt_does_not_mention_services():
+    from decomp_verify.describe import DESCRIBE_SYSTEM
+
+    _, classes, _ = _setup()
+    seen = {}
+
+    def chat(system, user, tag=""):
+        seen["user"] = user
+        return "{}"
+
+    describe_class(SimpleNamespace(chat=chat), classes["org.mybatis.jpetstore.domain.Order"], "class Order {}")
+    assert "microservice" not in seen["user"].lower()
+    assert "do not mention" in DESCRIBE_SYSTEM.lower()
+
+
+def test_list_state_fits_the_budget_for_every_app():
+    for app in ("jpetstore", "spring-petclinic", "partsunlimited", "demo"):
+        ref = load_reference(app)
+        classes = load_classes(SUMMARY_DIR / f"{app}.json")
+        state = build_list_state(app, classes, {s: f"Handles {s}." for s in ref.services})
+        assert len(state) <= 9000
+        assert all(f"- {c.short}:" in state for c in classes.values())
+
+
+def test_validator_moves_rejected_classes_itself(tmp_path):
+    """repair="validator": the proposer is never asked to repair; the validator's ranking decides the move."""
+    ref, classes, llm = _setup()
+    result = run_pipeline(APP, classes, Proposer(llm), _oracle(ref),
+                          PipelineConfig(max_rounds=2, repair="validator"), ref, tmp_path)
+    assert "repair" not in llm.tags
+    assert result["history"][0]["moved"] == result["history"][0]["rejected"] > 0
+    assert result["metrics_final"]["assignment_accuracy"] == 1.0
+
+
+def test_injected_errors_are_found_and_fixed_by_an_oracle(tmp_path):
+    ref, classes, llm = _setup()
+    fixed = {name: f"The {name} microservice." for name in ref.services}
+    result = run_pipeline(APP, classes, Proposer(llm), _oracle(ref), PipelineConfig(repair="validator"), ref,
+                          tmp_path, fixed_services=fixed, inject_rate=0.3, inject_seed=1)
+    assert len(result["injected"]) == round(0.3 * len(ref.scored_classes))
+    assert result["metrics_initial"]["assignment_accuracy"] < 0.7
+    assert result["metrics_final"]["assignment_accuracy"] == 1.0

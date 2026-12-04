@@ -1,0 +1,9 @@
+{
+ "tag": "services",
+ "model": "deepseek-flash",
+ "seed": 2,
+ "response": "{\"services\":[{\"name\":\"catalog\",\"description\":\"Manages the product catalog: catalog item records (SKU, description, price, inventory, lead time) and CRUD operations exposed under /catalog.\"},{\"name\":\"sales\",\"description\":\"Manages dealer profiles, quotes, and orders: dealer CRUD, quote creation and updates, quote-to-order conversion, order status changes, order events, and order queries by dealer or status.\"},{\"name\":\"fulfillment\",\"description\":\"Manages shipments and deliveries: shipment records, shipment events, and delivery aggregation that combines shipment data with order and quote information from the sales service.\"}]}",
+ "prompt_tokens": 17127,
+ "completion_tokens": 5355,
+ "seconds": 31.489982583007077
+}

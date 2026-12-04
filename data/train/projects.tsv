@@ -1,0 +1,82 @@
+# Java projects labelled 'Is a Microservices? = Yes' in d'Aragona et al. (MSR 2024), CC BY 4.0, https://figshare.com/articles/dataset/24722163
+repo	commit	n_microservices	developed_by	archived
+Autoscaler/autoscaler	e40d00ae3db73b60a5ffce2ca10c5b1e61ed3d8d	5	Independent Developers	No
+Engineering-Research-and-Development/true-connector-execution_core_container	6e81e28c299383b3903463de8d20e5721c5ebb5b	4	Industry	No
+Fatezhang/scaffold-cloud	d242fdd8fb4bb92e44c345e3399d4a073a650d8a	6	Independent Developers	No
+FudanSELab/train-ticket	313886e99befb94be6cd45f085c98e0019f59829	42	Research Institute	No
+GeoKnow/LinkedGeoData	1923e095525a71d8a9c7f07a46346f40994ef8b6	7	Research Institute	No
+HubSpot/Baragon	ab536840edfbb2a3012313d909348e82aba2c86b	3	Industry	No
+Hygieia/ExecDashboard	7b16df0bfd847c502ac80c1464fe08140edf5d0d	4	Industry	No
+Microservice-API-Patterns/LakesideMutual	4dcf22071f6e14f70b44127984baa3b6dcc77f27	8	Independent Developers	No
+MrBW/chaos-monkey-spring-boot-demo	bfefa2beb7d6888885228e0b613d210256af6f49	7	Independent Developers	No
+MuizMahdi/EHR-Route	901abb522d7ea5bfedc1ef092ace1ab7aa3c2613	5	Independent Developers	No
+Netflix/mantis	16ae78d9d70ad756f33aaa67d073a8902e9b02cf	6	Industry	No
+OpenLMIS/openlmis-contract-tests	6a6ef4ebdbeefefc1a338d042c0fbc76338d5061	3	Industry	No
+OpenLiberty/liberty-bikes	c0f296a56780aa184a20f3f51b32879856ecb115	4	Industry	No
+ProjectEKA/consent-manager	cfd93de77f7360d533d5ba27a364c35d5bf5533d	4	Independent Developers	No
+SasanLabs/VulnerableApp	5bda90e1c391fcf97f5a6640c6be5cb14112425d	4	Community	No
+SrinivasanTarget/ContractTestingBoilerplate	7b8fd63af23ef3a8a5f3251198a0708836324e45	3	Independent Developers	No
+abixen/abixen-platform	7227b32852b08216a42665f9167dff0ed112c3f8	12	Independent Developers	No
+adorsys/xs2a	bc6abe0b79dbb1544f1f98dceb44d742ee2161b7	3	Industry	No
+akka/alpakka	6494e86c08372db65aeab480a1dad1d241a3ec8e	22	Industry	No
+aliyun/alibabacloud-microservice-demo	bab91ad19c6d28c1cc8776b09737e5ee89d40b09	6	Industry	No
+andreybavt/Hobo-Sapiens	2644b5dc5ce5f3106aca8a6624b4281b8f532dd1	4	Independent Developers	No
+apache/kudu	7ed5a3093cea512990087a04d1f2c60df1bea7fe	4	Community	No
+arcuri82/testing_security_development_enterprise_systems	c80e35b4181111f0e56ae7243bd5762756af4f90	4	Independent Developers	No
+asc-lab/micronaut-microservices-poc	9871a2e482f6ff8a358b8f3c6caa460374e76c36	13	Industry	No
+avi202020/fx-trading-app	0e108706f0d1222fb9a0c8e58220aac61c5869e9	4	Independent Developers	No
+bcgov/jag-file-submission	36f102d4b96e23731fc36f70dbf6e9b172f7ba42	6	Government	No
+behaviosec/explore-flink	0c168adb00b914078edf12fda1c20265c03b4f35	3	Industry	No
+confluentinc/examples	609d8872d23c61bb649a94cfe484172f4fa16c14	6	Industry	No
+daggerok/streaming-file-server	9ae219b9bec05e5b6d53df45de02cc8d1105cbdb	5	Independent Developers	No
+datakaveri/iudx-catalogue-server	24878ecd878ce6f0b07b388b565ab46ae0ebccb1	4	Government	No
+decentralized-identity/universal-registrar	31c83aaf325e282e6625376ac59032cd389a6c9d	10	Community	No
+dice-group/Basilisk	76d779bfa6cca4953688691e49bf8ed5d5764e55	3	Research Institute	No
+eclipse/kapua	ddba51dd0b156068c26845807bef9b8390ca1ae3	8	Community	No
+egovernments/egov-services	5aebb2eac152bec7fd8a8257c3e2addc233e5d24	3	Community	Yes
+erdemdmr/microprofile-samples	48cfdb5defb0957f532f7a37c00c0f896582034f	3	Industry	No
+flowant/website	f323ce881ca49ce0375300b57a253b41d1e0e6b6	4	Independent Developers	No
+geonetwork/geonetwork-microservices	ec62042f8a430d1347d7f346c6c47a80ded7f72c	10	Community	No
+geoserver/geoserver-cloud	befadbca3a433238f992369bbcd85d05f22880a7	12	Community	No
+harish71/java-microservice	2880ffb60cf0cd0afd8455cbeb1789a51ffbb62f	7	Independent Developers	No
+hmcts/ccpay-payment-app	2002bb0ae7d9bf74d4027ae4ee4b98e16b4eb043	10	Government	No
+hmcts/tribunals-case-api	15c0f7ea86278b81382fef29af1001fea3c5519d	12	Government	No
+hobbit-project/platform	e8c1d84fd70e2d80e879bf81c1b4c2a7b1e949f6	5	Independent Developers	No
+hyperledger/besu	50ea7268eeebdb6d66d8dde90581177972ffe1f4	5	Community	No
+hypertrace/hypertrace-service	a394a6d493eaf5e9678b3ea00ddbf28969c8a1db	4	Industry	No
+ienoobong/mmadu	655803ee7d64823b4cbcbdd521c2eb8be63ba6c6	3	Independent Developers	No
+input-output-hk/cardano-rest	040b123b45af06060aae04479d92fada68820f12	3	Industry	Yes
+jaheikki/cucumber-selenide-allure	04779ee2be7b1e43c26cc05434e3d5f44c0c4f94	3	Independent Developers	No
+kbastani/event-sourcing-microservices-example	f6fedc89a5269ca1d64f5cab74b5a4fdee5e1a52	6	Independent Developers	No
+lightstep/opentelemetry-examples	432fe4240d4e069c73c634ccd667b281d0ce321e	23	Industry	No
+makeitfine-org/mif	ffdb9d6d2deef009d59ec87cfb8c19a8eff3217a	11	Independent Developers	No
+microservices-patterns/ftgo-application	558dfc53b11d30a5f1d995c0c6d58d5106c28189	12	Independent Developers	No
+microsoft/kafka-connect-cosmosdb	5645843f4c845129866b5894eb53210928c34a73	5	Industry	No
+moondev/million-song-library	3d552311da983c1b1751cf7b12a11e17183ec058	4	Independent Developers	No
+mwinteringham/restful-booker-platform	00eb452186bcb4f28435ee40dc2826bc1cf87130	8	Independent Developers	No
+ninokop/dubbo-demo	bc733ba90239eed49410f28a2c40eda39a1a3f51	7	Independent Developers	No
+nquocnghia/microcalc	78bd27205db2e54ed32cd024b6d033950f27e86a	8	Independent Developers	No
+oiraqi/immunizer	d25ed799583376971b8b76c9a503168cc0357303	4	Independent Developers	No
+oktadev/java-microservices-examples	d971f6615125e85d0ffddee6574630d8173397ca	4	Industry	No
+oktadeveloper/jhipster-microservices-example	4fbd298bdc4cb28ce74a01885c16c5371c7b4af5	8	Industry	No
+ome/omero-ms-zarr	fd62c312eff980285e89caf5a4708e24f50cf103	3	Independent Developers	No
+onap/clamp	a1618756f0980cdd9c4d095271d2e76e5c0a1bf2	3	Community	No
+overture-stack/score	c719c657203644290998faa4080182e5ae08f841	6	Community	No
+piomin/sample-spring-microservices	b3f6ea40869cff403039e70b25f049193b8946a0	4	Independent Developers	No
+piomin/sample-spring-microservices-new	dd2398ef4b8d495dceb25322d54bf33ea6e05aa9	6	Independent Developers	No
+polytechnice-si/4A_ISA_TheCookieFactory	cef2f2f53b42b1e72786ed5e6d13c2dbdd9b9527	3	Research Institute	No
+pravega/pravega	327c26ac992aa7d0d703fc16d00a488f7f00ac05	6	Community	No
+rodrigorodrigues/microservices-design-patterns	161788787c621479d7e995febc382edbb2919715	16	Independent Developers	No
+savantly-net/sprout-platform	7d90b3d43176104136b34ede65b801cbdd25adfb	3	Independent Developers	No
+sflpro/notifier	0b62c9c7c070ed0cefbf4646de79728c82f863ee	3	Industry	No
+skalogs/SkaETL	38514a830a50c8597859f19b1e992c738bca2e67	10	Industry	No
+stackroute/ibm-wave7-lifeline	7f24e6f8a3483955e8b2dc48a96bed8d8d33d889	9	Industry	No
+tgrall/redis-microservices-demo	17669da36636fc42ab2a99c7f5ec140ac8bda01d	5	Independent Developers	No
+tmtsoftware/csw	5d75cc01c929479687a3e6a3145725be611833e1	3	Community	No
+ukwa/ukwa-heritrix	0c21b2756c823697839013254a66f06f80cfea3b	11	Government	No
+virtualcell/vcell	ceb89897c0bb182f1f3da53fc9f9db905816029e	6	Community	No
+vmudigal/microservices-sample	68d004f6d74c3076c1e9b3374bbc9fdfcf969290	6	Independent Developers	No
+xebialabs/e-commerce-microservice	f19716df7031cb93c65d9b2455c5b36e866e509d	8	Industry	No
+xeraa/microservice-monitoring	24be4f98b49475d0a2b32e5ad13aba466b02ce7e	10	Independent Developers	No
+yacy/yacy_grid_mcp	39aedb707bc542f7ff082fe8882608a674881812	7	Community	No
+zmhassan/streaming-online-analytics-demo	be54b95fbce18c39da112eda88b410b18f375e30	10	Independent Developers	No

@@ -1,0 +1,36 @@
+{
+ "args": {
+  "base": "AlexWortega/openjev",
+  "subfolder": "qwen3.5-4b-nli-v5",
+  "revision": "a20448012c213128955ca0c693e7c943865cab77",
+  "out": "/scratch/project_2022875/ft/openjev4b-lora",
+  "pairs": "data/train/pairs.jsonl",
+  "summaries": "data/train/summaries",
+  "epochs": 1.0,
+  "bs": 32,
+  "token_budget": 9000,
+  "grad_accum": 1,
+  "no_grad_ckpt": false,
+  "lr": 0.0001,
+  "lora_r": 16,
+  "max_len": 1536,
+  "limit_pairs": 0,
+  "no_rank": false,
+  "eval_every": 400,
+  "eval_limit": 0,
+  "max_steps": 0,
+  "seed": 0
+ },
+ "final_validation": {
+  "n": 979,
+  "positive_rate": 0.32073544433094997,
+  "accuracy": 0.8702757916241062,
+  "f1": 0.818830242510699,
+  "auroc": 0.9589483262295866,
+  "ece": 0.09943931161991079,
+  "brier": 0.10071862320309229
+ },
+ "steps": 758,
+ "minutes": 40.73377345005671,
+ "peak_gpu_gb": 18.240296363830566
+}

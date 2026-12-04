@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decomp-verify"
+version = "0.1.0"
+description = "Verifying LLM microservice decompositions with a small calibrated decision model (master's thesis, LUT University)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "openai>=1.40",
+]
+
+[project.optional-dependencies]
+# Needed only where the OpenJev model itself runs (Roihu GPU node). On Roihu, torch comes from the CSC module.
+gpu = ["transformers", "huggingface_hub", "safetensors", "accelerate"]
+# Needed only to regenerate data/summaries/ from the Java sources.
+parse = ["tree-sitter>=0.23", "tree-sitter-java>=0.23"]
+dev = ["pytest", "tree-sitter>=0.23", "tree-sitter-java>=0.23"]
+
+[project.scripts]
+decomp-verify = "decomp_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

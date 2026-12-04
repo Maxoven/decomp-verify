@@ -1,0 +1,237 @@
+{
+  "app": "jpetstore",
+  "verifier": "random:0.2",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "repair": "validator",
+    "move_margin": 0.2,
+    "context": "description+members"
+  },
+  "seconds_total": 0.002346584020415321,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "account-service": "Manages customer accounts, authentication/signon, profiles, contact details, and account preferences such as language and banner settings.",
+        "catalog-service": "Owns the product catalog: categories, products, items, search, and inventory/stock quantities.",
+        "shopping-service": "Handles the shopping cart and order lifecycle, including cart operations, checkout, order creation, line items, order history, status, and order ID sequencing.",
+        "storefront-bff": "Provides the web-facing storefront and session orchestration, coordinating calls to account, catalog, and shopping services for the JSP/action-based UI."
+      },
+      "p_list": 0.8789772014701512,
+      "mean_fit": 0.37168435665860716,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "org.mybatis.jpetstore.web.actions.AbstractActionBean": {
+          "service": "account-service",
+          "p": 0.2574173676741925
+        },
+        "org.mybatis.jpetstore.web.actions.CartActionBean": {
+          "service": "shopping-service",
+          "p": 0.28450471070818417
+        },
+        "org.mybatis.jpetstore.mapper.ProductMapper": {
+          "service": "shopping-service",
+          "p": 0.31220545914112435
+        },
+        "org.mybatis.jpetstore.domain.Account": {
+          "service": "shopping-service",
+          "p": 0.32040836087785074
+        },
+        "org.mybatis.jpetstore.service.AccountService": {
+          "service": "account-service",
+          "p": 0.3228112938828
+        },
+        "org.mybatis.jpetstore.domain.Item": {
+          "service": "catalog-service",
+          "p": 0.3277787532754964
+        },
+        "org.mybatis.jpetstore.domain.Order": {
+          "service": "storefront-bff",
+          "p": 0.3305002986534836
+        },
+        "org.mybatis.jpetstore.domain.Category": {
+          "service": "storefront-bff",
+          "p": 0.3559002532714279
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 24,
+      "rejected": 9,
+      "moved": 5,
+      "moves": {
+        "org.mybatis.jpetstore.domain.Order": [
+          "shopping-service",
+          "catalog-service"
+        ],
+        "org.mybatis.jpetstore.domain.Product": [
+          "catalog-service",
+          "account-service"
+        ],
+        "org.mybatis.jpetstore.service.CatalogService": [
+          "catalog-service",
+          "account-service"
+        ],
+        "org.mybatis.jpetstore.service.OrderService": [
+          "shopping-service",
+          "account-service"
+        ],
+        "org.mybatis.jpetstore.web.actions.CatalogActionBean": [
+          "storefront-bff",
+          "catalog-service"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "checked": 5,
+      "rejected": 1,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "account-service",
+        "description": "Manages customer accounts, authentication/signon, profiles, contact details, and account preferences such as language and banner settings.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService"
+        ]
+      },
+      {
+        "name": "catalog-service",
+        "description": "Owns the product catalog: categories, products, items, search, and inventory/stock quantities.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.service.CatalogService"
+        ]
+      },
+      {
+        "name": "shopping-service",
+        "description": "Handles the shopping cart and order lifecycle, including cart operations, checkout, order creation, line items, order history, status, and order ID sequencing.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "storefront-bff",
+        "description": "Provides the web-facing storefront and session orchestration, coordinating calls to account, catalog, and shopping services for the JSP/action-based UI.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "account-service",
+        "description": "Manages customer accounts, authentication/signon, profiles, contact details, and account preferences such as language and banner settings.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Account",
+          "org.mybatis.jpetstore.domain.Product",
+          "org.mybatis.jpetstore.mapper.AccountMapper",
+          "org.mybatis.jpetstore.service.AccountService",
+          "org.mybatis.jpetstore.service.CatalogService",
+          "org.mybatis.jpetstore.service.OrderService"
+        ]
+      },
+      {
+        "name": "catalog-service",
+        "description": "Owns the product catalog: categories, products, items, search, and inventory/stock quantities.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Category",
+          "org.mybatis.jpetstore.domain.Item",
+          "org.mybatis.jpetstore.domain.Order",
+          "org.mybatis.jpetstore.mapper.CategoryMapper",
+          "org.mybatis.jpetstore.mapper.ItemMapper",
+          "org.mybatis.jpetstore.mapper.ProductMapper",
+          "org.mybatis.jpetstore.web.actions.CatalogActionBean"
+        ]
+      },
+      {
+        "name": "shopping-service",
+        "description": "Handles the shopping cart and order lifecycle, including cart operations, checkout, order creation, line items, order history, status, and order ID sequencing.",
+        "classes": [
+          "org.mybatis.jpetstore.domain.Cart",
+          "org.mybatis.jpetstore.domain.CartItem",
+          "org.mybatis.jpetstore.domain.LineItem",
+          "org.mybatis.jpetstore.domain.Sequence",
+          "org.mybatis.jpetstore.mapper.LineItemMapper",
+          "org.mybatis.jpetstore.mapper.OrderMapper",
+          "org.mybatis.jpetstore.mapper.SequenceMapper"
+        ]
+      },
+      {
+        "name": "storefront-bff",
+        "description": "Provides the web-facing storefront and session orchestration, coordinating calls to account, catalog, and shopping services for the JSP/action-based UI.",
+        "classes": [
+          "org.mybatis.jpetstore.web.actions.AbstractActionBean",
+          "org.mybatis.jpetstore.web.actions.AccountActionBean",
+          "org.mybatis.jpetstore.web.actions.CartActionBean",
+          "org.mybatis.jpetstore.web.actions.OrderActionBean"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 2,
+      "prompt_tokens": 17266,
+      "completion_tokens": 3434,
+      "seconds": 20.305710249987897
+    },
+    "verifier": {
+      "decisions": 64
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 80.95238095238095,
+    "mojofm_unique_only": 85.0,
+    "c2c_50": 75.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.7916666666666666,
+    "assignment_macro_f1": 0.8245098039215685,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 66.66666666666667,
+    "mojofm_unique_only": 65.0,
+    "c2c_50": 50.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.6666666666666666,
+    "assignment_macro_f1": 0.6763715587244999,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}

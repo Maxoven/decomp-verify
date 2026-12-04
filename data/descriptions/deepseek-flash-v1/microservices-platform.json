@@ -1,0 +1,615 @@
+{
+  "com.central.constant.CommonConstant": {
+    "class": "CommonConstant is an interface that defines global public constant values, including project version, token header names, status flags, menu type values, delete flag, admin user name, common date/time formats, default password, tenant id parameter, trace id headers, and path separator.",
+    "methods": {}
+  },
+  "com.central.controller.AuditLogController": {
+    "class": "AuditLogController exposes a GET endpoint at /api-log/auditLog that queries SysLogger records through a SysLoggerMapper and returns them in a PageResult as maps. It also converts an individual SysLogger entity into a map with selected fields.",
+    "methods": {
+      "convertToMap(SysLogger): Map<String, Object>": "Creates a HashMap and puts the SysLogger's id, applicationName, className, methodName, userId, userName, clientId, operation, and timestamp values into it, then returns the map.",
+      "getPage(String, Integer, Integer): PageResult<Map<String, Object>>": "Builds a LambdaQueryWrapper from queryStr, either as a field:value filter or a full-text search on operation, userName, and className, orders by timestamp descending, selects a page using page and limit, converts each SysLogger record with convertToMap, and returns a PageResult containing the mapped data, code 0, and the total count."
+    }
+  },
+  "com.central.controller.ClientController": {
+    "class": "Handles HTTP requests under /api-uaa/clients and holds an IClientService used to list, get, delete, and save clients.",
+    "methods": {
+      "allClient(): Result<List<Client>>": "Calls clientService.listClient with a new empty map and false, then returns Result.succeed with the page data.",
+      "delete(Long): Result<String>": "Calls clientService.delClient with the id and returns Result.succeed(\"删除成功\").",
+      "get(Long): Client": "Calls clientService.getById with the id and returns the resulting Client.",
+      "list(Map<String, Object>): PageResult<Client>": "Calls clientService.listClient with the request parameter map and true, returning the resulting PageResult<Client>.",
+      "saveOrUpdate(Client): Result<String>": "Calls clientService.saveClient with the received Client and returns Result.succeed(\"操作成功\")."
+    }
+  },
+  "com.central.controller.FileController": {
+    "class": "FileController handles file-management HTTP requests under /api-file for uploading a file, deleting a file by ID, and listing files. It holds a fileService field and delegates these operations to it.",
+    "methods": {
+      "delete(String): Result": "Calls fileService.delete(id) with the given ID and returns a successful Result (\"操作成功\") if no exception occurs, otherwise a failed Result (\"操作失败\").",
+      "findFiles(Map<String, Object>): PageResult<FileInfo>": "Takes the request parameter map and returns fileService.findList(params) as a PageResult of FileInfo.",
+      "upload(MultipartFile): FileInfo": "Takes the multipart file request parameter named file and returns fileService.upload(file) as FileInfo, allowing an Exception to be thrown."
+    }
+  },
+  "com.central.controller.IndexController": {
+    "class": "This class is a REST controller mapped at /api-search/admin that handles index management requests and delegates the actual work to an IIndexService. It also reads a configurable index-show value (defaulting to \"*\") from the property zlt.elasticsearch.index.show.",
+    "methods": {
+      "createIndex(IndexDto): Result": "Fills in numberOfShards with 1 and numberOfReplicas with 0 when the incoming IndexDto leaves them null, then calls indexService.create(indexDto) and returns a success Result (\"操作成功\") or a failure Result (\"操作失败\") based on the boolean result.",
+      "deleteIndex(String): Result": "Takes the indexName request parameter, calls indexService.delete(indexName), and returns a success Result (\"操作成功\") or a failure Result (\"操作失败\") depending on the returned boolean.",
+      "list(String): PageResult<Map<String, String>>": "Takes an optional queryStr request parameter and returns the PageResult of index name-to-string maps produced by calling indexService.list(queryStr, indexShow), passing along the configured index-show value.",
+      "showIndex(String): Result<Map<String, Object>>": "Takes the indexName request parameter, calls indexService.show(indexName) to get a map of index details, and returns it wrapped in a successful Result."
+    }
+  },
+  "com.central.controller.LogAggregationController": {
+    "class": "Handles GET requests at /api-log/requestStat and returns a map of access statistics. It holds an IAggregationService instance, logs each statistics query, and falls back to default statistics data if the query throws an exception.",
+    "methods": {
+      "requestStatAgg(): Map<String, Object>": "Logs the statistics query, calls aggregationService.requestStatAgg with the fixed values \"point-log-*\" and \"request-statistics\", and on exception logs a warning and returns aggregationService.getDefaultStatData()."
+    }
+  },
+  "com.central.controller.OAuthController": {
+    "class": "Handles OAuth token login and logout requests under /api-uaa; it validates captcha, user password and enabled status, creates access and refresh tokens, caches the access token in Redis for two hours, and deletes cached tokens on logout.",
+    "methods": {
+      "login(String, String, String, String, String, HttpServletRequest): Map<String, Object>": "Reads username, password, optional validCode and deviceId, checks captcha from Redis when both are present, deletes the captcha after success, finds the user by username, verifies the password with passwordEncoder.matches, rejects disabled users, generates access and refresh tokens, builds token data with Bearer type and 7200-second expiry, stores token:<accessToken> to the user ID in Redis for 2 hours, and returns a result map with resp_code, resp_msg and datas or an error message.",
+      "logout(String): Result<String>": "If the Authorization header is nonblank, removes the 'Bearer ' or 'bearer ' prefix, deletes token:<token> from Redis, and returns Result.succeed(\"登出成功\")."
+    }
+  },
+  "com.central.controller.SearchAggregationController": {
+    "class": "Handles HTTP GET requests under the /api-search path for search aggregation queries, including an endpoint that reads an index name and routing value from the URL and returns the result of an aggregation lookup.",
+    "methods": {
+      "requestStatAgg(String, String): Map<String, Object>": "Reads the indexName and routing values from the request path, calls aggregationService.requestStatAgg(indexName, routing), and returns the resulting map; it declares that an IOException may be thrown."
+    }
+  },
+  "com.central.controller.SearchController": {
+    "class": "SearchController handles search HTTP requests under /api-search and delegates document searches by index name to an ISearchService. It holds an autowired ISearchService field named searchService.",
+    "methods": {
+      "strQuery(String, SearchDto): PageResult<JsonNode>": "Handles POST /search/{indexName}, replacing a null searchDto with a new SearchDto, then returns searchService.strQuery(indexName, searchDto).",
+      "strQueryGet(String, SearchDto): PageResult<JsonNode>": "Handles GET /search/{indexName}, replacing a null searchDto with a new SearchDto, then returns searchService.strQuery(indexName, searchDto)."
+    }
+  },
+  "com.central.controller.SlowQueryLogController": {
+    "class": "Handles GET requests to the /api-log/slowQueryLog path, logging the supplied query string, page number and limit, and returning a PageResult describing slow SQL log entries.",
+    "methods": {
+      "getPage(String, Integer, Integer): PageResult<Map<String, Object>>": "Logs queryStr, page and limit, then returns an empty PageResult built with an empty data list, code 0 and count 0, without reading or querying any log data."
+    }
+  },
+  "com.central.controller.SysLogController": {
+    "class": "Query the sys-log-* Elasticsearch index through an optional RestHighLevelClient; if the client is not configured, it logs a warning and returns an empty PageResult with code 0 and count 0. Both query methods return PageResult<Map<String, Object>> containing log entries, where each entry's map comes from the Elasticsearch hit source plus the hit id under the key 'id'.",
+    "methods": {
+      "concat(Text[]): String": "Concatenates the given Elasticsearch highlight Text fragments into a single string and returns it, with no separator between fragments.",
+      "sysLog(String, String, String, Boolean, Integer, Integer): PageResult<Map<String, Object>>": "Searches the sys-log-* index: uses queryStringQuery(queryStr) if queryStr is not empty, otherwise matchAllQuery; sets from=(page-1)*limit and size=limit; sorts by sortCol using ASC if sortOrder is 'ASC' (case-insensitive), otherwise DESC; if isHighlighter is TRUE, adds a highlighter on field '*' with preTags '<mark>' and postTags '</mark>'; executes the search, takes total hits as count, and for each hit builds a source map, puts the hit id under 'id', and replaces highlighted (non-.keyword) fields with the concatenated fragments; on IOException logs the error and returns an empty result, and if esClient is null returns an empty result as well.",
+      "traceLog(String, String, Integer, Integer): PageResult<Map<String, Object>>": "Searches the sys-log-* index for a single trace: uses traceId if non-empty, otherwise when queryStr is non-empty, strips a leading 'traceId:' prefix (8 chars) or uses queryStr as is; if no trace id results, returns an empty result; otherwise builds a bool query with a term match on 'traceId', sorts by timestamp ASC, sets from=0 and size=limit, executes the search, takes total hits as count, and returns each hit's source map with the hit id added as 'id'; if esClient is null or an IOException occurs, logs it and returns an empty result."
+    }
+  },
+  "com.central.controller.SysMenuController": {
+    "class": "Handles menu management requests under /api-user/menus: deletes menus, lists all and top-level menus, retrieves menus for roles, assigns menus to roles, saves or updates menus, and builds parent/submenu trees.",
+    "methods": {
+      "delete(Long): Result": "Calls removeById(id) and returns success '操作成功'; on exception it logs 'memu-delete-error' and returns failure '操作失败'.",
+      "findAlls(): PageResult<SysMenu>": "Calls findAll, then returns a PageResult with that list, code 0, and count equal to the list size.",
+      "findMenuByRoles(String): List<SysMenu>": "If roleCodes is non-empty, converts it to a HashSet<String>, calls findByRoleCodes(roleSet, CommonConstant.PERMISSION), and returns the resulting menus; otherwise returns null.",
+      "findMenusByRoleId(Long): List<Map<String, Object>>": "Builds a checked tree-node list for a role: gets role menus and all menus, indexes role menus by id, and returns maps with id, name, pId, open=true, and checked=true when the menu is in the role's set.",
+      "findOnes(): PageResult<SysMenu>": "Calls findOnes, then returns a PageResult with that list, code 0, and count equal to the list size.",
+      "saveOrUpdate(SysMenu): Result": "If menu.id is null, sets creatorId from the current login user when available, then saves or updates the menu, returning success or logging and returning failure on exception.",
+      "setMenuToRole(SysMenu): Result": "Calls setMenuToRole with the request body's roleId and menuIds and returns a success result.",
+      "treeBuilder(List<SysMenu>): List<SysMenu>": "Builds a menu tree with two loops: adds menus whose parentId equals -1L to the top-level list, and for every menu whose parentId equals each menu's id, initializes subMenus when null and adds that menu as a submenu; returns the top-level list."
+    }
+  },
+  "com.central.controller.SysRoleController": {
+    "class": "Handles role-related HTTP requests under the /api-user path: querying roles (paged and all), adding or updating a role, and deleting a role. It delegates these operations to sysRoleService, wraps some results in Result, and logs delete errors.",
+    "methods": {
+      "deleteRole(Long): Result": "Handles DELETE /roles/{id}; if the id is 1L it returns Result.failed(\"管理员不可以删除\"), otherwise it calls sysRoleService.deleteRole(id) and returns Result.succeed(\"操作成功\"), or logs \"role-deleteRole-error\" and returns Result.failed(\"操作失败\") on exception.",
+      "findAll(): Result<List<SysRole>>": "Handles GET /allRoles, calls sysRoleService.findAll() to get a List<SysRole>, and returns it wrapped with Result.succeed.",
+      "findRoles(Map<String, Object>): PageResult<SysRole>": "Handles GET /roles with request parameters, passing the Map<String, Object> to sysRoleService.findRoles(params) and returning its PageResult<SysRole>.",
+      "saveOrUpdate(SysRole): Result": "Handles POST /roles/saveOrUpdate, records an audit log using the role name, and returns sysRoleService.saveOrUpdateRole(sysRole)."
+    }
+  },
+  "com.central.controller.SysUserController": {
+    "class": "Handles user-management requests under /api-user: looking up users by username, mobile, OpenId or id, updating them, assigning roles, resetting passwords, deleting, full-text searching, importing/exporting Excel, and serving current-user info and menu trees derived from an Authorization token looked up in Redis.",
+    "methods": {
+      "buildMenuTree(List<SysMenu>): List<Map<String, Object>>": "Groups the given menus by parentId, converts each top-level menu (parentId -1 or null) and its children into maps with a \"subMenus\" list, and returns getDefaultMenus() when the input is null/empty or the result is empty.",
+      "checkAdmin(long): boolean": "Returns true when the id equals 1L, otherwise false.",
+      "convertMenu(SysMenu): Map<String, Object>": "Builds a map with \"name\", \"icon\" (from the menu's css), \"url\" and \"path\" taken from the given menu.",
+      "currentMenus(String): List<Map<String, Object>>": "Strips the token from the Authorization header, looks up the userId in Redis, loads menus of type 1 for that user via sysMenuService and returns them as a menu tree, or the default menus if no user is resolved.",
+      "currentUser(String): Result<?>": "Resolves the user from the Authorization token, calls setUserPermission, and returns a Result containing id, username, nickname, mobile, headImgUrl (defaulting to \"assets/images/head.png\" when blank), enabled, type, the permissions set and the role codes; returns a failure Result if the user is null.",
+      "delete(Long): Result": "Returns a failure Result with \"超级管理员不给予修改\" when the id is 1, otherwise calls appUserService.delUser(id) and returns a success Result with \"删除成功\".",
+      "exportUser(Map<String, Object>, HttpServletResponse): void": "Fetches all users matching the given params via appUserService.findAllUsers and writes them as a \"用户\" sheet to user.xlsx in the response via ExcelUtil.exportExcel.",
+      "findByMobile(String): SysUser": "Returns appUserService.findByMobile(mobile).",
+      "findByOpenId(String): SysUser": "Returns appUserService.findByOpenId(openId).",
+      "findByUsername(String): SysUser": "Returns appUserService.findByUsername(username).",
+      "findRolesByUserId(Long): List<SysRole>": "Returns appUserService.findRolesByUserId(id).",
+      "findUserById(Long): SysUser": "Returns appUserService.getById(id).",
+      "findUsers(Map<String, Object>): PageResult<SysUser>": "Returns appUserService.findUsers(params) as a page of users.",
+      "getDefaultMenus(): List<Map<String, Object>>": "Returns a hardcoded menu list containing a \"系统管理\" entry with the submenus \"用户管理\" (#!user, system/user.html) and \"角色管理\" (#!role, system/role.html).",
+      "getUserFromToken(String): SysUser": "Returns null for a blank header; otherwise removes a \"Bearer \" prefix, reads the value of Redis key \"token:\"+token, and returns appUserService.getById of that value parsed as a Long, or null if the value is blank.",
+      "importExcel(MultipartFile): Result<?>": "Reads the non-empty uploaded file into SysUserExcel rows, copies each into a SysUser with the default password and type BACKEND, saves them with saveBatch, and returns a Result stating the number of rows imported.",
+      "saveOrUpdate(SysUser): Result": "Returns appUserService.saveOrUpdateUser(sysUser).",
+      "search(SearchDto): PageResult<JsonNode>": "Sets the search DTO's highlighter to true and sort column to createTime, then queries the \"sys_user\" index through searchService.strQuery with an isDel=false filter, returning an empty page (code 0, count 0) on exception.",
+      "selectByUsername(String): SysUser": "Returns appUserService.selectByUsername(username).",
+      "setRoleToUser(Long, Set<Long>): void": "Calls appUserService.setRoleToUser(id, roleIds).",
+      "updateEnabled(Map<String, Object>): Result": "Reads the \"id\" from the params, returns a failure Result with \"超级管理员不给予修改\" if it is the admin id 1, otherwise returns appUserService.updateEnabled(params).",
+      "updateSysUser(SysUser): void": "Calls appUserService.updateById(sysUser)."
+    }
+  },
+  "com.central.controller.TokensController": {
+    "class": "This class handles HTTP GET requests under the path /api-uaa/tokens for token management; it holds an injected ITokensService and passes requests through to it, returning TokenVo results wrapped in a PageResult.",
+    "methods": {
+      "list(Map<String, Object>, String): PageResult<TokenVo>": "Handles a GET request on the tokens path, taking all request parameters as a map plus an optional tenantId, and returns the page of TokenVo results produced by calling tokensService.listTokens(params, tenantId)."
+    }
+  },
+  "com.central.controller.ValidateCodeController": {
+    "class": "ValidateCodeController handles GET requests to /api-uaa/validata/code/{deviceId}: it generates a 4-character code, stores it in Redis under the key \"captcha:\" + deviceId for 5 minutes, creates a PNG image of the code, and writes that image to the HTTP response. It holds a StringRedisTemplate and uses the constant CODE_PREFIX = \"captcha:\".",
+    "methods": {
+      "captcha(String, HttpServletResponse): void": "Generates a 4-character code, saves it in Redis for 5 minutes under \"captcha:\" + deviceId, creates the image, sets the response content type to image/png and Cache-Control to no-cache, writes the PNG with ImageIO to the response output stream, and closes the stream.",
+      "createImage(String): BufferedImage": "Creates a 100 by 36 RGB image with a white background and light gray border, draws 5 random light gray lines, draws each character of the code in bold Arial size 24 using a random color with each channel below 150, disposes the graphics context, and returns the image.",
+      "generateCode(int): String": "Builds and returns a string of the requested length by randomly selecting characters from \"ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789\"."
+    }
+  },
+  "com.central.entity.Client": {
+    "class": "Represents an OAuth2 client entity mapped to the oauth_client_details table, extending SuperEntity and carrying fields such as client ID, client name, resource IDs, secret, scope, authorized grant types, redirect URI, authorities, access and refresh token validity seconds, additional information, auto-approve flag, token format, and creator ID, with several fields initialized to default values.",
+    "methods": {}
+  },
+  "com.central.entity.FileInfo": {
+    "class": "Represents file information stored in the database table file_info, extending MyBatis-Plus Model<FileInfo> and holding fields for id, original file name, whether it is an image, uploaded content type, file size, a path redundancy field, an OSS access URL, a source/FileType value, and create/update timestamps that are auto-filled on insert and update. It uses Lombok @Data to generate accessors and @EqualsAndHashCode(callSuper = false) for equality and hash code, with a serialVersionUID of -1438078028040922174L.",
+    "methods": {}
+  },
+  "com.central.entity.SuperEntity": {
+    "class": "SuperEntity is a generic base entity class that extends MyBatis-Plus Model, holding three fields: a Long primary key id annotated with @TableId, a createTime Date annotated with @TableField(fill = FieldFill.INSERT), and an updateTime Date annotated with @TableField(fill = FieldFill.INSERT_UPDATE). It uses Lombok @Getter and @Setter to generate accessors for these fields, and it implements Serializable through Model.",
+    "methods": {}
+  },
+  "com.central.entity.SysLogger": {
+    "class": "SysLogger is a serializable audit log entity mapped to the sys_logger table. It holds an auto-generated id plus application name, class name, method name, user id, user name, client id, operation information, and a timestamp string.",
+    "methods": {}
+  },
+  "com.central.entity.SysMenu": {
+    "class": "SysMenu represents a menu record mapped to the sys_menu table, holding fields such as parentId, name, css, url, path, sort, type, hidden, pathMethod, and creatorId. It also holds non-persistent subMenus, roleId, and menuIds values marked with @TableField(exist = false), and it extends SuperEntity<SysMenu> with Lombok @Data and @EqualsAndHashCode(callSuper = false).",
+    "methods": {}
+  },
+  "com.central.entity.SysRole": {
+    "class": "SysRole is a role entity mapped to the sys_role table. It holds a role code, name, a data-scope value of type DataScope, a creator ID, and a userId field that is marked as not existing in the table.",
+    "methods": {}
+  },
+  "com.central.entity.SysRoleMenu": {
+    "class": "This class represents a role-to-menu association and holds two fields: roleId (the role's identifier) and menuId (the menu's identifier). It is mapped to the sys_role_menu table, extends MyBatis-Plus Model<SysRoleMenu>, and uses Lombok to generate getters, setters, a no-argument constructor, an all-arguments constructor, and an equals/hashCode implementation that does not call the superclass.",
+    "methods": {}
+  },
+  "com.central.entity.SysRoleUser": {
+    "class": "SysRoleUser is a persistent entity mapped to the sys_role_user table that represents a role-user association. It holds a userId and a roleId, identifying which user is linked to which role, and extends MyBatis-Plus Model for active-record behavior.",
+    "methods": {}
+  },
+  "com.central.entity.SysUser": {
+    "class": "Represents a user record mapped to the sys_user table, extending SuperEntity<SysUser> and holding login credentials (username, password), profile details (nickname, head image URL, mobile, sex, enabled flag, type, openId), an audit creatorId, and a logical-delete flag isDel marked with @TableLogic. It also carries non-persistent fields (@TableField(exist = false)): a list of SysRole objects, a roleId, oldPassword, newPassword, and a set of permission strings; Lombok @Data generates getters/setters, equals, hashCode and toString, with equals/hashCode not calling the superclass.",
+    "methods": {}
+  },
+  "com.central.enums.CodeEnum": {
+    "class": "CodeEnum is an enum of status codes with two constants, SUCCESS and ERROR, each holding an Integer code value set by its constructor.",
+    "methods": {
+      "getCode(): Integer": "Returns the Integer code value stored for the enum constant."
+    }
+  },
+  "com.central.enums.DataScope": {
+    "class": "DataScope is an enum implementing ZltEnum that represents data-permission scopes, with two constants: ALL (id 0, content '全部权限') and CREATOR (id 1, content '创建者权限'). Each constant stores an Integer id and String content set by its constructor, and Lombok's @Getter provides accessors for those fields.",
+    "methods": {}
+  },
+  "com.central.enums.UserType": {
+    "class": "UserType is an enumeration of user types with two constants: APP, documented as a front-end app user, and BACKEND, documented as a back-end management user. It declares no fields, constructors or methods, so it only holds the two named constants.",
+    "methods": {}
+  },
+  "com.central.enums.ZltEnum": {
+    "class": "ZltEnum is an interface for enums that defines methods to expose an integer id and string content.",
+    "methods": {
+      "getContent(): String": "Returns the content as a String.",
+      "getId(): Integer": "Returns the id as an Integer."
+    }
+  },
+  "com.central.lock.KeyedLock": {
+    "class": "KeyedLock is an interface for acquiring and releasing locks identified by String keys, returning ZLock objects. It provides default variants that delegate to methods taking lease time, time unit, and fairness settings.",
+    "methods": {
+      "lock(String): ZLock": "Calls lock(key, -1, null, false), waiting until the lock is acquired with no lease expiry and without fairness.",
+      "lock(String, boolean): ZLock": "Calls lock(key, -1, null, isFair), waiting until the lock is acquired with no lease expiry and using the given fairness setting.",
+      "lock(String, long, TimeUnit): ZLock": "Calls lock(key, leaseTime, unit, false), waiting until the lock is acquired with the given lease time and without fairness.",
+      "lock(String, long, TimeUnit, boolean): ZLock": "Acquires the lock for the given key, waiting until successful, using the lease time, time unit, and fairness flag; a leaseTime of -1 keeps the lock until explicit unlock.",
+      "tryLock(String, long, TimeUnit): ZLock": "Calls tryLock(key, waitTime, -1, unit, false), waiting at most waitTime, with no lease expiry, without fairness, and returning null if acquisition fails.",
+      "tryLock(String, long, TimeUnit, boolean): ZLock": "Calls tryLock(key, waitTime, -1, unit, isFair), waiting at most waitTime, with no lease expiry, using the given fairness setting, and returning null if acquisition fails.",
+      "tryLock(String, long, long, TimeUnit): ZLock": "Calls tryLock(key, waitTime, leaseTime, unit, false), waiting at most waitTime and using the lease time without fairness.",
+      "tryLock(String, long, long, TimeUnit, boolean): ZLock": "Attempts to acquire the lock for the given key, waiting at most waitTime, using the lease time and fairness flag, and returns null if the lock cannot be acquired.",
+      "unlock(Object): void": "Releases the lock represented by the given lock object.",
+      "unlock(ZLock): void": "If the given ZLock is not null, calls unlock with zLock.getLock()."
+    }
+  },
+  "com.central.lock.ReentrantKeyedLock": {
+    "class": "A keyed local lock implementation that keeps a ConcurrentHashMap of key strings to ReentrantLock objects, hands out ZLock instances wrapping a key/lock pair, and optionally releases locks automatically after a lease time. It also removes a lock from the map when no thread holds it anymore.",
+    "methods": {
+      "getKey(): String": "Returns the key string stored in the LockWrapper.",
+      "getLock(): ReentrantLock": "Returns the ReentrantLock stored in the LockWrapper.",
+      "lock(String, long, TimeUnit, boolean): ZLock": "Looks up or creates (with the given fairness) the ReentrantLock for the key, acquires it, optionally schedules an automatic unlock if leaseTime > 0 and unit is non-null, and returns a new ZLock wrapping a LockWrapper for that key and lock.",
+      "scheduleUnlock(ReentrantLock, long, TimeUnit): void": "Starts a daemon thread that sleeps for the lease time converted to milliseconds and, if the lock is still held by that thread, unlocks it and logs automatic expiry.",
+      "tryLock(String, long, long, TimeUnit, boolean): ZLock": "Looks up or creates the ReentrantLock for the key, tries to acquire it with a wait time if waitTime > 0 and unit is non-null (otherwise tries immediately), and on success optionally schedules an unlock and returns a ZLock, or returns null on failure.",
+      "unlock(Object): void": "If the argument is a LockWrapper whose lock is held by the current thread, unlocks it and, when the lock is no longer locked, removes that key-to-lock entry from the map."
+    }
+  },
+  "com.central.lock.ZLock": {
+    "class": "ZLock holds a lock object and a KeyedLock locker, and provides access to the lock object through a getter. It implements AutoCloseable so its close method can release the lock.",
+    "methods": {
+      "close(): void": "Calls locker.unlock(lock) to unlock the held lock object."
+    }
+  },
+  "com.central.log.annotation.AuditLog": {
+    "class": "Defines an annotation named AuditLog that can be applied to methods and types and is retained at runtime and included in generated documentation; it is used to mark code that should have an audit log recorded. It declares a single required element, operation, which holds a description of the action and may contain a SpEL expression such as \"'新增用户:' + #sysUser.username\".",
+    "methods": {}
+  },
+  "com.central.mapper.ClientMapper": {
+    "class": "ClientMapper is a mapped interface for Client data that extends SuperMapper<Client>.",
+    "methods": {
+      "findList(Page<Client>, Map<String, Object>): List<Client>": "Declares a query that takes a Client page and a parameter map named \"params\" and returns a list of Client objects."
+    }
+  },
+  "com.central.mapper.FileMapper": {
+    "class": "FileMapper is a @Mapper interface for file information that extends SuperMapper<FileInfo>.",
+    "methods": {
+      "findList(Page<FileInfo>, Map<String, Object>): List<FileInfo>": "Declares a query that takes a Page<FileInfo> and a Map<String, Object> parameter named \"f\", and returns a List<FileInfo>."
+    }
+  },
+  "com.central.mapper.SuperMapper": {
+    "class": "SuperMapper is a generic parent mapper interface that extends MyBatis-Plus's BaseMapper<T>, inheriting its data access operations for entity type T. It declares no methods of its own; the body only contains a comment noting that common methods could be added here.",
+    "methods": {}
+  },
+  "com.central.mapper.SysLoggerMapper": {
+    "class": "This interface is annotated with @Mapper and extends BaseMapper<SysLogger>, tying it to the SysLogger audit-log entity so that the inherited base operations apply to SysLogger records. It declares no methods of its own and adds no data or behaviour beyond what BaseMapper provides.",
+    "methods": {}
+  },
+  "com.central.mapper.SysMenuMapper": {
+    "class": "It is a MyBatis mapper interface for the SysMenu entity that extends SuperMapper<SysMenu>, providing database access for menu records.",
+    "methods": {
+      "findByUserId(Long, Integer): List<SysMenu>": "Takes a user ID annotated as \"userId\" and an integer annotated as \"type\", and returns a list of SysMenu records; the SQL itself is not shown in the source."
+    }
+  },
+  "com.central.mapper.SysRoleMapper": {
+    "class": "SysRoleMapper is an annotated MyBatis mapper interface for the SysRole entity, and it extends SuperMapper<SysRole>. It declares methods that return lists of SysRole objects.",
+    "methods": {
+      "findAll(): List<SysRole>": "Returns a List of all SysRole objects, taking no parameters.",
+      "findList(Page<SysRole>, Map<String, Object>): List<SysRole>": "Returns a List of SysRole objects using the given Page<SysRole> and a Map<String, Object> of parameters named \"r\"."
+    }
+  },
+  "com.central.mapper.SysRoleMenuMapper": {
+    "class": "SysRoleMenuMapper is a mapper interface for role-menu associations that extends SuperMapper<SysRoleMenu>; its save method inserts a role_id and menu_id row into sys_role_menu, and it also declares methods to delete associations and find menus by role IDs or role codes.",
+    "methods": {
+      "delete(Long, Long): int": "Takes a role ID and menu ID and returns an int, declaring deletion of the corresponding role-menu association.",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>": "Takes a set of role codes and an Integer type and returns a list of SysMenu objects.",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>": "Takes a set of role IDs and an Integer type and returns a list of SysMenu objects.",
+      "save(Long, Long): int": "Inserts a row into sys_role_menu using the given role ID and menu ID and returns an int."
+    }
+  },
+  "com.central.mapper.SysUserMapper": {
+    "class": "SysUserMapper is a Mapper interface for the user table that extends SuperMapper<SysUser> and declares a paginated user-list query.",
+    "methods": {
+      "findList(Page<SysUser>, Map<String, Object>): List<SysUser>": "Takes a Page<SysUser> and a Map of parameters bound as \"u\", and returns a List<SysUser> for a paginated user query."
+    }
+  },
+  "com.central.mapper.SysUserRoleMapper": {
+    "class": "SysUserRoleMapper is an interface that extends SuperMapper<SysRoleUser> and defines operations for reading roles linked to users and for inserting or deleting rows in the sys_role_user user-role relation table.",
+    "methods": {
+      "deleteUserRole(Long, Long): int": "Deletes the user-role relation for the given userId and roleId and returns an int result.",
+      "findRolesByUserId(Long): List<SysRole>": "Returns the roles associated with the given userId.",
+      "findRolesByUserIds(List<Long>): List<SysRole>": "Runs a select that joins sys_role_user to sys_role on role_id and returns matching roles, including user_id, for the given userIds.",
+      "saveUserRoles(Long, Long): int": "Inserts a row into sys_role_user with the given userId and roleId and returns an int result."
+    }
+  },
+  "com.central.model.PageResult": {
+    "class": "PageResult<T> is a serializable paginated-result holder that stores a total count (Long count), a status code as an int (0 for success, 1 for failure), and the current page's result items in a List<T> named data. It uses Lombok annotations to generate getters, setters, a builder, and no-argument and all-argument constructors, and declares a fixed serialVersionUID.",
+    "methods": {}
+  },
+  "com.central.model.Result": {
+    "class": "A generic serializable result holder containing datas, resp_code, and resp_msg fields. It provides static factory methods that create Result instances with either success or error codes and messages.",
+    "methods": {
+      "failed(String): Result<T>": "Creates a Result with null datas, the error code from CodeEnum.ERROR, and the given message.",
+      "failed(T, String): Result<T>": "Creates a Result with the given model as datas, the error code from CodeEnum.ERROR, and the given message.",
+      "of(T, Integer, String): Result<T>": "Creates a new Result with the given datas, code, and message.",
+      "succeed(String): Result<T>": "Creates a Result with null datas, the success code from CodeEnum.SUCCESS, and the given message.",
+      "succeed(T): Result<T>": "Creates a Result with the given model as datas, the success code from CodeEnum.SUCCESS, and an empty message.",
+      "succeed(T, String): Result<T>": "Creates a Result with the given model as datas, the success code from CodeEnum.SUCCESS, and the given message."
+    }
+  },
+  "com.central.model.SysUserExcel": {
+    "class": "SysUserExcel is a serializable data holder for exporting user information to Excel. It stores a user name, nickname, mobile number, sex, creation time, and modification time, with Excel annotations defining column names, sizes, value replacement for sex, and date formatting.",
+    "methods": {}
+  },
+  "com.central.model.dto.IndexDto": {
+    "class": "IndexDto is a serializable data holder for Elasticsearch index details; it stores the index name, shard count, replica count, index type, and mapping source as fields.",
+    "methods": {}
+  },
+  "com.central.model.dto.LogicDelDto": {
+    "class": "LogicDelDto is a data holder for a logical-delete condition used when filtering out logically deleted records during ES searches; it holds two String fields: logicDelField (the name of the logical-delete field) and logicNotDelValue (the value of that field indicating a record is not deleted), with getters, setters, and no-arg/all-arg constructors provided via Lombok annotations.",
+    "methods": {}
+  },
+  "com.central.model.dto.SearchDto": {
+    "class": "SearchDto is a serializable data holder for search parameters that carries a search keyword (queryStr), pagination settings (page defaulting to 1 and limit defaulting to 10), a sort column (sortCol) and sort order (sortOrder defaulting to \"DESC\"), a highlight flag (isHighlighter defaulting to false), and an Elasticsearch routing value (routing). It uses Lombok @Data to generate getters, setters, and other boilerplate, and @EqualsAndHashCode(callSuper = false) so equality is computed without including superclass state.",
+    "methods": {}
+  },
+  "com.central.model.vo.AggItemVo": {
+    "class": "AggItemVo is a serializable data holder representing an aggregation statistics item, storing a String name and a Long value; it uses Lombok's @Data to generate getters, setters, and other boilerplate and declares a serialVersionUID of 1L.",
+    "methods": {}
+  },
+  "com.central.model.vo.TokenVo": {
+    "class": "TokenVo is a serializable view object that holds token-related data: the token value, its expiration date, the username, the client application identifier, the grant type, and the account type. It exposes these six fields only through Lombok-generated getters and setters, declared with @Getter and @Setter, and defines serialVersionUID as 1L.",
+    "methods": {}
+  },
+  "com.central.security.LoginAppUser": {
+    "class": "LoginAppUser extends Spring Security's User and implements OAuth2AuthenticatedPrincipal; it holds an id, a mobile number, a collection of permissions, and a map of attributes, and provides constructors that set these values along with Spring Security user flags and authorities.",
+    "methods": {
+      "getAttributes(): Map<String, Object>": "Returns the class's attributes map.",
+      "getName(): String": "Returns the username by calling getUsername()."
+    }
+  },
+  "com.central.security.LoginUserContextHolder": {
+    "class": "LoginUserContextHolder stores a LoginAppUser in a static TransmittableThreadLocal named CONTEXT and provides static methods to set, get, and remove that stored user.",
+    "methods": {
+      "clear(): void": "Removes the LoginAppUser from the CONTEXT thread-local storage.",
+      "getUser(): LoginAppUser": "Returns the LoginAppUser currently stored in CONTEXT.",
+      "setUser(LoginAppUser): void": "Stores the given LoginAppUser in CONTEXT."
+    }
+  },
+  "com.central.service.IAggregationService": {
+    "class": "IAggregationService is an interface for aggregation statistics services that declares queries for visit-statistics aggregation data and for default statistics data used when ES is unavailable.",
+    "methods": {
+      "getDefaultStatData(): Map<String, Object>": "Returns a map containing default statistics data for use when ES is not available.",
+      "requestStatAgg(String, String): Map<String, Object>": "Performs a visit-statistics aggregation query using the given index name and ES routing, returns the statistics data as a map, and declares that an IOException may be thrown."
+    }
+  },
+  "com.central.service.IClientService": {
+    "class": "IClientService is an interface for application/client management, extending ISuperService<Client>. It declares operations to save or update clients, list clients with query parameters and optional pagination, delete a client by id, and load a client by clientId.",
+    "methods": {
+      "delClient(long): void": "Deletes the client identified by the given long id.",
+      "listClient(Map<String, Object>, boolean): PageResult<Client>": "Returns a PageResult<Client> by querying clients using the given parameter map and whether pagination is requested.",
+      "loadClientByClientId(String): Client": "Loads and returns the Client matching the given clientId string.",
+      "saveClient(Client): void": "Saves or updates the given Client and may throw an Exception."
+    }
+  },
+  "com.central.service.IFileService": {
+    "class": "Defines operations on file information: uploading a multipart file, retrieving a paged list from parameters, deleting by id, and writing by id to an output stream. It extends ISuperService<FileInfo>.",
+    "methods": {
+      "delete(String): void": "Deletes the file identified by the given id.",
+      "findList(Map<String, Object>): PageResult<FileInfo>": "Returns a PageResult of FileInfo using the given parameter map.",
+      "out(String, OutputStream): void": "Writes the file identified by the given id to the provided OutputStream.",
+      "upload(MultipartFile): FileInfo": "Uploads the given MultipartFile and returns a FileInfo."
+    }
+  },
+  "com.central.service.IIndexService": {
+    "class": "An interface for managing Elasticsearch indexes that declares operations to create an index, delete an index, list indexes matching a query and index pattern, and show details of a single index, with each method able to throw IOException.",
+    "methods": {
+      "create(IndexDto): boolean": "Creates an index from the given IndexDto and returns whether the creation succeeded, throwing IOException on error.",
+      "delete(String): boolean": "Deletes the index with the given name and returns whether the deletion succeeded, throwing IOException on error.",
+      "list(String, String): PageResult<Map<String, String>>": "Returns a page of index information as maps of string values, filtered by the given query string and limited to the given index pattern, throwing IOException on error.",
+      "show(String): Map<String, Object>": "Returns the details of the index with the given name as a map of object values, throwing IOException on error."
+    }
+  },
+  "com.central.service.ISearchService": {
+    "class": "Declares a search service contract for running string-based queries against a named index and returning paginated results as JSON nodes; both methods may throw IOException.",
+    "methods": {
+      "strQuery(String, SearchDto): PageResult<JsonNode>": "Performs a string query on the index named by indexName using the given SearchDto search parameters and returns a paged result of JsonNode items, throwing IOException on failure.",
+      "strQuery(String, SearchDto, LogicDelDto): PageResult<JsonNode>": "Performs the same string query on the named index using the SearchDto parameters, additionally applying the logical-deletion conditions from LogicDelDto, and returns a paged result of JsonNode items, throwing IOException on failure."
+    }
+  },
+  "com.central.service.ISuperService": {
+    "class": "Extends IService<T> and declares methods for idempotently saving an entity or idempotently saving-or-updating an entity, using a KeyedLock, a lock key, and a Wrapper<T> condition to determine whether a record exists, with an optional message for the already-exists case.",
+    "methods": {
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>): boolean": "Idempotently saves the entity using the given locker and lock key and the wrapper condition, throwing Exception.",
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean": "Idempotently saves the entity using the given locker, lock key, wrapper condition, and message for an already-existing object, throwing Exception.",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>): boolean": "Idempotently saves or updates the entity using the given locker and lock key and the wrapper condition, throwing Exception.",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean": "Idempotently saves or updates the entity using the given locker, lock key, wrapper condition, and message for an already-existing object, throwing Exception."
+    }
+  },
+  "com.central.service.ISysMenuService": {
+    "class": "The interface declares methods that return SysMenu lists and one method that assigns menus to a role.",
+    "methods": {
+      "findAll(): List<SysMenu>": "Returns all menus.",
+      "findByRoleCodes(Set<String>, Integer): List<SysMenu>": "Returns menus for the given role codes and type.",
+      "findByRoles(Set<Long>): List<SysMenu>": "Returns the menu list for the given role IDs.",
+      "findByRoles(Set<Long>, Integer): List<SysMenu>": "Returns menus for the given role IDs and type.",
+      "findByUserId(Long, Integer): List<SysMenu>": "Returns menus for the given user ID and type.",
+      "findOnes(): List<SysMenu>": "Returns all first-level menus.",
+      "setMenuToRole(Long, Set<Long>): void": "Assigns the given menu IDs to the given role ID."
+    }
+  },
+  "com.central.service.ISysRoleMenuService": {
+    "class": "This interface declares operations for role-menu associations, including saving and deleting a role-menu pair and finding menus for sets of role IDs or role codes filtered by type.",
+    "methods": {
+      "delete(Long, Long): int": "Deletes the association for the given role ID and menu ID and returns an int result.",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>": "Returns a list of SysMenu for the given set of role codes, using the given Integer type.",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>": "Returns a list of SysMenu for the given set of role IDs, using the given Integer type.",
+      "save(Long, Long): int": "Saves the association for the given role ID and menu ID and returns an int result."
+    }
+  },
+  "com.central.service.ISysRoleService": {
+    "class": "This interface declares operations for managing role records (SysRole), extending ISuperService<SysRole>: it defines saving, deleting, paginated querying and listing of roles.",
+    "methods": {
+      "deleteRole(Long): void": "Deletes the role identified by the given Long id; returns nothing.",
+      "findAll(): List<SysRole>": "Returns a List of all SysRole records.",
+      "findRoles(Map<String, Object>): PageResult<SysRole>": "Takes a parameter map and returns a PageResult<SysRole> containing a page of role records.",
+      "saveOrUpdateRole(SysRole): Result": "Takes a SysRole and either inserts it or updates it, returning a Result; may throw an exception.",
+      "saveRole(SysRole): void": "Takes a SysRole and saves it, returning nothing; may throw an exception."
+    }
+  },
+  "com.central.service.ISysRoleUserService": {
+    "class": "This interface declares operations for role-user associations and extends ISuperService<SysRoleUser>.",
+    "methods": {
+      "deleteUserRole(Long, Long): int": "Declares a method that takes a user ID and role ID and returns an int.",
+      "findRolesByUserId(Long): List<SysRole>": "Returns a list of SysRole objects for the given user ID.",
+      "findRolesByUserIds(List<Long>): List<SysRole>": "Returns a list of SysRole objects for the given list of user IDs.",
+      "saveUserRoles(Long, Long): int": "Declares a method that takes a user ID and role ID and returns an int."
+    }
+  },
+  "com.central.service.ISysUserService": {
+    "class": "ISysUserService declares user-related operations for SysUser and extends ISuperService<SysUser>. It declares lookups by username, OpenId, and mobile, user listing/export, role assignment, permission population, password and status updates, save/update, and deletion.",
+    "methods": {
+      "delUser(Long): boolean": "Deletes the user identified by the given id and returns a boolean.",
+      "findAllUsers(Map<String, Object>): List<SysUserExcel>": "Queries all users using the given parameters and returns a List<SysUserExcel>.",
+      "findByMobile(String): SysUser": "Finds a user by mobile number including permission information.",
+      "findByOpenId(String): SysUser": "Finds a user by OpenId including permission information.",
+      "findByUsername(String): SysUser": "Finds a user by username including permission information.",
+      "findRolesByUserId(Long): List<SysRole>": "Returns the roles for the given user id as a List<SysRole>.",
+      "findUsers(Map<String, Object>): PageResult<SysUser>": "Returns a PageResult<SysUser> of users using the given parameters.",
+      "saveOrUpdateUser(SysUser): Result": "Saves or updates the given SysUser and returns a Result, and may throw Exception.",
+      "selectByMobile(String): SysUser": "Looks up a user by mobile number for internal use and returns SysUser.",
+      "selectByOpenId(String): SysUser": "Looks up a user by OpenId for internal use and returns SysUser.",
+      "selectByUsername(String): SysUser": "Looks up a user by username for internal use without permission information and returns SysUser.",
+      "setRoleToUser(Long, Set<Long>): void": "Assigns the roles identified by roleIds to the user with the given id.",
+      "setUserPermission(SysUser): void": "Populates the given SysUser with its roles and permissions.",
+      "updateEnabled(Map<String, Object>): Result": "Changes user status using the given parameters and returns a Result.",
+      "updatePassword(Long, String, String): Result": "Updates the password for the user id using the old and new passwords and returns a Result."
+    }
+  },
+  "com.central.service.ITokensService": {
+    "class": "This interface declares token management operations. It defines a method for querying a page of tokens.",
+    "methods": {
+      "listTokens(Map<String, Object>, String): PageResult<TokenVo>": "Queries a token list using request parameters and an application id, returning a page of TokenVo results."
+    }
+  },
+  "com.central.service.impl.AggregationServiceImpl": {
+    "class": "Implements an Elasticsearch-based aggregation service that runs a single date-range, histogram and terms aggregation search (when a RestHighLevelClient is configured) over an index and converts the buckets into a flat map of pv/uv counts, trend lists and browser/operating-system breakdowns, falling back to getDefaultStatData() when no client exists or the search throws an exception.",
+    "methods": {
+      "getDefaultStatData(): Map<String, Object>": "Builds and returns a map with zero counts for currDate_pv/uv, currWeek_pv, currMonth_pv and currHour_uv, empty browser and operatingSystem legend/datas lists, a statWeek_items/pv/uv list of the last 7 dates (formatted with CommonConstant.DATE_FORMAT) all zeroed, and empty statDate_items/pv/uv lists.",
+      "getTimeByDatetimeStr(String): String": "Returns the substring from index 5 to 16 of the given datetime string when it is not empty and longer than 16 characters (dropping the year and seconds), otherwise returns the string itself or an empty string if null.",
+      "requestStatAgg(String, String): Map<String, Object>": "If the client is null returns getDefaultStatData(); otherwise builds a SearchRequest on the given index with the given routing and size 0 containing dateRange aggregations currDate (from today 00:00 to tomorrow, with cardinality uv on ip), curr24Hour (last 24 hours, with a 90m statDate histogram over ip-cardinality uv), currWeek (last 7 days, with a day-interval statWeek histogram over uv), currMonth (last 30 days), terms aggregations browser and operatingSystem, and currHour (last hour with uv), then executes it via client.search, fills a result map through setCurrDate, setCurr24Hour, setCurrWeek, setCurrMonth, setTermsData for browser and operatingSystem, and setCurrHour, and on any exception logs the error and returns getDefaultStatData().",
+      "setCurr24Hour(Map<String, Object>, Aggregations): void": "Reads the curr24Hour date-range aggregation; if it has buckets, passes the first bucket's sub-aggregations to setStatDate, otherwise puts empty lists into statDate_items, statDate_pv and statDate_uv.",
+      "setCurrDate(Map<String, Object>, Aggregations): void": "Reads the currDate date-range aggregation; if it has buckets, puts the first bucket's document count as currDate_pv and its uv cardinality value as currDate_uv, otherwise puts 0 for both.",
+      "setCurrHour(Map<String, Object>, Aggregations): void": "Reads the currHour date-range aggregation; if it has buckets, puts the first bucket's uv cardinality value as currHour_uv, otherwise puts 0.",
+      "setCurrMonth(Map<String, Object>, Aggregations): void": "Reads the currMonth date-range aggregation; if it has buckets, puts the first bucket's document count as currMonth_pv, otherwise puts 0.",
+      "setCurrWeek(Map<String, Object>, Aggregations): void": "Reads the currWeek date-range aggregation; if it has buckets, puts the first bucket's document count as currWeek_pv and passes the bucket's sub-aggregations to setStatWeek, otherwise puts currWeek_pv as 0 and empty lists for statWeek_items, statWeek_pv and statWeek_uv.",
+      "setStatDate(Map<String, Object>, Aggregations): void": "Reads the statDate date-histogram aggregation and, for each bucket, adds the key shortened by getTimeByDatetimeStr to statDate_items, the document count to statDate_pv and the uv cardinality value to statDate_uv.",
+      "setStatWeek(Map<String, Object>, Aggregations): void": "Reads the statWeek date-histogram aggregation and, for each bucket, adds the key string to statWeek_items, the document count to statWeek_pv and the uv cardinality value to statWeek_uv.",
+      "setTermsData(Map<String, Object>, Aggregations, String): void": "Reads the terms aggregation named by the given key and stores a list of the bucket keys under key+'_legendData' and a list of AggItemVo objects (name = bucket key, value = document count) under key+'_datas', using empty lists when the aggregation is absent."
+    }
+  },
+  "com.central.service.impl.ClientServiceImpl": {
+    "class": "This class manages Client records: it saves or updates clients, lists clients with optional pagination, deletes clients by ID, and loads a client by clientId. It uses a password encoder for client secrets and a keyed lock for idempotent save/update checks.",
+    "methods": {
+      "delClient(long): void": "Deletes the Client record with the given ID by calling baseMapper.deleteById(id).",
+      "listClient(Map<String, Object>, boolean): PageResult<Client>": "Builds a Page using params 'page' and 'limit' when isPage is true, otherwise uses Page(1, -1), calls baseMapper.findList(page, params), sets the returned list as records, and returns a PageResult containing that data, code 0, and the page total.",
+      "loadClientByClientId(String): Client": "Creates a query wrapper with condition client_id equal to the given clientId and returns the single Client found by getOne(wrapper).",
+      "saveClient(Client): void": "Encodes client.getClientSecretStr() into client.clientSecret, sets creatorId from the current login user when the client has no ID, then calls super.saveOrUpdateIdempotency with lock key 'clientId:' + clientId, a client_id equality query, and an existence message."
+    }
+  },
+  "com.central.service.impl.FileServiceImpl": {
+    "class": "FileServiceImpl handles FileInfo records and file storage, using MinIO when configured with type S3 and an endpoint, otherwise recording local-style metadata. It uploads files, lists records by page, deletes records and stored objects, and writes stored object data to an output stream.",
+    "methods": {
+      "delete(String): void": "Looks up the FileInfo by id; if it exists and a MinIO client is configured with a nonblank path, splits the path into bucket and object and removes the object from MinIO while logging failures, then deletes the database record by id.",
+      "findList(Map<String, Object>): PageResult<FileInfo>": "Reads page and limit integers from the params with defaults 1 and 10, creates a Page, calls baseMapper.findList(page, params), and returns a PageResult containing the list, code 0, and the page total count.",
+      "init(): void": "Initializes the MinIO client when the file type is S3 ignoring case and the endpoint is nonblank, builds the client from endpoint and credentials, checks whether the bucket exists and creates it if missing, logs success, and logs a warning if initialization fails.",
+      "isImage(String): boolean": "Returns true when the content type is not null and starts with image/, otherwise false.",
+      "out(String, OutputStream): void": "Looks up the FileInfo by id; if it exists and a MinIO client is configured, splits the path into bucket and object, gets the object stream from MinIO, copies bytes to the output stream in 8192-byte chunks, and logs an error on failure.",
+      "upload(MultipartFile): FileInfo": "Builds an object name from a UUID and the original filename suffix, creates a FileInfo with id, name, content type, size, image flag, and timestamps; if MinIO is configured it puts the file into the bucket and sets path, URL, and source to S3, otherwise sets local path, URL, and source LOCAL with a warning; inserts the record and returns it."
+    }
+  },
+  "com.central.service.impl.IndexServiceImpl": {
+    "class": "IndexServiceImpl manages Elasticsearch indices through an optional RestHighLevelClient and holds an ObjectMapper; it creates and deletes indices, lists index information from the _cat/indices REST endpoint, and retrieves a named index's settings, mappings, and aliases.",
+    "methods": {
+      "create(IndexDto): boolean": "If the client is null it logs a warning and returns false; otherwise it builds a CreateIndexRequest using the DTO's index name, number of shards, number of replicas, and optional JSON mappings source, calls indices().create, and returns whether the response is acknowledged.",
+      "delete(String): boolean": "If the client is null it logs a warning and returns false; otherwise it builds a DeleteIndexRequest for the given index name, calls indices().delete, and returns whether the response is acknowledged.",
+      "list(String, String): PageResult<Map<String, String>>": "If the client is null it returns a PageResult with empty data, code 0, and count 0; otherwise it uses queryStr as the index filter when non-empty, performs GET /_cat/indices with health,status,index,docsCount,docsDeleted,storeSize columns sorted by cds desc in JSON format, parses the response body into a list of string maps, and returns a PageResult with code 0 and count equal to the list size, returning an empty PageResult on error.",
+      "show(String): Map<String, Object>": "If the client is null it returns an empty map; otherwise it sends a GetIndexRequest for the named index, reads its mapping source map, settings string parsed by JsonUtil, and alias names, and returns a map keyed by the index name containing aliases, settings, and mappings, returning an empty map on error."
+    }
+  },
+  "com.central.service.impl.SearchServiceImpl": {
+    "class": "This class holds an optional RestHighLevelClient and executes Elasticsearch searches against a given index, returning PageResult<JsonNode> results with paging, sorting, highlighting, routing, and optional logic-delete query filtering. If the client is null or the search throws an exception, it returns an empty result with code 0 and count 0.",
+    "methods": {
+      "concat(Text[]): String": "Concatenates all Text fragments in the array into a single String.",
+      "getList(SearchHits): List<JsonNode>": "Converts each search hit's source string to a JsonNode, casts it to ObjectNode, adds the hit id as \"id\", populates highlighted fields if present, and returns the list.",
+      "populateHighLightedFields(ObjectNode, Map<String, HighlightField>): void": "For each highlight field whose name does not end with \".keyword\", puts the concatenated highlight fragments into the ObjectNode under the field name.",
+      "setLogicDelQueryStr(SearchDto, LogicDelDto): void": "If LogicDelDto has a non-empty logic-delete field and non-delete value, builds \"field:value\" and sets it as the query string alone or combines it with an existing query string as \"(query) AND field:value\".",
+      "strQuery(String, SearchDto): PageResult<JsonNode>": "Calls the three-argument strQuery with the same index name, SearchDto, and null LogicDelDto.",
+      "strQuery(String, SearchDto, LogicDelDto): PageResult<JsonNode>": "If the client is null, returns an empty PageResult; otherwise sets the logic-delete query condition, builds a SearchRequest and SearchSourceBuilder, applies a queryStringQuery or matchAllQuery, from/size paging when page and limit are set, sorting by sortCol with ASC only when sortOrder equals \"ASC\" case-insensitively, wildcard highlighting with <mark> and </mark> when isHighlighter is true, and routing when set, then executes client.search and returns the converted hits with total count; on exception logs the error and returns an empty PageResult."
+    }
+  },
+  "com.central.service.impl.SuperServiceImpl": {
+    "class": "SuperServiceImpl extends ServiceImpl and implements ISuperService, adding idempotent save and save-or-update operations that use a KeyedLock/ZLock, a count Wrapper, and optional custom messages.",
+    "methods": {
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>): boolean": "Calls the five-argument saveIdempotency with a null message and returns its boolean result.",
+      "saveIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean": "Validates the lock and lockKey, acquires a lock with tryLock(lockKey, 10, 60, TimeUnit.SECONDS), returns super.save(entity) if super.count(countWrapper) is zero, otherwise throws IdempotencyException using msg or the default exists message; throws LockException if the lock is null or waiting times out.",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>): boolean": "Calls the five-argument saveOrUpdateIdempotency with a null message and returns its boolean result.",
+      "saveOrUpdateIdempotency(T, KeyedLock, String, Wrapper<T>, String): boolean": "Returns false for a null entity, requires a TableInfo with a key property, reads the entity id, and either calls saveIdempotency with the supplied or default exists message when the id is null/blank or getById(id) is null, or calls updateById(entity) when the record exists; throws an exception if no @TableId is found."
+    }
+  },
+  "com.central.service.impl.SysMenuServiceImpl": {
+    "class": "Provides menu data operations by extending SuperServiceImpl with SysMenuMapper and SysMenu, holding a roleMenuService reference, and exposing queries plus assignment of menus to a role.",
+    "methods": {
+      "findAll(): List<SysMenu>": "Selects all SysMenu records ordered by sort ascending.",
+      "findByRoleCodes(Set<String>, Integer): List<SysMenu>": "Delegates to roleMenuService.findMenusByRoleCodes with the given role codes and type.",
+      "findByRoles(Set<Long>): List<SysMenu>": "Delegates to roleMenuService.findMenusByRoleIds with the given role IDs and a null type.",
+      "findByRoles(Set<Long>, Integer): List<SysMenu>": "Delegates to roleMenuService.findMenusByRoleIds with the given role IDs and type.",
+      "findByUserId(Long, Integer): List<SysMenu>": "Calls baseMapper.findByUserId with the given user ID and type and returns the resulting menus.",
+      "findOnes(): List<SysMenu>": "Selects SysMenu records whose type equals 1, ordered by sort ascending.",
+      "setMenuToRole(Long, Set<Long>): void": "Deletes existing role-menu links for the role ID, then if menu IDs are not empty creates SysRoleMenu entries for each menu ID and saves them in batch."
+    }
+  },
+  "com.central.service.impl.SysRoleMenuServiceImpl": {
+    "class": "The class extends SuperServiceImpl<SysRoleMenuMapper, SysRoleMenu> and holds a SysRoleMenuMapper used to save, delete, and query role-menu links and menus.",
+    "methods": {
+      "delete(Long, Long): int": "Calls sysRoleMenuMapper.delete(roleId, menuId) and returns the resulting int.",
+      "findMenusByRoleCodes(Set<String>, Integer): List<SysMenu>": "Calls sysRoleMenuMapper.findMenusByRoleCodes(roleCodes, type) and returns the resulting list of SysMenu.",
+      "findMenusByRoleIds(Set<Long>, Integer): List<SysMenu>": "Calls sysRoleMenuMapper.findMenusByRoleIds(roleIds, type) and returns the resulting list of SysMenu.",
+      "save(Long, Long): int": "Calls sysRoleMenuMapper.save(roleId, menuId) and returns the resulting int."
+    }
+  },
+  "com.central.service.impl.SysRoleServiceImpl": {
+    "class": "Implements role operations for SysRole: saves roles using a code-based idempotent lock, updates roles, deletes roles together with their role-menu and user-role links, and queries roles either paginated or as a full list.",
+    "methods": {
+      "deleteRole(Long): void": "Deletes the role with the given id, then deletes matching role-menu records with the role id and deletes user-role records for that role id, all within a transaction.",
+      "findAll(): List<SysRole>": "Returns all SysRole records by calling baseMapper.findAll().",
+      "findRoles(Map<String, Object>): PageResult<SysRole>": "Reads page and limit from the map, builds a Page with defaults of 0 and -1, calls baseMapper.findList(page, params), and returns a PageResult containing the list, code 0, and the page total count.",
+      "saveOrUpdateRole(SysRole): Result": "If the role id is null, gets the current LoginAppUser, sets creatorId when the user is not null, and calls saveRole; otherwise updates the role by id, then returns a success Result with message 操作成功.",
+      "saveRole(SysRole): void": "Takes the role code and calls saveIdempotency with the keyed lock using lock key rolecode: plus the code, a query matching code, and the message 角色code已存在."
+    }
+  },
+  "com.central.service.impl.SysRoleUserServiceImpl": {
+    "class": "Implements the role-user association service by extending SuperServiceImpl<SysUserRoleMapper, SysRoleUser> and delegating all its operations to an injected SysUserRoleMapper instance.",
+    "methods": {
+      "deleteUserRole(Long, Long): int": "Calls sysUserRoleMapper.deleteUserRole(userId, roleId) with the given user ID and role ID and returns the number of rows affected.",
+      "findRolesByUserId(Long): List<SysRole>": "Calls sysUserRoleMapper.findRolesByUserId(userId) and returns the list of SysRole records associated with that user ID.",
+      "findRolesByUserIds(List<Long>): List<SysRole>": "Calls sysUserRoleMapper.findRolesByUserIds(userIds) and returns the list of SysRole records associated with the given list of user IDs.",
+      "saveUserRoles(Long, Long): int": "Calls sysUserRoleMapper.saveUserRoles(userId, roleId) to link the given user ID with the given role ID and returns the number of rows affected."
+    }
+  },
+  "com.central.service.impl.SysUserServiceImpl": {
+    "class": "Implements user data operations using SysUserMapper, including lookup, pagination, saving/updating, password changes, enabling/disabling, deletion, and assigning roles or permissions. It also uses role-user and role-menu services/mappers to load and modify role and permission data.",
+    "methods": {
+      "delUser(Long): boolean": "Deletes the user's role-user links, then deletes the user by id and returns true if the delete affected more than zero rows.",
+      "findAllUsers(Map<String, Object>): List<SysUserExcel>": "Queries users with a page of 1 and size -1 using the given parameters, copies each user's properties into SysUserExcel, and returns the resulting list.",
+      "findByMobile(String): SysUser": "Looks up a user by mobile, sets that user's roles and permissions, and returns the user.",
+      "findByOpenId(String): SysUser": "Looks up a user by open_id, sets that user's roles and permissions, and returns the user.",
+      "findByUsername(String): SysUser": "Looks up a user by username, sets that user's roles and permissions, and returns the user.",
+      "findRolesByUserId(Long): List<SysRole>": "Returns the roles for the given user id from roleUserService.",
+      "findUsers(Map<String, Object>): PageResult<SysUser>": "Builds a page from page and limit parameters, queries the user list, loads roles for the returned user ids and assigns matching roles to each user, then returns a PageResult containing the data, code 0, and total count.",
+      "getUser(List<SysUser>): SysUser": "Returns the first user in the list, or null if the list is null or empty.",
+      "saveOrUpdateUser(SysUser): Result": "For a new user, sets a default type if blank, encodes the default password, enables the user, and sets creator id from the login context if present; then saves or updates idempotently using a username lock and query, and if successful and roleId is non-empty replaces the user's role-user links with the comma-split role ids.",
+      "selectByMobile(String): SysUser": "Queries users where mobile equals the given value and returns the first user or null.",
+      "selectByOpenId(String): SysUser": "Queries users where open_id equals the given value and returns the first user or null.",
+      "selectByUsername(String): SysUser": "Queries users where username equals the given value and returns the first user or null.",
+      "setRoleToUser(Long, Set<Long>): void": "Selects the user by id, throws IllegalArgumentException if not found, deletes existing role-user links, and if roleIds is not empty creates and saves SysRoleUser entries for each role id.",
+      "setUserPermission(SysUser): void": "If the user is not null, loads its roles by user id and sets them; if roles exist, loads menus for those role ids with PERMISSION filtering and sets the user's permissions from the menu paths.",
+      "updateEnabled(Map<String, Object>): Result": "Reads id and enabled from parameters, selects the user, fails if missing, sets enabled and update time, updates the user, logs it, and returns success with the user or failure.",
+      "updatePassword(Long, String, String): Result": "Selects the user by id, checks the old password if provided and fails on mismatch, uses the default password if the new password is blank, encodes the new password, updates the user by id, and returns success."
+    }
+  },
+  "com.central.service.impl.TokensServiceImpl": {
+    "class": "TokensServiceImpl implements ITokensService and uses a StringRedisTemplate to manage token records stored under the Redis key prefix \"token:\".",
+    "methods": {
+      "listTokens(Map<String, Object>, String): PageResult<TokenVo>": "Reads page, limit, and username from the params map, retrieves all Redis keys starting with \"token:\", builds TokenVo entries from each key's token value and stored user ID with the supplied clientId, grant type \"password\", and expiration from the key's remaining TTL, then returns a PageResult containing the requested page slice, code 0, and the total count."
+    }
+  },
+  "com.central.util.ExcelUtil": {
+    "class": "ExcelUtil is a class with static methods for exporting lists to Excel workbooks and writing them to an HTTP response, and for importing Excel data into lists; its private constructor throws IllegalStateException.",
+    "methods": {
+      "defaultExport(List<?>, Class<?>, String, HttpServletResponse, ExportParams): void": "Builds an Excel Workbook from the list, pojoClass, and ExportParams using ExcelExportUtil.exportExcel, and if the workbook is not null, passes it to downLoadExcel with the file name and response.",
+      "defaultExport(List<Map<String, Object>>, String, HttpServletResponse): void": "Builds an XSSF Excel Workbook from the list of maps using ExcelExportUtil.exportExcel, and if the workbook is not null, passes it to downLoadExcel with the file name and response.",
+      "downLoadExcel(String, HttpServletResponse, Workbook): void": "Sets the response encoding to UTF-8, content type to the XLSX MIME type, and an attachment Content-Disposition header with the URL-encoded file name, then writes the workbook to the response output stream.",
+      "exportExcel(List<?>, String, String, Class<?>, String, HttpServletResponse): void": "Creates ExportParams with the title, sheet name, and XSSF type, then delegates to defaultExport with the list, pojoClass, file name, response, and those params.",
+      "exportExcel(List<?>, String, String, Class<?>, String, boolean, HttpServletResponse): void": "Creates ExportParams with the title, sheet name, and XSSF type, sets whether to create header rows, then delegates to defaultExport with the list, pojoClass, file name, response, and those params.",
+      "exportExcel(List<Map<String, Object>>, String, HttpServletResponse): void": "Delegates to defaultExport for a list of maps with the file name and response.",
+      "importExcel(MultipartFile, Integer, Integer, Class<T>): List<T>": "Returns an empty list if the uploaded file is null; otherwise sets titleRows and headRows on ImportParams and imports from the file input stream into a list of pojoClass using ExcelImportUtil.importExcel.",
+      "importExcel(String, Integer, Integer, Class<T>): List<T>": "Returns an empty list if the file path is blank; otherwise sets titleRows and headRows on ImportParams and imports from a new File for that path into a list of pojoClass using ExcelImportUtil.importExcel."
+    }
+  },
+  "com.central.util.JsonUtil": {
+    "class": "JsonUtil is a utility class that holds a shared static ObjectMapper and provides methods to parse JSON strings into JsonNode objects and convert objects into JSON strings. It logs JSON processing errors and returns fallback values when parsing or serialization fails.",
+    "methods": {
+      "parse(String): JsonNode": "Reads the given JSON string with objectMapper.readTree and returns the resulting JsonNode; if a JsonProcessingException occurs, it logs the error and returns objectMapper.createObjectNode().",
+      "toJson(Object): String": "Converts the given object to a JSON string with objectMapper.writeValueAsString; if a JsonProcessingException occurs, it logs the error and returns the string \"{}\"."
+    }
+  }
+}

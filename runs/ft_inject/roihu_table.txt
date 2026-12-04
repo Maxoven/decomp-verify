@@ -1,0 +1,48 @@
+# scripts/injection_table.py --groups on the Roihu results of 4.12.2026 (jobs 3709625 openjev4b, 3709626 ftopenjev4b,
+# 3709627 ftqwen4b; /projappl/project_2022875/results/inject_ft_<job>_<tag>/). Labels: 0/10/30 = injected share with
+# the repair options worded "The <name> microservice."; N10/N30 = the same with bare service names as options.
+0 ALL openjev4b r=30 n=3273 wrong= 93 fixed= 13 broken= 61 rej= 258 acc 0.972->0.957 s/dec=0.08 trunc=0 | prec=0.116 rec=0.237 auroc=0.775 dest=16/22
+0 ASE4 openjev4b r=12 n= 399 wrong= 14 fixed= 6 broken= 8 rej= 73 acc 0.965->0.960 s/dec=0.08 trunc=0 | prec=0.225 rec=0.643 auroc=0.921 dest=6/9
+0 MA6 openjev4b r=18 n=2874 wrong= 79 fixed= 7 broken= 53 rej= 185 acc 0.973->0.957 s/dec=0.08 trunc=0 | prec=0.087 rec=0.165 auroc=0.748 dest=10/13
+10 ALL openjev4b r=30 n=3273 wrong=408 fixed=230 broken= 48 rej= 501 acc 0.875->0.931 s/dec=0.08 trunc=0 | prec=0.675 rec=0.691 auroc=0.920 dest=241/282
+10 ASE4 openjev4b r=12 n= 399 wrong= 48 fixed= 37 broken= 7 rej= 102 acc 0.880->0.955 s/dec=0.08 trunc=0 | prec=0.582 rec=0.812 auroc=0.962 dest=37/39
+10 MA6 openjev4b r=18 n=2874 wrong=360 fixed=193 broken= 41 rej= 399 acc 0.875->0.928 s/dec=0.08 trunc=0 | prec=0.692 rec=0.675 auroc=0.915 dest=204/243
+30 ALL openjev4b r=30 n=3273 wrong=1054 fixed=598 broken= 32 rej= 969 acc 0.678->0.851 s/dec=0.08 trunc=0 | prec=0.870 rec=0.714 auroc=0.941 dest=622/753
+30 ASE4 openjev4b r=12 n= 399 wrong=126 fixed= 88 broken= 6 rej= 165 acc 0.684->0.890 s/dec=0.08 trunc=0 | prec=0.824 rec=0.817 auroc=0.957 dest=89/103
+30 MA6 openjev4b r=18 n=2874 wrong=928 fixed=510 broken= 26 rej= 804 acc 0.677->0.846 s/dec=0.08 trunc=0 | prec=0.877 rec=0.700 auroc=0.939 dest=533/650
+N10 ALL openjev4b r=30 n=3273 wrong=408 fixed=226 broken= 56 rej= 503 acc 0.875->0.927 s/dec=0.08 trunc=0 | prec=0.675 rec=0.691 auroc=0.920 dest=239/282
+N10 ASE4 openjev4b r=12 n= 399 wrong= 48 fixed= 35 broken= 6 rej= 98 acc 0.880->0.952 s/dec=0.08 trunc=0 | prec=0.582 rec=0.812 auroc=0.962 dest=38/39
+N10 MA6 openjev4b r=18 n=2874 wrong=360 fixed=191 broken= 50 rej= 405 acc 0.875->0.924 s/dec=0.08 trunc=0 | prec=0.692 rec=0.675 auroc=0.915 dest=201/243
+N30 ALL openjev4b r=30 n=3273 wrong=1054 fixed=590 broken= 38 rej= 968 acc 0.678->0.847 s/dec=0.08 trunc=0 | prec=0.870 rec=0.714 auroc=0.941 dest=616/753
+N30 ASE4 openjev4b r=12 n= 399 wrong=126 fixed= 87 broken= 6 rej= 162 acc 0.684->0.887 s/dec=0.07 trunc=0 | prec=0.824 rec=0.817 auroc=0.957 dest=90/103
+N30 MA6 openjev4b r=18 n=2874 wrong=928 fixed=503 broken= 32 rej= 806 acc 0.677->0.841 s/dec=0.08 trunc=0 | prec=0.877 rec=0.700 auroc=0.939 dest=526/650
+0 ALL ftopenjev4b r=30 n=3273 wrong= 93 fixed= 1 broken= 47 rej= 179 acc 0.972->0.958 s/dec=0.07 trunc=0 | prec=0.109 rec=0.151 auroc=0.838 dest=7/14
+0 ASE4 ftopenjev4b r=12 n= 399 wrong= 14 fixed= 0 broken= 6 rej= 44 acc 0.965->0.950 s/dec=0.08 trunc=0 | prec=0.095 rec=0.143 auroc=0.881 dest=0/2
+0 MA6 ftopenjev4b r=18 n=2874 wrong= 79 fixed= 1 broken= 41 rej= 135 acc 0.973->0.959 s/dec=0.07 trunc=0 | prec=0.111 rec=0.152 auroc=0.838 dest=7/12
+10 ALL ftopenjev4b r=30 n=3273 wrong=408 fixed=216 broken= 47 rej= 452 acc 0.875->0.927 s/dec=0.07 trunc=0 | prec=0.703 rec=0.662 auroc=0.942 dest=224/270
+10 ASE4 ftopenjev4b r=12 n= 399 wrong= 48 fixed= 28 broken= 7 rej= 83 acc 0.880->0.932 s/dec=0.07 trunc=0 | prec=0.618 rec=0.708 auroc=0.949 dest=28/34
+10 MA6 ftopenjev4b r=18 n=2874 wrong=360 fixed=188 broken= 40 rej= 369 acc 0.875->0.926 s/dec=0.07 trunc=0 | prec=0.717 rec=0.656 auroc=0.943 dest=196/236
+30 ALL ftopenjev4b r=30 n=3273 wrong=1054 fixed=576 broken= 34 rej= 901 acc 0.678->0.844 s/dec=0.07 trunc=0 | prec=0.893 rec=0.694 auroc=0.946 dest=608/732
+30 ASE4 ftopenjev4b r=12 n= 399 wrong=126 fixed= 72 broken= 7 rej= 141 acc 0.684->0.847 s/dec=0.07 trunc=0 | prec=0.862 rec=0.746 auroc=0.945 dest=76/94
+30 MA6 ftopenjev4b r=18 n=2874 wrong=928 fixed=504 broken= 27 rej= 760 acc 0.677->0.843 s/dec=0.07 trunc=0 | prec=0.897 rec=0.688 auroc=0.948 dest=532/638
+N10 ALL ftopenjev4b r=30 n=3273 wrong=408 fixed=213 broken= 41 rej= 444 acc 0.875->0.928 s/dec=0.07 trunc=0 | prec=0.703 rec=0.662 auroc=0.942 dest=224/270
+N10 ASE4 ftopenjev4b r=12 n= 399 wrong= 48 fixed= 24 broken= 4 rej= 80 acc 0.880->0.930 s/dec=0.08 trunc=0 | prec=0.618 rec=0.708 auroc=0.949 dest=27/34
+N10 MA6 ftopenjev4b r=18 n=2874 wrong=360 fixed=189 broken= 37 rej= 364 acc 0.875->0.928 s/dec=0.07 trunc=0 | prec=0.717 rec=0.656 auroc=0.943 dest=197/236
+N30 ALL ftopenjev4b r=30 n=3273 wrong=1054 fixed=579 broken= 31 rej= 891 acc 0.678->0.845 s/dec=0.07 trunc=0 | prec=0.893 rec=0.694 auroc=0.946 dest=605/732
+N30 ASE4 ftopenjev4b r=12 n= 399 wrong=126 fixed= 68 broken= 6 rej= 138 acc 0.684->0.840 s/dec=0.07 trunc=0 | prec=0.862 rec=0.746 auroc=0.945 dest=74/94
+N30 MA6 ftopenjev4b r=18 n=2874 wrong=928 fixed=511 broken= 25 rej= 753 acc 0.677->0.846 s/dec=0.07 trunc=0 | prec=0.897 rec=0.688 auroc=0.948 dest=531/638
+0 ALL ftqwen4b r=30 n=3273 wrong= 93 fixed= 8 broken= 65 rej= 252 acc 0.972->0.954 s/dec=0.07 trunc=0 | prec=0.104 rec=0.226 auroc=0.794 dest=9/21
+0 ASE4 ftqwen4b r=12 n= 399 wrong= 14 fixed= 2 broken= 15 rej= 63 acc 0.965->0.932 s/dec=0.06 trunc=0 | prec=0.056 rec=0.143 auroc=0.818 dest=2/2
+0 MA6 ftqwen4b r=18 n=2874 wrong= 79 fixed= 6 broken= 50 rej= 189 acc 0.973->0.957 s/dec=0.07 trunc=0 | prec=0.114 rec=0.241 auroc=0.792 dest=7/19
+10 ALL ftqwen4b r=30 n=3273 wrong=408 fixed=213 broken= 60 rej= 555 acc 0.875->0.922 s/dec=0.08 trunc=0 | prec=0.643 rec=0.745 auroc=0.940 dest=229/304
+10 ASE4 ftqwen4b r=12 n= 399 wrong= 48 fixed= 25 broken= 14 rej= 95 acc 0.880->0.907 s/dec=0.08 trunc=0 | prec=0.464 rec=0.667 auroc=0.934 dest=26/32
+10 MA6 ftqwen4b r=18 n=2874 wrong=360 fixed=188 broken= 46 rej= 460 acc 0.875->0.924 s/dec=0.07 trunc=0 | prec=0.673 rec=0.756 auroc=0.942 dest=203/272
+30 ALL ftqwen4b r=30 n=3273 wrong=1054 fixed=626 broken= 45 rej=1094 acc 0.678->0.855 s/dec=0.08 trunc=0 | prec=0.877 rec=0.810 auroc=0.953 dest=663/854
+30 ASE4 ftqwen4b r=12 n= 399 wrong=126 fixed= 76 broken= 7 rej= 158 acc 0.684->0.857 s/dec=0.07 trunc=0 | prec=0.812 rec=0.825 auroc=0.947 dest=79/104
+30 MA6 ftqwen4b r=18 n=2874 wrong=928 fixed=550 broken= 38 rej= 936 acc 0.677->0.855 s/dec=0.08 trunc=0 | prec=0.887 rec=0.808 auroc=0.955 dest=584/750
+N10 ALL ftqwen4b r=30 n=3273 wrong=408 fixed=206 broken= 53 rej= 562 acc 0.875->0.922 s/dec=0.08 trunc=0 | prec=0.643 rec=0.745 auroc=0.940 dest=228/304
+N10 ASE4 ftqwen4b r=12 n= 399 wrong= 48 fixed= 24 broken= 12 rej= 109 acc 0.880->0.910 s/dec=0.07 trunc=0 | prec=0.464 rec=0.667 auroc=0.934 dest=26/32
+N10 MA6 ftqwen4b r=18 n=2874 wrong=360 fixed=182 broken= 41 rej= 453 acc 0.875->0.924 s/dec=0.08 trunc=0 | prec=0.673 rec=0.756 auroc=0.942 dest=202/272
+N30 ALL ftqwen4b r=30 n=3273 wrong=1054 fixed=607 broken= 36 rej=1092 acc 0.678->0.852 s/dec=0.08 trunc=0 | prec=0.877 rec=0.810 auroc=0.953 dest=663/854
+N30 ASE4 ftqwen4b r=12 n= 399 wrong=126 fixed= 69 broken= 6 rej= 167 acc 0.684->0.842 s/dec=0.07 trunc=0 | prec=0.812 rec=0.825 auroc=0.947 dest=78/104
+N30 MA6 ftqwen4b r=18 n=2874 wrong=928 fixed=538 broken= 30 rej= 925 acc 0.677->0.854 s/dec=0.08 trunc=0 | prec=0.887 rec=0.808 auroc=0.955 dest=585/750

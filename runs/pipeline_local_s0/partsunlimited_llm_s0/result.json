@@ -1,0 +1,269 @@
+{
+  "app": "partsunlimited",
+  "verifier": "llm:deepseek-flash",
+  "config": {
+    "list_threshold": 0.5,
+    "list_max_attempts": 3,
+    "list_feedback_classes": 8,
+    "threshold": 0.5,
+    "max_rounds": 2,
+    "context": "description+members"
+  },
+  "seconds_total": 107.84718012501253,
+  "service_list_attempts": [
+    {
+      "attempt": 1,
+      "services": {
+        "catalog": "Manages product catalog items, including SKU, description, price, inventory, and lead time.",
+        "dealer": "Manages dealer master data such as names, contacts, addresses, email, and phone details.",
+        "sales": "Manages quotes and their conversion into orders, including quote items, pricing and discounts, order lifecycle, statuses, and order events.",
+        "fulfillment": "Manages shipments and deliveries, including shipment records, delivery addresses, shipment events, and delivery aggregation using order and quote references."
+      },
+      "p_list": 0.5,
+      "mean_fit": 0.8910377358490567,
+      "unclaimed_services": [],
+      "weakest_classes": {
+        "smpl.ordering.AppInsightsFilter": {
+          "service": "catalog",
+          "p": 0.25
+        },
+        "smpl.ordering.models.PhoneInfo": {
+          "service": "catalog",
+          "p": 0.25
+        },
+        "smpl.ordering.repositories.RepositoryFactory": {
+          "service": "catalog",
+          "p": 0.25
+        },
+        "smpl.ordering.PropertyHelper": {
+          "service": "sales",
+          "p": 0.35
+        },
+        "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry": {
+          "service": "sales",
+          "p": 0.75
+        },
+        "smpl.ordering.controllers.PingController": {
+          "service": "sales",
+          "p": 0.78
+        },
+        "smpl.ordering.ConflictingRequestException": {
+          "service": "sales",
+          "p": 0.8
+        },
+        "smpl.ordering.PostgresqlProperties": {
+          "service": "sales",
+          "p": 0.8
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "checked": 53,
+      "rejected": 2,
+      "moved": 0,
+      "moves": {}
+    }
+  ],
+  "initial": {
+    "services": [
+      {
+        "name": "catalog",
+        "description": "Manages product catalog items, including SKU, description, price, inventory, and lead time.",
+        "classes": [
+          "smpl.ordering.controllers.CatalogController",
+          "smpl.ordering.models.CatalogItem",
+          "smpl.ordering.repositories.CatalogItemsRepository",
+          "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.models.CatalogItem"
+        ]
+      },
+      {
+        "name": "dealer",
+        "description": "Manages dealer master data such as names, contacts, addresses, email, and phone details.",
+        "classes": [
+          "smpl.ordering.controllers.DealerController",
+          "smpl.ordering.models.DealerInfo",
+          "smpl.ordering.repositories.DealersRepository",
+          "smpl.ordering.repositories.mock.MockDealersRepository",
+          "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+          "smpl.ordering.repositories.mongodb.models.Dealer"
+        ]
+      },
+      {
+        "name": "sales",
+        "description": "Manages quotes and their conversion into orders, including quote items, pricing and discounts, order lifecycle, statuses, and order events.",
+        "classes": [
+          "smpl.ordering.AppInsightsFilter",
+          "smpl.ordering.BadRequestException",
+          "smpl.ordering.ConflictingRequestException",
+          "smpl.ordering.MongoDBProperties",
+          "smpl.ordering.OrderingConfiguration",
+          "smpl.ordering.OrderingInitializer",
+          "smpl.ordering.OrderingServiceProperties",
+          "smpl.ordering.PostgresqlProperties",
+          "smpl.ordering.PropertyHelper",
+          "smpl.ordering.SimpleCORSFilter",
+          "smpl.ordering.TestPath",
+          "smpl.ordering.Utility",
+          "smpl.ordering.controllers.OrderController",
+          "smpl.ordering.controllers.PingController",
+          "smpl.ordering.controllers.QuoteController",
+          "smpl.ordering.models.Order",
+          "smpl.ordering.models.OrderEventInfo",
+          "smpl.ordering.models.OrderStatus",
+          "smpl.ordering.models.OrderUpdateInfo",
+          "smpl.ordering.models.Quote",
+          "smpl.ordering.models.QuoteItemInfo",
+          "smpl.ordering.repositories.OrderRepository",
+          "smpl.ordering.repositories.QuoteRepository",
+          "smpl.ordering.repositories.RepositoryFactory",
+          "smpl.ordering.repositories.mock.MockOrderRepository",
+          "smpl.ordering.repositories.mock.MockQuoteRepository",
+          "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+          "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+          "smpl.ordering.repositories.mongodb.models.OrderDetails",
+          "smpl.ordering.repositories.mongodb.models.QuoteDetails"
+        ]
+      },
+      {
+        "name": "fulfillment",
+        "description": "Manages shipments and deliveries, including shipment records, delivery addresses, shipment events, and delivery aggregation using order and quote references.",
+        "classes": [
+          "smpl.ordering.controllers.ShipmentController",
+          "smpl.ordering.models.Delivery",
+          "smpl.ordering.models.DeliveryAddress",
+          "smpl.ordering.models.PhoneInfo",
+          "smpl.ordering.models.ShipmentEventInfo",
+          "smpl.ordering.models.ShipmentRecord",
+          "smpl.ordering.repositories.ShipmentRepository",
+          "smpl.ordering.repositories.mock.MockShipmentRepository",
+          "smpl.ordering.repositories.mongodb.MongoShipmentRepository",
+          "smpl.ordering.repositories.mongodb.models.ShipmentDetails"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "services": [
+      {
+        "name": "catalog",
+        "description": "Manages product catalog items, including SKU, description, price, inventory, and lead time.",
+        "classes": [
+          "smpl.ordering.controllers.CatalogController",
+          "smpl.ordering.models.CatalogItem",
+          "smpl.ordering.repositories.CatalogItemsRepository",
+          "smpl.ordering.repositories.mock.MockCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.MongoCatalogItemsRepository",
+          "smpl.ordering.repositories.mongodb.models.CatalogItem"
+        ]
+      },
+      {
+        "name": "dealer",
+        "description": "Manages dealer master data such as names, contacts, addresses, email, and phone details.",
+        "classes": [
+          "smpl.ordering.controllers.DealerController",
+          "smpl.ordering.models.DealerInfo",
+          "smpl.ordering.repositories.DealersRepository",
+          "smpl.ordering.repositories.mock.MockDealersRepository",
+          "smpl.ordering.repositories.mongodb.MongoDealersRepository",
+          "smpl.ordering.repositories.mongodb.models.Dealer"
+        ]
+      },
+      {
+        "name": "sales",
+        "description": "Manages quotes and their conversion into orders, including quote items, pricing and discounts, order lifecycle, statuses, and order events.",
+        "classes": [
+          "smpl.ordering.AppInsightsFilter",
+          "smpl.ordering.BadRequestException",
+          "smpl.ordering.ConflictingRequestException",
+          "smpl.ordering.MongoDBProperties",
+          "smpl.ordering.OrderingConfiguration",
+          "smpl.ordering.OrderingInitializer",
+          "smpl.ordering.OrderingServiceProperties",
+          "smpl.ordering.PostgresqlProperties",
+          "smpl.ordering.PropertyHelper",
+          "smpl.ordering.SimpleCORSFilter",
+          "smpl.ordering.TestPath",
+          "smpl.ordering.Utility",
+          "smpl.ordering.controllers.OrderController",
+          "smpl.ordering.controllers.PingController",
+          "smpl.ordering.controllers.QuoteController",
+          "smpl.ordering.models.Order",
+          "smpl.ordering.models.OrderEventInfo",
+          "smpl.ordering.models.OrderStatus",
+          "smpl.ordering.models.OrderUpdateInfo",
+          "smpl.ordering.models.Quote",
+          "smpl.ordering.models.QuoteItemInfo",
+          "smpl.ordering.repositories.OrderRepository",
+          "smpl.ordering.repositories.QuoteRepository",
+          "smpl.ordering.repositories.RepositoryFactory",
+          "smpl.ordering.repositories.mock.MockOrderRepository",
+          "smpl.ordering.repositories.mock.MockQuoteRepository",
+          "smpl.ordering.repositories.mongodb.MongoOperationsWithRetry",
+          "smpl.ordering.repositories.mongodb.MongoOrderRepository",
+          "smpl.ordering.repositories.mongodb.MongoQuoteRepository",
+          "smpl.ordering.repositories.mongodb.models.OrderDetails",
+          "smpl.ordering.repositories.mongodb.models.QuoteDetails"
+        ]
+      },
+      {
+        "name": "fulfillment",
+        "description": "Manages shipments and deliveries, including shipment records, delivery addresses, shipment events, and delivery aggregation using order and quote references.",
+        "classes": [
+          "smpl.ordering.controllers.ShipmentController",
+          "smpl.ordering.models.Delivery",
+          "smpl.ordering.models.DeliveryAddress",
+          "smpl.ordering.models.PhoneInfo",
+          "smpl.ordering.models.ShipmentEventInfo",
+          "smpl.ordering.models.ShipmentRecord",
+          "smpl.ordering.repositories.ShipmentRepository",
+          "smpl.ordering.repositories.mock.MockShipmentRepository",
+          "smpl.ordering.repositories.mongodb.MongoShipmentRepository",
+          "smpl.ordering.repositories.mongodb.models.ShipmentDetails"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "proposer": {
+      "calls": 3,
+      "prompt_tokens": 35583,
+      "completion_tokens": 15173,
+      "seconds": 79.84946312502143
+    },
+    "verifier": {
+      "calls": 107,
+      "prompt_tokens": 64249,
+      "completion_tokens": 16665,
+      "seconds": 183.86399850196904,
+      "unparseable_replies": 7
+    }
+  },
+  "metrics_initial": {
+    "mojofm": 63.829787234042556,
+    "mojofm_unique_only": 77.41935483870968,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8372093023255814,
+    "assignment_macro_f1": 0.6134271828389475,
+    "n_services": 4,
+    "n_unplaced": 0
+  },
+  "metrics_final": {
+    "mojofm": 63.829787234042556,
+    "mojofm_unique_only": 77.41935483870968,
+    "c2c_50": 100.0,
+    "c2c_33": 100.0,
+    "c2c_10": 100.0,
+    "assignment_accuracy": 0.8372093023255814,
+    "assignment_macro_f1": 0.6134271828389475,
+    "n_services": 4,
+    "n_unplaced": 0
+  }
+}
