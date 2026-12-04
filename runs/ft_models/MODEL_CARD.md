@@ -19,6 +19,7 @@ tags:
 Two 4B sequence classifiers fine-tuned to judge one step of a monolith-to-microservices migration: does a
 Java class belong in a given microservice? They are the models evaluated in the master's thesis "Can a Small
 Calibrated Model Verify LLM Microservice Decompositions? A Case Study with OpenJev" (LUT University).
+Code, data and results of the experiments: https://github.com/Maxoven/decomp-verify.
 
 | Folder | Started from | What was trained |
 |---|---|---|
