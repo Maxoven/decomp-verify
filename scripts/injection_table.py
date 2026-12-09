@@ -1,9 +1,10 @@
 """Fixed/broken counts and GPU energy per validator for pipeline runs with reference services.
 
-    python scripts/injection_table.py <label>=<run dir>[,<run dir>...] [...]
+    python scripts/injection_table.py [--apps] [--groups] [--seed=N] <label>=<run dir>[,<run dir>...] [...]
 
 Prints one line per (label, validator) and, with --apps, one per application as well; with --groups, one per
-application set (the four ASE 2024 apps, the six MicroAgent apps).
+application set (the four ASE 2024 apps, the six MicroAgent apps). --seed=N keeps only the runs of that seed
+(to compare with a validator that was run with one seed).
 
 Detection and repair are also reported separately, from the first-round decisions: precision and recall of the
 rejections against the truly wrong placements, AUROC of P(yes), and "dest", the share of rejected wrong
@@ -22,12 +23,15 @@ from decomp_verify.reference import load_reference
 
 per_app = "--apps" in sys.argv
 groups = "--groups" in sys.argv
-for spec in [a for a in sys.argv[1:] if "=" in a]:
+only_seed = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--seed=")), None)
+for spec in [a for a in sys.argv[1:] if "=" in a and not a.startswith("--")]:
     label, dirs = spec.split("=", 1)
     table: dict = collections.defaultdict(collections.Counter)
     scores: dict = collections.defaultdict(lambda: ([], []))
     for d in dirs.split(","):
         for f in sorted(Path(d).rglob("result.json")):
+            if only_seed is not None and f.parent.name.rsplit("_s", 1)[-1] != only_seed:
+                continue
             r = json.loads(f.read_text(encoding="utf-8"))
             ref = load_reference(r["app"])
             mode = f.parent.name.rsplit("_", 2)[1]
@@ -66,6 +70,7 @@ for spec in [a for a in sys.argv[1:] if "=" in a]:
                 a["rejected"] += sum(h["rejected"] for h in r["history"])
                 a["decisions"] += usage.get("decisions", 0)
                 a["passes"] += usage.get("forward_passes", 0)
+                a["tokens"] += usage.get("generated_tokens", 0)
                 a["truncated"] += usage.get("truncated_inputs", 0)
                 a["val_seconds"] += usage.get("seconds", 0.0)
                 a["joules"] += sum(watts)
@@ -94,4 +99,5 @@ for spec in [a for a in sys.argv[1:] if "=" in a]:
         print(f"{label:6s} {app[:14]:14s} {mode:8s} runs={a['runs']:2d} n={a['n']:4d} wrong={a['wrong_start']:3d} "
               f"fixed={a['fixed']:3d} broken={a['broken']:3d} rej={a['rejected']:4d} "
               f"acc {a['right_start'] / n:.3f}->{a['right_end'] / n:.3f} dec={a['decisions']} "
-              f"s/dec={a['val_seconds'] / max(a['decisions'], 1):.2f} trunc={a['truncated']}{energy}{detection}")
+              f"s/dec={a['val_seconds'] / max(a['decisions'], 1):.2f} "
+              f"tok/dec={a['tokens'] / max(a['decisions'], 1):.0f} trunc={a['truncated']}{energy}{detection}")
