@@ -294,7 +294,7 @@ def cmd_assign(args) -> None:
     else:
         verifier = load_finetuned(args.model_repo, args.model_folder)
     result = assign(args.app or Path(args.src).resolve().stem, classes, services, verifier, rounds=args.rounds,
-                    hide_package=args.hide_package)
+                    hide_package=args.hide_package, refine=args.refine)
     result["usage"] = verifier.usage()
     if args.out:
         Path(args.out).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -375,6 +375,8 @@ def main() -> None:
     p.add_argument("--model-folder", default="openjev4b-lora-v2")
     p.add_argument("--config", help="use the [openjev] section of this config file instead of --model-repo")
     p.add_argument("--rounds", type=int, default=2, help="review rounds after the first placement")
+    p.add_argument("--refine", type=int, default=0,
+                   help="passes in which every class is ranked again against the current members of the services")
     p.add_argument("--hide-package", action="store_true", help="the validator does not see package names")
     p.set_defaults(fn=cmd_assign)
 

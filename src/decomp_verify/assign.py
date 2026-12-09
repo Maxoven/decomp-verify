@@ -9,6 +9,8 @@ This is the stand-alone use of the fine-tuned models (the thesis artifact):
 
 How a class is placed:
   1. first placement: the choice question, "which microservice does the class belong to?", over all services;
+  1b. optional refinement passes (``refine``): every class is asked the choice question again, with the classes
+     now placed in each service listed, and moves when another service is clearly better;
   2. review rounds: every class is asked the yes/no question with the classes currently in its service shown;
      a rejected class is asked the choice question again, now with the members of every service listed, and
      moves when another service is clearly better (the repair step of the thesis pipeline).
@@ -60,7 +62,8 @@ def _members(placed: Mapping[str, str], classes: Mapping[str, ClassInfo], servic
 
 
 def assign(app: str, classes: Mapping[str, ClassInfo], services: Mapping[str, object], verifier: Verifier,
-           rounds: int = 2, threshold: float = 0.5, move_margin: float = 0.2, hide_package: bool = False) -> dict:
+           rounds: int = 2, threshold: float = 0.5, move_margin: float = 0.2, hide_package: bool = False,
+           refine: int = 0) -> dict:
     from . import verifiers
 
     described, seeds = {}, {}
@@ -91,6 +94,22 @@ def assign(app: str, classes: Mapping[str, ClassInfo], services: Mapping[str, ob
         for fqcn, ranks in zip(free, ranking):
             placed[fqcn], confidence[fqcn] = max(ranks.items(), key=lambda kv: kv[1])
         history = []
+        # 1b. refinement passes: every class is asked the choice question again with the classes now placed in
+        # each service listed, and moves when another service is clearly better
+        for pass_no in range(1, refine + 1):
+            snapshot, moved = dict(placed), []
+            for fqcn in free:
+                options = {s: option_text(s, _members(snapshot, classes, s, fqcn), "members") for s in services}
+                ranks = verifier.rank(app, [classes[fqcn]], options)[0]
+                best, p_best = max(ranks.items(), key=lambda kv: kv[1])
+                if best != snapshot[fqcn] and p_best - ranks.get(snapshot[fqcn], 0.0) >= move_margin:
+                    moved.append((fqcn, snapshot[fqcn], best))
+                    placed[fqcn] = best
+                confidence[fqcn] = ranks[placed[fqcn]]
+            history.append({"round": 0, "stage": "refine", "pass": pass_no, "checked": len(free), "rejected": 0,
+                            "moved": [{"class": c, "from": a, "to": b} for c, a, b in moved]})
+            if not moved:
+                break
         # 2. review rounds
         to_check = list(free)
         for round_no in range(1, rounds + 1):
