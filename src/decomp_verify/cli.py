@@ -12,6 +12,9 @@ Pilot: the validator on its own, against the reference decompositions:
 Pipeline:
     decomp-verify run --app A --mode M         steps 3 and 4 (mode: none | openjev | llm | random)
 
+Stand-alone use of a fine-tuned validator:
+    decomp-verify assign --src DIR --services services.json    place the classes of a project into given services
+
 Add --descriptions T to the pilot and run commands to use the LLM-written descriptions of tag T.
 """
 from __future__ import annotations
@@ -279,6 +282,28 @@ def cmd_build_train(args) -> None:
         print(row)
 
 
+def cmd_assign(args) -> None:
+    from .assign import assign, classes_from_source, load_finetuned
+
+    services = json.loads(Path(args.services).read_text(encoding="utf-8"))
+    classes = load_classes(Path(args.src)) if Path(args.src).is_file() else classes_from_source(Path(args.src))
+    if not classes:
+        raise SystemExit(f"no Java classes found under {args.src}")
+    if args.config:
+        verifier = make_verifier("openjev", load_config(args.config), Path("."), 0, context="members")
+    else:
+        verifier = load_finetuned(args.model_repo, args.model_folder)
+    result = assign(args.app or Path(args.src).resolve().stem, classes, services, verifier, rounds=args.rounds,
+                    hide_package=args.hide_package)
+    result["usage"] = verifier.usage()
+    if args.out:
+        Path(args.out).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for service, members in result["services"].items():
+        print(f"{service} ({len(members)}): " + ", ".join(m.rsplit(".", 1)[-1] for m in members))
+    print(f"{len(classes)} classes, {len(result['doubtful'])} doubtful"
+          + (f", written to {args.out}" if args.out else ""))
+
+
 def cmd_analyze(args) -> None:
     """Was the validator right inside the pipeline? Labels every first-round decision with the reference
     (after matching the proposed services to the reference ones) and reports how good the rejections were."""
@@ -337,6 +362,21 @@ def main() -> None:
     p.add_argument("--out", default=str(DATA_DIR / "train"))
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(fn=cmd_build_train)
+
+    p = sub.add_parser("assign", help="place the classes of a Java project into given microservices "
+                                      "with a fine-tuned validator (no LLM)")
+    p.add_argument("--src", required=True, help="directory with Java sources, or a skeleton file from `summarize`")
+    p.add_argument("--services", required=True, help="JSON: service name -> description, or "
+                                                     '{"description": ..., "classes": [known classes]}')
+    p.add_argument("--app", help="name of the application (default: the directory name)")
+    p.add_argument("--out")
+    p.add_argument("--model-repo", default="maxoven/decomp-validators-qwen3.5-4b",
+                   help="Hugging Face repository or local directory with the fine-tuned models")
+    p.add_argument("--model-folder", default="openjev4b-lora-v2")
+    p.add_argument("--config", help="use the [openjev] section of this config file instead of --model-repo")
+    p.add_argument("--rounds", type=int, default=2, help="review rounds after the first placement")
+    p.add_argument("--hide-package", action="store_true", help="the validator does not see package names")
+    p.set_defaults(fn=cmd_assign)
 
     p = sub.add_parser("pairs-stats")
     apps_arg(p)

@@ -1,5 +1,6 @@
 """End-to-end pipeline tests with a scripted LLM and an oracle validator (no network, no GPU)."""
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 from decomp_verify.cli import SUMMARY_DIR
@@ -257,3 +258,32 @@ def test_training_set_from_mined_projects(tmp_path):
     assert looks_like_system(["gateway", "orders", "users"], ["orders", "users"])
     assert looks_like_system(["a", "b"], ["order-service", "user-svc"])
     assert not looks_like_system(["word-count", "jdbc-demo"], ["word-count", "kafka-beginner"])
+
+
+def test_assign_places_classes_and_repairs():
+    """decomp-verify assign: first placement by the choice question, then review rounds that move a class."""
+    from decomp_verify.assign import assign, classes_from_source
+
+    ref, classes, _ = _setup()
+    truth = {c: sorted(ref.allowed[c])[0] for c in ref.scored_classes}
+    classes = {c: classes[c] for c in truth}
+    wrong_first = sorted(truth)[0]
+
+    def rank(cls, services):
+        if "which contains the classes" not in next(iter(services.values())) and cls.fqcn == wrong_first:
+            target = next(s for s in services if s != truth[cls.fqcn])  # a mistake in the first placement
+        else:
+            target = truth[cls.fqcn]
+        return {s: 0.9 if s == target else 0.1 / (len(services) - 1) for s in services}
+
+    verifier = FunctionVerifier(score_fn=lambda item: 0.95 if item.service == truth[item.cls.fqcn] else 0.05,
+                                rank_fn=rank)
+    result = assign(APP, classes, {s: "" for s in ref.services}, verifier)
+    assert result["assignment"] == truth
+    assert result["history"][0]["moved"][0]["class"] == wrong_first and not result["doubtful"]
+    # seed classes stay where they are given
+    seeded = assign(APP, classes, {s: {"classes": [wrong_first]} if s != truth[wrong_first] and i == 0 else ""
+                                   for i, s in enumerate(sorted(ref.services, key=lambda s: s == truth[wrong_first]))},
+                    verifier)
+    assert seeded["assignment"][wrong_first] != truth[wrong_first]
+    assert classes_from_source(Path(__file__).parent) == {}
