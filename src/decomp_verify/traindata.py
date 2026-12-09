@@ -337,6 +337,8 @@ def build(apps_dir: Path | None, out_dir: Path, seed: int = 0) -> dict:
     sources: dict[str, int] = {}
     with open(out_dir / "pairs.jsonl", "w", encoding="utf-8") as f:
         for path in sorted((out_dir / "mined").glob("*.json")):
+            if path.name.startswith("."):  # metadata files that macOS tar adds
+                continue
             mined = json.loads(path.read_text(encoding="utf-8"))
             name, owner = path.stem, mined["owner"]
             if name in EXCLUDED_GITHUB:

@@ -143,7 +143,7 @@ def main() -> None:
                    "seconds_per_decision": seconds / len(decisions),
                    "mean_p_yes": sum(d.p_yes for d in decisions) / len(decisions)}
             rows.append(row)
-            print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}))
+            print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}), flush=True)
         del verifier
         gc.collect()
         torch.cuda.empty_cache()
