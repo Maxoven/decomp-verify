@@ -29,6 +29,8 @@ parser.add_argument("--descriptions", default="")
 parser.add_argument("--hide-package", action="store_true")
 parser.add_argument("--rank-by-name", action="store_true",
                     help="repair options are bare service names, the wording of the fine-tuning rows")
+parser.add_argument("--rank-members", action="store_true",
+                    help="repair options are the service name with its member classes (as in `decomp-verify assign`)")
 args = parser.parse_args()
 assert "_" not in args.tag
 
@@ -37,7 +39,8 @@ verifiers.HIDE_PACKAGE = args.hide_package
 verifiers.RANK_BY_NAME = args.rank_by_name
 fields = ("list_threshold", "list_max_attempts", "list_feedback_classes", "threshold", "max_rounds", "repair",
           "move_margin")
-pipeline_cfg = PipelineConfig(**{k: cfg["pipeline"][k] for k in fields}, context=args.context)
+pipeline_cfg = PipelineConfig(**{k: cfg["pipeline"][k] for k in fields}, context=args.context,
+                              rank_options="members" if args.rank_members else "description")
 cache = cfg["pipeline"].get("proposer_cache")
 cache_dir = REPO_ROOT / cache / (args.descriptions or "skeleton") if cache else None
 out = Path(args.out)

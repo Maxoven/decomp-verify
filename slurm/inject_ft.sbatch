@@ -6,7 +6,12 @@
 #     sbatch slurm/inject_ft.sbatch ftopenjev4b configs/ft_openjev4b.toml
 #     sbatch slurm/inject_ft.sbatch ftqwen4b    configs/ft_qwen4b.toml
 #
-# Two passes: "desc" keeps the repair options as in the earlier runs ("The <name> microservice."), "name" uses
+# With a third argument "members" only one pass is run, in which the repair options list the member classes of
+# every service (the wording of `decomp-verify assign`; rates 0.1 and 0.3):
+#
+#     sbatch slurm/inject_ft.sbatch ft2qwen4b configs/ft2_qwen4b.toml members
+#
+# Otherwise two passes: "desc" keeps the repair options as in the earlier runs ("The <name> microservice."), "name" uses
 # the bare service name, the wording of the fine-tuning rows. The proposer's replies come from data/llm_cache
 # (filled on a laptop), so every validator starts from the same assignment.
 #
@@ -26,8 +31,13 @@ set -a; source "$HOME/.deepseek_env"; set +a
 TAG="$1"
 CONFIG="$2"
 OUT="$RUNS_DIR/inject_ft_${SLURM_JOB_ID}_${TAG}"
-python scripts/run_injection.py --tag "$TAG" --config "$CONFIG" --hide-package --out "$OUT/desc"
-python scripts/run_injection.py --tag "$TAG" --config "$CONFIG" --hide-package --rank-by-name --rates 0.1 0.3 \
-    --out "$OUT/name"
+if [ "${3:-}" = "members" ]; then
+  python scripts/run_injection.py --tag "$TAG" --config "$CONFIG" --hide-package --rank-members --rates 0.1 0.3 \
+      --out "$OUT/members"
+else
+  python scripts/run_injection.py --tag "$TAG" --config "$CONFIG" --hide-package --out "$OUT/desc"
+  python scripts/run_injection.py --tag "$TAG" --config "$CONFIG" --hide-package --rank-by-name --rates 0.1 0.3 \
+      --out "$OUT/name"
+fi
 mkdir -p "/projappl/$PROJECT/results"
 cp -r "$OUT" "/projappl/$PROJECT/results/"

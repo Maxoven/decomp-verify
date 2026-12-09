@@ -27,6 +27,7 @@ from .javasrc import ClassInfo
 from .metrics import decomposition_metrics
 from .proposer import Decomposition, Proposer
 from .reference import Reference
+from .traindata import MAX_MEMBERS, option_text
 from .verifiers import Decision, Verifier, VerifyItem
 
 
@@ -40,6 +41,7 @@ class PipelineConfig:
     repair: str = "proposer"  # step 4: who moves a rejected class: "proposer" (the LLM reconsiders) or "validator"
     move_margin: float = 0.2  # "validator" repair: move only if the best service beats the current one by this much
     context: str = "description+members"
+    rank_options: str = "description"  # "validator" repair: an option is the service description, or "members": its name and member classes
 
 
 def make_items(app: str, classes: Mapping[str, ClassInfo], decomposition: Decomposition,
@@ -139,7 +141,19 @@ def run_pipeline(app: str, classes: Mapping[str, ClassInfo], proposer: Proposer,
                 # The validator itself picks the destination: it ranks the rejected class against all
                 # services, and the class moves when the best service clearly beats the current one.
                 names = sorted(rejected)
-                ranking = verifier.rank(app, [classes[c] for c in names], decomposition.services) if names else []
+                if cfg.rank_options == "members":
+                    # Every option lists the classes now placed in that service (without the class in question),
+                    # the wording of the choice question in the pilot and of `decomp-verify assign`.
+                    placed: dict[str, list[str]] = {s: [] for s in decomposition.services}
+                    for c, s in sorted(before.items()):
+                        placed[s].append(c)
+                    ranking = []
+                    for fqcn in names:
+                        options = {s: option_text(s, [classes[c].short for c in placed[s] if c != fqcn][:MAX_MEMBERS],
+                                                  "members") for s in decomposition.services}
+                        ranking += verifier.rank(app, [classes[fqcn]], options)
+                else:
+                    ranking = verifier.rank(app, [classes[c] for c in names], decomposition.services) if names else []
                 for fqcn, ranks in zip(names, ranking):
                     best, p_best = max(ranks.items(), key=lambda kv: kv[1])
                     p_current = ranks.get(before[fqcn], 0.0)
