@@ -372,7 +372,7 @@ def main() -> None:
     p.add_argument("--out")
     p.add_argument("--model-repo", default="maxoven/decomp-validators-qwen3.5-4b",
                    help="Hugging Face repository or local directory with the fine-tuned models")
-    p.add_argument("--model-folder", default="openjev4b-lora-v2")
+    p.add_argument("--model-folder", default="qwen4b-lora-v2")
     p.add_argument("--config", help="use the [openjev] section of this config file instead of --model-repo")
     p.add_argument("--rounds", type=int, default=2, help="review rounds after the first placement")
     p.add_argument("--refine", type=int, default=0,

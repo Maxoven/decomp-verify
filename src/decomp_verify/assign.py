@@ -25,7 +25,7 @@ from .traindata import MAX_MEMBERS, option_text
 from .verifiers import Verifier, VerifyItem
 
 DEFAULT_REPO = "maxoven/decomp-validators-qwen3.5-4b"
-DEFAULT_FOLDER = "openjev4b-lora-v2"
+DEFAULT_FOLDER = "qwen4b-lora-v2"
 
 
 def classes_from_source(src_dir: Path) -> dict[str, ClassInfo]:

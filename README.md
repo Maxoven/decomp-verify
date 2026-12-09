@@ -226,8 +226,8 @@ text and package names hidden (`slurm/eval_ft.sbatch`; 6,758 yes/no pairs, 1,091
 | Qwen3.5-4B + LoRA (fresh head) | 0.975 | 0.937 | 0.844 | 0.044 | 0.326 |
 
 The fine-tuned plain Qwen is best on the yes/no question but fails on the choice question, whose options are
-worded differently from the training rows; OpenJev keeps working there. The two fine-tuned models are kept as a thesis
-artifact at https://huggingface.co/maxoven/decomp-validators-qwen3.5-4b (public; see
+worded differently from the training rows; OpenJev keeps working there. The fine-tuned models of both runs
+are kept as a thesis artifact at https://huggingface.co/maxoven/decomp-validators-qwen3.5-4b (public; see
 `runs/ft_models/README.md`).
 
 The injected-error experiment with these models (4.12.2026, `scripts/run_injection.py`,
@@ -258,6 +258,45 @@ accuracy after repair. Wording the repair options as bare service names, as in t
 nothing (end accuracy at 10 %: 0.927 / 0.928 / 0.922; at 30 %: 0.847 / 0.845 / 0.852). Full output, also
 per application set, in `runs/ft_inject/roihu_table.txt`; the runs without a validator and with the random
 one are in `runs/ft_inject/`.
+
+Second run, 9.12.2026: a larger training set and a changed recipe. `scripts/find_github_projects.py` and
+`scripts/mine_github.py` add 120 projects found with the GitHub search API (Java, recognised licence, at
+least 30 stars; a service is a build module with an application entry point; demo modules, libraries,
+collections of examples, copies and look-alikes of the test applications are filtered out, 34 repositories
+were excluded by hand). Together with the 33 projects of the first run: 153 projects, 48,046 pairs
+(`data/train/stats.json`), 28 projects held out for validation. In the training rows the options of the
+choice question are now worded in one of three ways (bare name, "The X microservice.", name with member
+classes), the model is evaluated every 400 steps and the best step is kept. About 4 hours per model.
+
+| Model | Training projects | AUROC | Accuracy | F1 | ECE | Choice top-1 |
+|---|---|---|---|---|---|---|
+| OpenJev 4B + LoRA v2 | 153 | 0.952 | 0.858 | 0.715 | 0.128 | 0.919 |
+| Qwen3.5-4B + LoRA v2 | 153 | 0.975 | 0.922 | 0.813 | 0.065 | 0.933 |
+| control: OpenJev 4B, new recipe | 33 | 0.969 | 0.910 | 0.796 | 0.070 | 0.911 |
+| control: Qwen3.5-4B, new recipe | 33 | 0.972 | 0.937 | 0.837 | 0.047 | 0.924 |
+
+The three option wordings repaired the choice question of the fine-tuned plain Qwen (0.326 -> 0.924 on the
+same 33 projects). Five times more training pairs added little on top of that (choice 0.924 -> 0.933) and
+made the yes/no question of the OpenJev-based model worse (AUROC 0.969 -> 0.952: it accepts more classes that
+belong elsewhere, 842 false acceptances against 470 for the first run).
+
+Injected errors again, now also with repair options that list the member classes of every service
+(`slurm/inject_ft.sbatch <tag> <config> members`); accuracy after validation, start 0.875 at 10 % and 0.678
+at 30 %, 3 seeds, 3,273 placements:
+
+| Validator | 10 %, options "The X microservice." | 10 %, options with members | 30 %, "The X microservice." | 30 %, with members |
+|---|---|---|---|---|
+| OpenJev 4B as is | 0.931 | 0.938 | 0.851 | 0.863 |
+| OpenJev 4B + LoRA (first run) | 0.927 | 0.933 | 0.844 | 0.861 |
+| Qwen3.5-4B + LoRA (first run) | 0.922 | 0.876 | 0.855 | 0.704 |
+| OpenJev 4B + LoRA v2 | 0.901 | 0.921 | 0.810 | 0.827 |
+| Qwen3.5-4B + LoRA v2 | 0.916 | 0.928 | 0.842 | 0.844 |
+| control: OpenJev 4B, new recipe, 33 projects | | 0.936 | | 0.846 |
+| control: Qwen3.5-4B, new recipe, 33 projects | | 0.930 | | 0.853 |
+
+Listing the members helps every validator except the first fine-tuned Qwen, which had never seen such
+options. No fine-tuned model repairs better than OpenJev as released. Full output:
+`runs/ft_inject/roihu_table_v2.txt`.
 
 ### 6. The generative baseline with reasoning switched on
 
@@ -301,6 +340,42 @@ and changes the quality little: the choice question improves (0.905 -> 0.933), t
 same, the calibration gets worse (the probabilities move to 0 and 1), and the model still rejects too many
 correct placements. In 42 % of the yes/no questions the reasoning did not finish within 1,024 tokens and was
 cut off before the answer.
+
+### 7. The validator on its own: `decomp-verify assign`
+
+The fine-tuned models can place classes without an LLM (`src/decomp_verify/assign.py`):
+
+```bash
+pip install "decomp-verify[assign] @ git+https://github.com/Maxoven/decomp-verify"
+decomp-verify assign --src path/to/java/project --services services.json --out assignment.json
+```
+
+`services.json` maps a service name to a description (may be empty) or to
+`{"description": "...", "classes": ["KnownClass", ...]}`; `examples/jpetstore_services.json` is an example.
+The model is downloaded from https://huggingface.co/maxoven/decomp-validators-qwen3.5-4b (folder
+`qwen4b-lora-v2` by default, `--model-folder` for another one). Every class is first placed with the choice
+question; then every placement is checked with the yes/no question and rejected classes are ranked again
+against the current members of the services.
+
+Measured on the ten applications with the reference services (`scripts/assign_bench.py`,
+`slurm/assign_bench.sbatch`): share of classes that end in a reference service, when the services are given
+by name only (1,091 classes) and when three classes of every service are known (949 remaining classes).
+
+| Validator | Names only | Three known classes per service |
+|---|---|---|
+| OpenJev 4B as is | 0.778 | 0.763 |
+| Qwen3.5-4B, no reasoning, answer from logits | 0.796 | 0.838 |
+| OpenJev 4B + LoRA (first run) | 0.801 | 0.821 |
+| Qwen3.5-4B + LoRA (first run) | 0.757 | 0.412 |
+| OpenJev 4B + LoRA v2 | 0.704 | 0.833 |
+| Qwen3.5-4B + LoRA v2 | 0.785 | 0.873 |
+| control: OpenJev 4B, new recipe, 33 projects | 0.764 | 0.812 |
+| control: Qwen3.5-4B, new recipe, 33 projects | 0.798 | 0.862 |
+
+With names only all validators are close to each other; with a few known classes per service the fine-tuned
+Qwen v2 is the best and about three times faster than the generative Qwen (0.19 s against 0.6 s per class
+for the whole procedure). Extra passes that rank every class again against the current members (`--refine`)
+did not help: 0.778 -> 0.742 for OpenJev as is and 0.785 -> 0.781 for Qwen v2 with names only.
 
 ### How quality is measured
 

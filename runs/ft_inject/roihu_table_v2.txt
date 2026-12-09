@@ -1,0 +1,66 @@
+Injected errors, second fine-tuning run (9.12.2026). Output of scripts/injection_table.py on Roihu, all ten
+applications, seeds 0-2, reference services, skeleton only, package hidden. v1 = first run (33 projects),
+v2 = second run (153 projects), msr = control (33 projects, recipe of the second run).
+
+Repair options "The <name> microservice." (jobs 3709625-3709627, 3812567, 3812568)
+== rate 0
+openjev     wrong=  93 fixed= 13 broken= 61 rej= 258 acc 0.972->0.957 | prec=0.116 rec=0.237 auroc=0.775 dest=16/22
+openjev-v1  wrong=  93 fixed=  1 broken= 47 rej= 179 acc 0.972->0.958 | prec=0.109 rec=0.151 auroc=0.838 dest=7/14
+qwen-v1     wrong=  93 fixed=  8 broken= 65 rej= 252 acc 0.972->0.954 | prec=0.104 rec=0.226 auroc=0.794 dest=9/21
+openjev-v2  wrong=  93 fixed= 11 broken=102 rej= 244 acc 0.972->0.944 | prec=0.131 rec=0.258 auroc=0.784 dest=11/24
+qwen-v2     wrong=  93 fixed=  4 broken= 98 rej= 279 acc 0.972->0.943 | prec=0.152 rec=0.333 auroc=0.840 dest=4/31
+== rate 0.1
+openjev     wrong= 408 fixed=230 broken= 48 rej= 501 acc 0.875->0.931 | prec=0.675 rec=0.691 auroc=0.920 dest=241/282
+openjev-v1  wrong= 408 fixed=216 broken= 47 rej= 452 acc 0.875->0.927 | prec=0.703 rec=0.662 auroc=0.942 dest=224/270
+qwen-v1     wrong= 408 fixed=213 broken= 60 rej= 555 acc 0.875->0.922 | prec=0.643 rec=0.745 auroc=0.940 dest=229/304
+openjev-v2  wrong= 408 fixed=177 broken= 92 rej= 524 acc 0.875->0.901 | prec=0.655 rec=0.713 auroc=0.927 dest=200/291
+qwen-v2     wrong= 408 fixed=220 broken= 88 rej= 568 acc 0.875->0.916 | prec=0.662 rec=0.772 auroc=0.947 dest=233/315
+== rate 0.3
+openjev     wrong=1054 fixed=598 broken= 32 rej= 969 acc 0.678->0.851 | prec=0.870 rec=0.714 auroc=0.941 dest=622/753
+openjev-v1  wrong=1054 fixed=576 broken= 34 rej= 901 acc 0.678->0.844 | prec=0.893 rec=0.694 auroc=0.946 dest=608/732
+qwen-v1     wrong=1054 fixed=626 broken= 45 rej=1094 acc 0.678->0.855 | prec=0.877 rec=0.810 auroc=0.953 dest=663/854
+openjev-v2  wrong=1054 fixed=500 broken= 69 rej= 962 acc 0.678->0.810 | prec=0.860 rec=0.714 auroc=0.931 dest=546/753
+qwen-v2     wrong=1054 fixed=604 broken= 67 rej=1065 acc 0.678->0.842 | prec=0.854 rec=0.783 auroc=0.956 dest=647/825
+
+Repair options with the member classes of every service (jobs 3813451-3813453, 3814577-3814580)
+== rate 0.1
+openjev     wrong= 408 fixed=257 broken= 53 rej= 489 acc 0.875->0.938 | prec=0.675 rec=0.691 auroc=0.920 dest=260/282
+openjev-v1  wrong= 408 fixed=243 broken= 54 rej= 453 acc 0.875->0.933 | prec=0.703 rec=0.662 auroc=0.942 dest=246/270
+qwen-v1     wrong= 408 fixed= 31 broken= 28 rej= 584 acc 0.875->0.876 | prec=0.643 rec=0.745 auroc=0.940 dest=100/304
+openjev-msr wrong= 408 fixed=244 broken= 47 rej= 466 acc 0.875->0.936 | prec=0.688 rec=0.708 auroc=0.941 dest=260/289
+qwen-msr    wrong= 408 fixed=254 broken= 74 rej= 630 acc 0.875->0.930 | prec=0.614 rec=0.784 auroc=0.948 dest=276/320
+openjev-v2  wrong= 408 fixed=229 broken= 78 rej= 498 acc 0.875->0.921 | prec=0.655 rec=0.713 auroc=0.927 dest=247/291
+qwen-v2     wrong= 408 fixed=248 broken= 76 rej= 542 acc 0.875->0.928 | prec=0.662 rec=0.772 auroc=0.947 dest=273/315
+== rate 0.3
+openjev     wrong=1054 fixed=644 broken= 38 rej= 965 acc 0.678->0.863 | prec=0.870 rec=0.714 auroc=0.941 dest=651/753
+openjev-v1  wrong=1054 fixed=634 broken= 34 rej= 897 acc 0.678->0.861 | prec=0.893 rec=0.694 auroc=0.946 dest=642/732
+qwen-v1     wrong=1054 fixed=115 broken= 29 rej=1158 acc 0.678->0.704 | prec=0.877 rec=0.810 auroc=0.953 dest=254/854
+openjev-msr wrong=1054 fixed=579 broken= 30 rej= 922 acc 0.678->0.846 | prec=0.882 rec=0.710 auroc=0.942 dest=626/748
+qwen-msr    wrong=1054 fixed=627 broken= 53 rej=1220 acc 0.678->0.853 | prec=0.837 rec=0.837 auroc=0.954 dest=730/882
+openjev-v2  wrong=1054 fixed=539 broken= 50 rej= 973 acc 0.678->0.827 | prec=0.860 rec=0.714 auroc=0.931 dest=612/753
+qwen-v2     wrong=1054 fixed=589 broken= 45 rej=1078 acc 0.678->0.844 | prec=0.854 rec=0.783 auroc=0.956 dest=694/825
+
+Qwen3.5-4B as the validator with and without reasoning, seed 0 only, repair options "The <name> microservice."
+(jobs 3802980, 3803157; OpenJev row = seed 0 of job 3709625)
+== rate 0.1
+qwen        n=1091 wrong=133 fixed= 81 broken= 91 rej= 439 acc 0.878->0.869 s/dec=0.24 tok/dec=0   | prec=0.351 rec=0.842 auroc=0.901 dest=83/112
+qwen-think  n=1091 wrong=133 fixed= 87 broken=105 rej= 441 acc 0.878->0.862 s/dec=2.82 tok/dec=950 | prec=0.347 rec=0.865 auroc=0.910 dest=88/115
+openjev     n=1091 wrong=133 fixed= 77 broken= 16 rej= 160 acc 0.878->0.934 s/dec=0.08 tok/dec=0   | prec=0.667 rec=0.692 auroc=0.924 dest=81/92
+== rate 0.3
+qwen        n=1091 wrong=350 fixed=239 broken= 79 rej= 700 acc 0.679->0.826 s/dec=0.22 tok/dec=0   | prec=0.610 rec=0.943 auroc=0.931 dest=244/330
+qwen-think  n=1091 wrong=350 fixed=269 broken= 93 rej= 656 acc 0.679->0.841 s/dec=2.32 tok/dec=938 | prec=0.643 rec=0.966 auroc=0.943 dest=271/338
+openjev     n=1091 wrong=350 fixed=206 broken= 10 rej= 320 acc 0.679->0.859 s/dec=0.08 tok/dec=0   | prec=0.886 rec=0.734 auroc=0.948 dest=214/257
+
+decomp-verify assign against the reference decompositions (scripts/assign_bench.py; jobs 3813963, 3813964,
+3814576): accuracy after the first placement -> after the review rounds
+validator      names only (n=1091)   three known classes per service (n=949)
+openjev        0.771 -> 0.778        0.682 -> 0.763
+qwen (logit)   0.735 -> 0.796        0.817 -> 0.838
+openjev-v1     0.793 -> 0.801        0.807 -> 0.821
+qwen-v1        0.754 -> 0.757        0.387 -> 0.412
+openjev-msr    0.743 -> 0.764        0.792 -> 0.812
+qwen-msr       0.762 -> 0.798        0.830 -> 0.862
+openjev-v2     0.683 -> 0.704        0.846 -> 0.833
+qwen-v2        0.780 -> 0.785        0.880 -> 0.873
+With three refinement passes, names only (jobs 3814594, 3814595, stopped after these rows):
+openjev 0.771 -> 0.741 -> 0.742; qwen-v2 0.780 -> 0.781 -> 0.781

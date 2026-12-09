@@ -2,7 +2,7 @@
 # Stand-alone use of a fine-tuned validator, loaded from the Hugging Face Hub: place the classes of JPetStore
 # into three given services and compare with the reference decomposition.
 #
-#     sbatch slurm/assign_smoke.sbatch [model folder, default openjev4b-lora-v2]
+#     sbatch slurm/assign_smoke.sbatch [model folder, default qwen4b-lora-v2]
 #
 #SBATCH --job-name=assign-smoke
 #SBATCH --account=project_2022875
@@ -16,7 +16,7 @@
 set -euo pipefail
 source slurm/env.sh
 mkdir -p logs
-FOLDER="${1:-openjev4b-lora-v2}"
+FOLDER="${1:-qwen4b-lora-v2}"
 OUT="$RUNS_DIR/assign_smoke_${SLURM_JOB_ID}.json"
 decomp-verify assign --src data/summaries/jpetstore.json --app jpetstore --services examples/jpetstore_services.json \
     --model-folder "$FOLDER" --hide-package --out "$OUT"
