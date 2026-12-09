@@ -85,8 +85,17 @@ def main() -> None:
     val_pairs = load_pairs(Path(args.pairs), "validation")
     if args.limit_pairs:
         train_pairs = random.Random(args.seed).sample(train_pairs, min(args.limit_pairs, len(train_pairs)))
-    if args.eval_limit:
-        val_pairs = random.Random(args.seed).sample(val_pairs, min(args.eval_limit, len(val_pairs)))
+    if args.eval_limit:  # whole classes (all pairs of a class), so that the choice question can be asked too
+        by_class: dict[tuple, list[dict]] = {}
+        for p in val_pairs:
+            by_class.setdefault((p["project"], p["fqcn"]), []).append(p)
+        keys = sorted(by_class)
+        random.Random(args.seed).shuffle(keys)
+        val_pairs = []
+        for key in keys:
+            if len(val_pairs) >= args.eval_limit:
+                break
+            val_pairs += by_class[key]
     rows = nli_examples(train_pairs, summaries, rank=not args.no_rank, rank_wording=args.rank_wording)
 
     kw = {k: v for k, v in (("subfolder", args.subfolder), ("revision", args.revision)) if v}
