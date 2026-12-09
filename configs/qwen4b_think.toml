@@ -3,3 +3,4 @@
 [logit]
 enable_thinking = true
 max_think_tokens = 1024
+think_batch = 32  # questions reasoned about at the same time (1 = one at a time)

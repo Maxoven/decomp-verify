@@ -195,23 +195,22 @@ def test_injected_errors_are_found_and_fixed_by_an_oracle(tmp_path):
     assert result["metrics_final"]["assignment_accuracy"] == 1.0
 
 
-def test_reasoning_stop_rule():
-    """The reasoning mode of LogitVerifier stops at the first answer token after the thinking block."""
+def test_reasoning_rows():
+    """What LogitVerifier makes of a generated reasoning row before it reads the answer."""
     from decomp_verify.verifiers import LogitVerifier
 
-    OPEN, CLOSE, NEWLINE, WORD, YES = 1, 2, 3, 4, 5
+    CLOSE, PAD, NEWLINE, WORD = 2, 0, 3, 4
     v = object.__new__(LogitVerifier)
-    v._think_open, v._think_close = OPEN, CLOSE
-    v._whitespace = {NEWLINE: True, WORD: False, YES: False, OPEN: False, CLOSE: False}
-    # the template opened the block: reasoning, close, blank line, answer
-    assert not v._answered([], True)
-    assert not v._answered([WORD, WORD], True)
-    assert not v._answered([WORD, CLOSE], True)
-    assert not v._answered([WORD, CLOSE, NEWLINE], True)
-    assert v._answered([WORD, CLOSE, NEWLINE, YES], True)
-    # the model opens the block itself
-    assert not v._answered([OPEN, NEWLINE, WORD], False)
-    assert v._answered([OPEN, WORD, CLOSE, NEWLINE, YES], False)
-    # the model answers without reasoning
-    assert not v._answered([NEWLINE], False)
-    assert v._answered([NEWLINE, YES], False)
+    v._think_close, v._specials = CLOSE, {CLOSE, PAD}
+    v._tail_closed, v._tail_forced = [CLOSE, NEWLINE, NEWLINE], [NEWLINE, CLOSE, NEWLINE, NEWLINE]
+    # the model closed its thinking block; the rest of the row is padding
+    full, detail = v._finish_row([9, 9], [WORD, WORD, NEWLINE, CLOSE, PAD, PAD])
+    assert full == [9, 9, WORD, WORD, NEWLINE, CLOSE, NEWLINE, NEWLINE]
+    assert detail == {"new_tokens": 4, "forced_close": False}
+    # the token budget ran out: the block is closed for the model
+    full, detail = v._finish_row([9], [WORD, WORD, WORD])
+    assert full == [9, WORD, WORD, WORD, NEWLINE, CLOSE, NEWLINE, NEWLINE]
+    assert detail == {"new_tokens": 3, "forced_close": True}
+    # the model ended its turn without closing the block
+    full, detail = v._finish_row([9], [WORD, PAD, PAD])
+    assert full == [9, WORD, NEWLINE, CLOSE, NEWLINE, NEWLINE] and detail["forced_close"]

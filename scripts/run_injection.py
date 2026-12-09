@@ -54,7 +54,8 @@ for rate in args.rates:
                 continue
             proposer = Proposer(make_llm(cfg["proposer"], "proposer", run_dir, seed, cache_dir), None)
             verifier = shared or make_verifier(args.mode, cfg, run_dir, seed, context=args.context)
-            for counter in ("seconds", "decisions", "forward_passes", "truncated"):  # usage per run, not cumulative
+            for counter in ("seconds", "decisions", "forward_passes", "truncated", "generated_tokens",
+                            "forced_closes"):  # usage per run, not cumulative
                 if hasattr(verifier, counter):
                     setattr(verifier, counter, 0)
             result = run_pipeline(app, classes, proposer, verifier, pipeline_cfg, reference, run_dir,

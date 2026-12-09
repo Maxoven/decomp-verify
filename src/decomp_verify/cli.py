@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import time
 import tomllib
 from dataclasses import asdict
@@ -170,6 +171,9 @@ def cmd_score_pairs(args) -> None:
                                     members="members" in args.context)
             if args.limit:
                 pairs = pairs[: args.limit]
+            if args.sample and len(pairs) > args.sample:
+                keep = sorted(random.Random(f"{args.seed}:{app}").sample(range(len(pairs)), args.sample))
+                pairs = [pairs[i] for i in keep]
             decisions = verifier.score([item for item, _ in pairs])
             labels, probs = [label for _, label in pairs], [d.p_yes for d in decisions]
             for d, label in zip(decisions, labels):
@@ -205,9 +209,15 @@ def cmd_score_choice(args) -> None:
                                       members="members" in args.context)
             if args.limit:
                 tasks = tasks[: args.limit]
+            if args.sample and len(tasks) > args.sample:
+                keep = sorted(random.Random(f"{args.seed}:{app}").sample(range(len(tasks)), args.sample))
+                tasks = [tasks[i] for i in keep]
             hits, mass = 0, 0.0
-            for cls, services, correct in tasks:
-                probabilities = verifier.rank(app, [cls], services)[0]
+            if hasattr(verifier, "rank_tasks"):  # all questions of the application in one call (batches)
+                ranked = verifier.rank_tasks(app, [(cls, services) for cls, services, _ in tasks])
+            else:
+                ranked = [verifier.rank(app, [cls], services)[0] for cls, services, _ in tasks]
+            for (cls, services, correct), probabilities in zip(tasks, ranked):
                 chosen = max(probabilities, key=probabilities.get)
                 hits += chosen in correct
                 mass += sum(probabilities[s] for s in correct)
@@ -344,6 +354,8 @@ def main() -> None:
         p.add_argument("--out")
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--limit", type=int, default=0, help="only the first N items per app (smoke tests)")
+        p.add_argument("--sample", type=int, default=0,
+                       help="at most N items per app, drawn at random with --seed (for slow validators)")
         p.set_defaults(fn=fn)
 
     p = sub.add_parser("run")

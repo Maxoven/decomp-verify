@@ -13,8 +13,10 @@ Configurations:
   openjev-4b, batch 1      one prompt per forward pass, as the base model below
   logit Qwen3.5-4B         the untuned base model read through its answer-token logits (always one at a time)
   openjev-4b, batch 16     OpenJev as it is normally run
-  logit Qwen3.5-4B, think  the base model with reasoning switched on (configs/qwen4b_think.toml); it answers
-                           only the first --think-n questions, because one decision takes seconds
+  logit Qwen3.5-4B, think  the base model with reasoning switched on (configs/qwen4b_think.toml), one question
+                           at a time; it answers only the first --think-n questions, once, because one
+                           decision takes most of a minute
+  ..., think, batch 32     the same with 32 questions reasoned about at a time (first --think-batch-n questions)
   ft:<config>              a fine-tuned validator given by its config file, batch 1 (e.g. ft:configs/ft_qwen4b.toml)
 """
 import argparse
@@ -74,7 +76,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--validators", nargs="+",
                         default=["openjev-4b-bs1", "logit-qwen3.5-4b-bs1", "openjev-4b-bs16"])
-    parser.add_argument("--think-n", type=int, default=100, help="questions answered by a reasoning validator")
+    parser.add_argument("--think-n", type=int, default=24,
+                        help="questions answered by the reasoning validator one at a time")
+    parser.add_argument("--think-batch-n", type=int, default=192,
+                        help="questions answered by the reasoning validator in batches")
+    parser.add_argument("--think-repeats", type=int, default=1)
     args = parser.parse_args()
 
     import torch
@@ -99,22 +105,25 @@ def main() -> None:
             return OpenJevVerifier(context="members", **{**cfg["openjev"], "batch_size": int(name.split("bs")[1])})
         if name.startswith("ft:"):
             return OpenJevVerifier(context="members", **{**load_config(name[3:])["openjev"], "batch_size": 1})
-        if name.endswith("think"):
-            return LogitVerifier(context="members", **load_config("configs/qwen4b_think.toml")["logit"])
+        if "think" in name:
+            batch = int(name.split("bs")[1]) if "bs" in name.split("think")[1] else 1
+            return LogitVerifier(context="members", **{**load_config("configs/qwen4b_think.toml")["logit"],
+                                                       "think_batch": batch})
         return LogitVerifier(context="members", **cfg["logit"])
 
     all_items = items
     for name in args.validators:
         verifier = build(name)
-        thinking = name.endswith("think")
-        items = all_items[: args.think_n] if thinking else all_items
-        verifier.score(warmup[:4] if thinking else warmup)
+        thinking = "think" in name
+        batched = thinking and verifier.think_batch > 1
+        items = all_items[: args.think_batch_n if batched else args.think_n] if thinking else all_items
+        verifier.score((warmup[: verifier.think_batch] if batched else warmup[:1]) if thinking else warmup)
         torch.cuda.synchronize()
         time.sleep(3)
         t0 = time.time()
         time.sleep(10)
         idle = meter.window(t0, time.time())
-        for repeat in range(args.repeats):
+        for repeat in range(args.think_repeats if thinking else args.repeats):
             passes_before = verifier.forward_passes
             tokens_before = getattr(verifier, "generated_tokens", 0)
             torch.cuda.synchronize()
@@ -141,7 +150,8 @@ def main() -> None:
     meter.stop()
 
     (out_dir / "energy_bench.json").write_text(json.dumps(
-        {"n": len(all_items), "think_n": args.think_n, "repeats": args.repeats, "descriptions": args.descriptions, "mean_state_chars":
+        {"n": len(all_items), "think_n": args.think_n, "think_batch_n": args.think_batch_n,
+         "think_repeats": args.think_repeats, "repeats": args.repeats, "descriptions": args.descriptions, "mean_state_chars":
          sum(chars) / len(chars), "gpu": torch.cuda.get_device_name(0), "rows": rows}, indent=2) + "\n",
         encoding="utf-8")
     print("\nvalidator                 s/dec   J/dec  J/dec above idle  mean W  peak W  passes/dec  tokens/dec")

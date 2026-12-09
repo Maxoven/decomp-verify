@@ -70,6 +70,18 @@ EVAL_REPO_WORDS = ("petclinic", "jpetstore", "partsunlimited", "acmeair", "passj
                    "train-ticket")  # Train Ticket is kept out as a later, larger test case
 
 
+# A module with one of these is a deployable service, not a library (used for projects found on GitHub, for
+# which nobody has counted the microservices).
+ENTRY_ANNOTATIONS = {"@SpringBootApplication", "@SpringCloudApplication", "@EnableAutoConfiguration", "@QuarkusMain",
+                     "@EnableEurekaServer", "@EnableConfigServer", "@EnableZuulProxy", "@EnableDiscoveryClient"}
+MAX_SERVICES = 40  # GitHub projects with more service modules than this are frameworks or collections
+
+
+def has_entry_point(declaration: dict) -> bool:
+    return (bool(ENTRY_ANNOTATIONS & set(declaration["annotations"]))
+            or any(m.startswith("main(String[]") for m in declaration["methods"]))
+
+
 def is_shared(module_name: str) -> bool:
     name = module_name.lower()
     tokens = set(re.split(r"[-_.]", name))
@@ -99,8 +111,12 @@ def find_services(project_dir: Path) -> dict[str, Path]:
     return services
 
 
-def mine_project(project_dir: Path, seed: int = 0) -> tuple[dict[str, ClassInfo], dict[str, str], dict] | None:
-    """Skeletons, class -> service, and statistics for one project; None if the project is not usable."""
+def mine_project(project_dir: Path, seed: int = 0,
+                 require_entry: bool = False) -> tuple[dict[str, ClassInfo], dict[str, str], dict] | None:
+    """Skeletons, class -> service, and statistics for one project; None if the project is not usable.
+
+    ``require_entry``: only modules with an application entry point (``has_entry_point``) count as services.
+    """
     name = project_dir.name
     stats = {"project": name}
     if any(word in name.lower() for word in EVAL_REPO_WORDS) or name in EXCLUDED_PROJECTS:
@@ -108,6 +124,7 @@ def mine_project(project_dir: Path, seed: int = 0) -> tuple[dict[str, ClassInfo]
     raw: dict[str, dict] = {}
     owner: dict[str, str] = {}
     duplicated: set[str] = set()
+    entry: set[str] = set()
     for service, java_root in find_services(project_dir).items():
         for path in sorted(java_root.rglob("*.java")):
             if path.name in ("package-info.java", "module-info.java"):
@@ -117,6 +134,8 @@ def mine_project(project_dir: Path, seed: int = 0) -> tuple[dict[str, ClassInfo]
             except (OSError, ValueError, RecursionError):
                 continue
             for d in declarations:
+                if has_entry_point(d):
+                    entry.add(service)
                 if d["fqcn"] in owner and owner[d["fqcn"]] != service:
                     duplicated.add(d["fqcn"])
                     continue
@@ -128,6 +147,10 @@ def mine_project(project_dir: Path, seed: int = 0) -> tuple[dict[str, ClassInfo]
     for fqcn in duplicated:
         raw.pop(fqcn, None)
         owner.pop(fqcn, None)
+    if require_entry:
+        for fqcn in [c for c, service in owner.items() if service not in entry]:
+            raw.pop(fqcn)
+            owner.pop(fqcn)
     # Classes that carry nothing but a name (marker interfaces, empty exceptions, annotations), and boilerplate
     # that every service has its own copy of (same class name in two or more services), are not used.
     where: dict[str, set[str]] = {}
@@ -143,7 +166,7 @@ def mine_project(project_dir: Path, seed: int = 0) -> tuple[dict[str, ClassInfo]
         sizes[service] = sizes.get(service, 0) + 1
     keep = {s for s, n in sizes.items() if n >= MIN_CLASSES}
     owner = {c: s for c, s in owner.items() if s in keep}
-    if len(keep) < 2:
+    if len(keep) < 2 or (require_entry and len(keep) > MAX_SERVICES):
         return None
 
     universe = set(owner)

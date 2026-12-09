@@ -23,7 +23,7 @@ messages = [{"role": "system", "content": verifier.SYSTEM}, {"role": "user", "co
 for thinking in (True, False):
     text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=thinking)
     print(f"template tail, enable_thinking={thinking}: {text[-120:]!r}")
-print("think tokens:", verifier._think_open, verifier._think_close, "| yes ids", verifier._token_ids("yes"),
+print("think close token:", verifier._think_close, "| stop ids", verifier._stop_ids, "| yes ids", verifier._token_ids("yes"),
       "| no ids", verifier._token_ids("no"))
 
 ref, classes = load_reference(APP), get_classes(APP)
@@ -37,8 +37,7 @@ for (item, label), d in zip(pairs, decisions):
     print(f"label={label} p_yes={d.p_yes:.3f} {item.cls.short} -> {item.service} | {json.dumps(d.raw)} "
           f"| {d.seconds:.1f} s")
 print(f"yes/no: {len(decisions)} decisions, {elapsed:.1f} s, {verifier.generated_tokens} generated tokens, "
-      f"{verifier.generated_tokens / elapsed:.1f} tokens/s, forced closes {verifier.forced_closes}, "
-      f"direct answers {verifier.direct_answers}")
+      f"{verifier.generated_tokens / elapsed:.1f} tokens/s, forced closes {verifier.forced_closes}")
 
 before = verifier.generated_tokens
 start = time.perf_counter()

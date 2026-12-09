@@ -298,23 +298,26 @@ class LogitVerifier:
     OpenJev 4B was fine-tuned from. Prompts are scored one at a time: Qwen3.5 has recurrent linear-attention
     layers, so padded batches are avoided.
 
-    With ``enable_thinking`` the model first reasons: text is generated greedily until the thinking block is
-    closed, and the probability is read from the logits of the first answer token after it. At most
-    ``max_think_tokens`` are generated; if the block is still open then, it is closed for the model and the
-    answer is read with one more forward pass (counted in ``forced_closes``).
+    With ``enable_thinking`` the model first reasons. The reasoning is generated greedily until the model
+    closes its thinking block, at most ``max_think_tokens`` tokens; if the block is still open then, it is
+    closed for the model (counted in ``forced_closes``). The probability is then read with one more forward
+    pass, from the logits of the first token after the block. ``think_batch`` questions are reasoned about
+    at the same time (left-padded batch); 1 means one question at a time.
     """
 
     SYSTEM = "You review one step of a monolith-to-microservices migration. Answer exactly as instructed."
+    BATCH_TOKENS = 80_000  # upper limit of rows x (prompt + reasoning) tokens in one reasoning batch
 
     def __init__(self, model: str = "Qwen/Qwen3.5-4B", revision: str | None = None, device: str = "cuda",
                  dtype: str = "bfloat16", max_len: int = 8192, enable_thinking: bool = False,
-                 max_think_tokens: int = 1024, keep_samples: int = 40, context: str = "description+members"):
+                 max_think_tokens: int = 1024, think_batch: int = 1, keep_samples: int = 40,
+                 context: str = "description+members"):
         import torch
         import transformers
 
         self.torch = torch
         self.name, self.context, self.max_len, self.device = f"logit:{model}", context, max_len, device
-        self.enable_thinking, self.max_think_tokens = enable_thinking, max_think_tokens
+        self.enable_thinking, self.max_think_tokens, self.think_batch = enable_thinking, max_think_tokens, think_batch
         if enable_thinking:
             self.name += ":think"
         self.tok = transformers.AutoTokenizer.from_pretrained(model, revision=revision)
@@ -326,16 +329,24 @@ class LogitVerifier:
         self.model.to(device).eval()
         self.config = {"model": model, "revision": revision, "device": device, "dtype": dtype,
                        "max_len": max_len, "enable_thinking": enable_thinking,
-                       **({"max_think_tokens": max_think_tokens} if enable_thinking else {})}
+                       **({"max_think_tokens": max_think_tokens, "think_batch": think_batch}
+                          if enable_thinking else {})}
         self.seconds, self.decisions, self.forward_passes, self.truncated = 0.0, 0, 0, 0
-        self.generated_tokens, self.forced_closes, self.direct_answers = 0, 0, 0
+        self.generated_tokens, self.forced_closes = 0, 0
         self.samples: list[dict] = []  # the first ``keep_samples`` reasoning texts, for reading
         self.keep_samples = keep_samples
         self.last: dict = {}  # details of the most recent decision (thinking mode)
         self._ids: dict[str, list[int]] = {}
         if enable_thinking:
-            self._think_open, self._think_close = (self._special("<think>"), self._special("</think>"))
-            self._whitespace: dict[int, bool] = {}
+            self._think_close = self._special("</think>")
+            self._specials = set(self.tok.all_special_ids)
+            self._pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
+            end_of_turn = self.tok.convert_tokens_to_ids("<|im_end|>")
+            self._stop_ids = sorted({self._think_close, self.tok.eos_token_id, self._pad}
+                                    | ({end_of_turn} if isinstance(end_of_turn, int) and end_of_turn >= 0 else set()))
+            blank = self.tok.encode("\n\n", add_special_tokens=False)
+            self._tail_closed = [self._think_close] + blank
+            self._tail_forced = self.tok.encode("\n", add_special_tokens=False) + [self._think_close] + blank
 
     def _special(self, text: str) -> int:
         ids = self.tok.encode(text, add_special_tokens=False)
@@ -343,78 +354,74 @@ class LogitVerifier:
             raise ValueError(f"{text!r} is not a single token of this tokenizer: {ids}")
         return ids[0]
 
-    def _is_space(self, token_id: int) -> bool:
-        if token_id not in self._whitespace:
-            self._whitespace[token_id] = self.tok.decode([token_id]).strip() == ""
-        return self._whitespace[token_id]
+    def _finish_row(self, prompt: list[int], row: list[int]) -> tuple[list[int], dict]:
+        """``row``: the tokens generated after ``prompt``. It ends where the model closed its thinking block,
+        at the token budget, or (padded after that) at an end-of-turn token. Returns the full input for
+        reading the answer and the details of this decision."""
+        closed = self._think_close in row
+        reasoning = [t for t in (row[: row.index(self._think_close)] if closed else row) if t not in self._specials]
+        detail = {"new_tokens": len(reasoning) + int(closed), "forced_close": not closed}
+        return prompt + reasoning + (self._tail_closed if closed else self._tail_forced), detail
 
-    def _answered(self, new: list[int], prompt_open: bool) -> bool:
-        """True once ``new`` (the generated tokens) ends with the first token of the answer."""
-        if not new:
-            return False
-        last = new[-1]
-        if self._think_close in new:
-            return last != self._think_close and not self._is_space(last)
-        if not prompt_open:  # the model may answer without opening a thinking block
-            first = next((t for t in new if not self._is_space(t)), None)
-            return first is not None and first != self._think_open
-        return False
+    def _pad_left(self, rows: list[list[int]]):
+        torch, width = self.torch, max(len(r) for r in rows)
+        ids = torch.full((len(rows), width), self._pad, dtype=torch.long)
+        mask = torch.zeros((len(rows), width), dtype=torch.long)
+        for i, row in enumerate(rows):
+            ids[i, width - len(row):] = torch.tensor(row, dtype=torch.long)
+            mask[i, width - len(row):] = 1
+        return ids.to(self.device), mask.to(self.device)
 
-    def _reasoned_logits(self, ids):
-        """Generate the reasoning, return the logits of the first answer token (thinking mode)."""
-        import transformers
-
-        torch, verifier = self.torch, self
-        ids = ids.to(self.device)
-        n_prompt = ids.shape[1]
-        prompt_open = self._think_open in ids[0, -8:].tolist()
-
-        class Capture(transformers.LogitsProcessor):
-            scores = None
-
-            def __call__(self, input_ids, scores):
-                self.scores = scores
-                return scores
-
-        class Stop(transformers.StoppingCriteria):
-            def __call__(self, input_ids, scores, **kwargs):
-                done = verifier._answered(input_ids[0, n_prompt:].tolist(), prompt_open)
-                return torch.full((input_ids.shape[0],), done, dtype=torch.bool, device=input_ids.device)
-
-        capture = Capture()
+    def _reason(self, prompts: list[list[int]]) -> tuple[list, list[dict]]:
+        """Reasoning for one batch of prompts; the answer-token logits and the details of every row."""
+        torch = self.torch
+        ids, mask = self._pad_left(prompts)
         with torch.inference_mode():
-            out = self.model.generate(
-                input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=False,
-                max_new_tokens=self.max_think_tokens, logits_processor=transformers.LogitsProcessorList([capture]),
-                stopping_criteria=transformers.StoppingCriteriaList([Stop()]),
-                pad_token_id=self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id)
-        new = out[0, n_prompt:].tolist()
-        self.forward_passes += len(new)
-        self.generated_tokens += len(new)
-        forced = not self._answered(new, prompt_open)
-        if forced:  # budget used up, or the model stopped without an answer: close the block and ask again
-            self.forced_closes += 1
-            specials = set(self.tok.all_special_ids) - {self._think_open, self._think_close}
-            kept = [t for t in new if t not in specials]
-            if self._think_close in kept:
-                kept = kept[: kept.index(self._think_close) + 1]
-                tail = self.tok.encode("\n\n", add_special_tokens=False)
-            else:
-                opener = [] if prompt_open or self._think_open in kept else [self._think_open]
-                tail = self.tok.encode("\n</think>\n\n", add_special_tokens=False)
-                kept = opener + kept
-            full = torch.cat([ids, torch.tensor([kept + tail], device=self.device)], dim=1)
+            out = self.model.generate(input_ids=ids, attention_mask=mask, do_sample=False,
+                                      max_new_tokens=self.max_think_tokens, eos_token_id=self._stop_ids,
+                                      pad_token_id=self._pad)
+        finished = [self._finish_row(prompt, row) for prompt, row in zip(prompts, out[:, ids.shape[1]:].tolist())]
+        del out
+        logits = []
+        for i in range(0, len(finished), 4):  # few rows at a time: the logits of every position are computed
+            ids, mask = self._pad_left([full for full, _ in finished[i:i + 4]])
             with torch.inference_mode():
-                logits = self.model(input_ids=full).logits[0, -1].float()
-            self.forward_passes += 1
-        else:
-            logits = capture.scores[0].float()
-            if self._think_close not in new:
-                self.direct_answers += 1
-        self.last = {"new_tokens": len(new), "forced_close": forced}
-        if len(self.samples) < self.keep_samples:
-            self.samples.append({**self.last, "text": self.tok.decode(new)})
-        return logits
+                logits += list(self.model(input_ids=ids, attention_mask=mask).logits[:, -1].float())
+        for (full, detail), prompt in zip(finished, prompts):
+            self.generated_tokens += detail["new_tokens"]
+            self.forward_passes += detail["new_tokens"] + 1
+            self.forced_closes += int(detail["forced_close"])
+            if len(self.samples) < self.keep_samples:
+                self.samples.append({**detail, "text": self.tok.decode(full[len(prompt):])})
+        return logits, [detail for _, detail in finished]
+
+    def _reason_all(self, prompts: list[list[int]]) -> list[tuple]:
+        """(logits, details, seconds) for every prompt, in the given order. Prompts of similar length share a
+        batch; a batch that does not fit into memory is split in two."""
+        torch = self.torch
+        order = sorted(range(len(prompts)), key=lambda i: -len(prompts[i]))
+        results: list = [None] * len(prompts)
+        queue, i = [], 0
+        while i < len(order):
+            longest = len(prompts[order[i]]) + self.max_think_tokens
+            size = max(1, min(self.think_batch, self.BATCH_TOKENS // longest))
+            queue.append(order[i:i + size])
+            i += size
+        while queue:
+            batch = queue.pop(0)
+            start = time.perf_counter()
+            try:
+                logits, details = self._reason([prompts[j] for j in batch])
+            except torch.cuda.OutOfMemoryError:
+                if len(batch) == 1:
+                    raise
+                torch.cuda.empty_cache()
+                queue[:0] = [batch[: len(batch) // 2], batch[len(batch) // 2:]]
+                continue
+            seconds = (time.perf_counter() - start) / len(batch)
+            for j, row_logits, detail in zip(batch, logits, details):
+                results[j] = (row_logits, detail, seconds)
+        return results
 
     def _token_ids(self, word: str) -> list[int]:
         """Single-token spellings of an answer word: 'yes', 'Yes', ' yes', ' Yes'."""
@@ -430,43 +437,51 @@ class LogitVerifier:
             self._ids[word] = sorted(ids)
         return self._ids[word]
 
-    def _answer_probs(self, user: str, answers: Sequence[str]) -> dict[str, float]:
-        """P(answer) over the given answer words, from the logits of the first generated token."""
-        torch = self.torch
+    def _prompt_ids(self, user: str) -> list[int]:
         messages = [{"role": "system", "content": self.SYSTEM}, {"role": "user", "content": user}]
         prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
                                               enable_thinking=self.enable_thinking)
-        ids = self.tok(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"]
-        if ids.shape[1] > self.max_len:
+        ids = self.tok(prompt, add_special_tokens=False)["input_ids"]
+        if len(ids) > self.max_len:
             self.truncated += 1
-            ids = torch.cat([ids[:, : self.max_len // 2], ids[:, -(self.max_len - self.max_len // 2):]], dim=1)
+            ids = ids[: self.max_len // 2] + ids[-(self.max_len - self.max_len // 2):]
+        return ids
+
+    def _answer_probs(self, users: Sequence[str], answers: Sequence[str]) -> list[tuple[dict[str, float], float, dict]]:
+        """For every question: P(answer) over the given answer words, read from the logits of the first
+        answer token; the seconds it took; and (thinking mode) the details of the reasoning."""
+        torch = self.torch
+        prompts = [self._prompt_ids(user) for user in users]
         start = time.perf_counter()
         if self.enable_thinking:
-            logits = self._reasoned_logits(ids)
+            rows = self._reason_all(prompts)
         else:
-            with torch.inference_mode():
-                logits = self.model(input_ids=ids.to(self.device)).logits[0, -1].float()
-            self.forward_passes += 1
+            rows = []
+            for ids in prompts:  # one question at a time
+                t0 = time.perf_counter()
+                with torch.inference_mode():
+                    logits = self.model(input_ids=torch.tensor([ids], device=self.device)).logits[0, -1].float()
+                self.forward_passes += 1
+                rows.append((logits, {}, time.perf_counter() - t0))
         self.seconds += time.perf_counter() - start
-        self.decisions += 1
-        scores = torch.stack([torch.logsumexp(logits[self._token_ids(a)], dim=0) for a in answers])
-        probs = torch.softmax(scores, dim=0).tolist()
-        if self.enable_thinking:  # share of the next-token probability that lies on the answer words at all
-            self.last["answer_mass"] = float(torch.exp(torch.logsumexp(scores, dim=0)
-                                                       - torch.logsumexp(logits, dim=0)))
-        return dict(zip(answers, probs))
+        self.decisions += len(prompts)
+        out = []
+        for logits, detail, seconds in rows:
+            scores = torch.stack([torch.logsumexp(logits[self._token_ids(a)], dim=0) for a in answers])
+            if self.enable_thinking:  # share of the next-token probability that lies on the answer words at all
+                detail = {**detail, "answer_mass": float(torch.exp(torch.logsumexp(scores, dim=0)
+                                                                   - torch.logsumexp(logits, dim=0)))}
+                self.last = detail
+            out.append((dict(zip(answers, torch.softmax(scores, dim=0).tolist())), seconds, detail))
+        return out
 
     def score(self, items: Sequence[VerifyItem]) -> list[Decision]:
-        out = []
-        for item in items:
-            user = (build_state(item, self.context) + "\n\n"
-                    + QUESTION.format(cls=item.cls.short, service=item.service)
-                    + f"\nyes: {RUBRIC['yes']}\nno: {RUBRIC['no']}\nAnswer with one word: yes or no.")
-            start = time.perf_counter()
-            probs = self._answer_probs(user, ("yes", "no"))
-            out.append(Decision(item.cls.fqcn, item.service, probs["yes"], time.perf_counter() - start,
-                                dict(self.last)))
-        return out
+        users = [(build_state(item, self.context) + "\n\n"
+                  + QUESTION.format(cls=item.cls.short, service=item.service)
+                  + f"\nyes: {RUBRIC['yes']}\nno: {RUBRIC['no']}\nAnswer with one word: yes or no.")
+                 for item in items]
+        return [Decision(item.cls.fqcn, item.service, probs["yes"], seconds, detail)
+                for item, (probs, seconds, detail) in zip(items, self._answer_probs(users, ("yes", "no")))]
 
     def rank(self, app: str, classes: Sequence[ClassInfo], services: Mapping[str, str]) -> list[dict[str, float]]:
         letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: len(services)]
@@ -474,26 +489,39 @@ class LogitVerifier:
             raise ValueError("more than 26 services")
         listing = "\n".join(f'{letter}. "{name}": {description}'
                             for letter, (name, description) in zip(letters, services.items()))
-        out = []
-        for cls in classes:
-            user = (build_rank_state(app, cls) + f"\n\nMicroservices:\n{listing}\n\n"
-                    + RANK_QUESTION.format(cls=cls.short) + "\nAnswer with the letter only.")
-            probs = self._answer_probs(user, list(letters))
-            out.append({name: probs[letter] for letter, name in zip(letters, services)})
-        return out
+        users = [(build_rank_state(app, cls) + f"\n\nMicroservices:\n{listing}\n\n"
+                  + RANK_QUESTION.format(cls=cls.short) + "\nAnswer with the letter only.") for cls in classes]
+        return [{name: probs[letter] for letter, name in zip(letters, services)}
+                for probs, _, _ in self._answer_probs(users, list(letters))]
+
+    def rank_tasks(self, app: str, tasks: Sequence[tuple[ClassInfo, Mapping[str, str]]]) -> list[dict[str, float]]:
+        """Like ``rank``, but every class has its own option texts (all with the same number of options), so
+        that the questions can still share reasoning batches."""
+        if not tasks:
+            return []
+        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: len(tasks[0][1])]
+        users = []
+        for cls, services in tasks:
+            if len(services) != len(letters):
+                raise ValueError("tasks with different numbers of options")
+            listing = "\n".join(f'{letter}. "{name}": {description}'
+                                for letter, (name, description) in zip(letters, services.items()))
+            users.append(build_rank_state(app, cls) + f"\n\nMicroservices:\n{listing}\n\n"
+                         + RANK_QUESTION.format(cls=cls.short) + "\nAnswer with the letter only.")
+        return [{name: probs[letter] for letter, name in zip(letters, services)}
+                for (_, services), (probs, _, _) in zip(tasks, self._answer_probs(users, list(letters)))]
 
     def score_list(self, app: str, classes: Mapping[str, ClassInfo], services: Mapping[str, str]) -> ListDecision:
         user = (build_list_state(app, classes, services, budget=20_000) + "\n\n" + LIST_QUESTION
                 + f"\nyes: {LIST_RUBRIC['yes']}\nno: {LIST_RUBRIC['no']}\nAnswer with one word: yes or no.")
-        start = time.perf_counter()
-        probs = self._answer_probs(user, ("yes", "no"))
-        return ListDecision(probs["yes"], time.perf_counter() - start)
+        probs, seconds, _ = self._answer_probs([user], ("yes", "no"))[0]
+        return ListDecision(probs["yes"], seconds)
 
     def usage(self) -> dict:
         extra = {}
         if self.enable_thinking:
             extra = {"generated_tokens": self.generated_tokens, "forced_closes": self.forced_closes,
-                     "direct_answers": self.direct_answers, "samples": self.samples}
+                     "samples": self.samples}
         return {"decisions": self.decisions, "forward_passes": self.forward_passes, "seconds": self.seconds,
                 "truncated_inputs": self.truncated, **self.config, **extra}
 
