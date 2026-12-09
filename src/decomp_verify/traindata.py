@@ -75,6 +75,67 @@ EVAL_REPO_WORDS = ("petclinic", "jpetstore", "partsunlimited", "acmeair", "passj
 ENTRY_ANNOTATIONS = {"@SpringBootApplication", "@SpringCloudApplication", "@EnableAutoConfiguration", "@QuarkusMain",
                      "@EnableEurekaServer", "@EnableConfigServer", "@EnableZuulProxy", "@EnableDiscoveryClient"}
 MAX_SERVICES = 40  # GitHub projects with more service modules than this are frameworks or collections
+# Words in a module name that mark a demonstration or a code generator, not a service of the system.
+DEMO_TOKENS = {"demo", "demos", "sample", "samples", "example", "examples", "tutorial", "tutorials", "quickstart",
+               "learn", "study", "generator", "mbg", "codegen", "benchmark", "playground", "simple", "hello",
+               "helloworld", "archetype", "template", "test", "tests"}
+# Words in a repository name that mark a collection of unrelated programs.
+COLLECTION_NAME = re.compile(r"(samples|examples|tutorials?|learning|learn|study|reading|lessons?|course|udemy|"
+                             r"laborator|guides?|playground|practi[cs]e|interview|leetcode|awesome|notes|"
+                             r"anydemo|boot-demo|in-action|bytes|framework|starter|sdk)", re.I)
+# Module names that show that the modules form one distributed system.
+INFRASTRUCTURE = re.compile(r"(gateway|zuul|eureka|registry|discovery|config-?server|configserver|nacos|oauth|"
+                            r"auth|uaa|sso)", re.I)
+SERVICE_NAME = re.compile(r"((service|svc|server|provider|consumer|manager|ms)[-_]?\d*$|^(service|svc|ms)[-_])", re.I)
+# GitHub repositories excluded after reading their module lists.
+EXCLUDED_GITHUB = {
+    "alibaba__Sentinel": "library with a dashboard and demonstration modules",
+    "alibaba__spring-cloud-alibaba": "library; the modules are independent examples",
+    "acloudyh__springCloud": "tutorial; the same service copied under several port numbers",
+    "jolie__jolie": "language tooling",
+    "spring-cloud__spring-cloud-task": "library; the modules are samples",
+    "officefloor__OfficeFloor": "framework; the modules are independent tutorials",
+    "IBMStreams__streamsx.health": "toolkits of a streaming platform, not services of one application",
+    "SeldonIO__seldon-server": "platform components and import tools",
+    "vostok__hercules": "one data pipeline whose modules are interchangeable sinks and adapters",
+    "Activiti__activiti-cloud": "framework; the modules are starters",
+    "activej__activej": "framework",
+    "apache__dubbo": "framework",
+    "apache__incubator-seata": "framework; the modules are its servers",
+    "citrusframework__citrus": "test framework",
+    "devicehive__devicehive-java-server": "the modules found are data-access layers",
+    "dromara__raincat": "transaction framework",
+    "eldermoraes__javaee8-cookbook": "book chapters",
+    "gudaoxuri__dew": "framework",
+    "hellosatish__microservice-patterns": "collection of unrelated examples",
+    "in28minutes__spring-microservices": "course material; the modules are separate exercises",
+    "javahongxi__whatsmars": "collection of unrelated samples",
+    "ldcsaa__hp-soa": "framework",
+    "livelessons-spring__building-microservices": "course material; the modules are separate lessons",
+    "mahedee__articles": "code for separate articles",
+    "micronaut-projects__micronaut-core": "framework",
+    "PacktPublishing__Spring-Microservices": "book chapters",
+    "shuzheng__zheng": "the modules are layers (dao, rpc, web) of each domain, not services",
+    "smallnest__rpcx-java": "library with a demo client and server",
+    "spring-avengers__dts": "transaction framework",
+    "spring-cloud__spring-cloud-kubernetes": "library",
+    "wso2__product-integrator-mi": "product runtime; the modules are components",
+    "wso2__product-microgateway": "product runtime; the modules are components",
+    "xiancloud__xian": "framework",
+    "zhihuili__flower": "framework",
+}
+
+
+def is_demo(module_name: str) -> bool:
+    return bool(set(re.split(r"[-_.]", module_name.lower())) & DEMO_TOKENS)
+
+
+def looks_like_system(module_names: list[str], services: list[str]) -> bool:
+    """One distributed system rather than a set of unrelated programs: it has an infrastructure module
+    (gateway, registry, authentication, ...) or at least half of its services are named as services."""
+    if any(INFRASTRUCTURE.search(name) for name in module_names):
+        return True
+    return sum(bool(SERVICE_NAME.search(name)) for name in services) * 2 >= len(services) > 0
 
 
 def has_entry_point(declaration: dict) -> bool:
@@ -148,7 +209,22 @@ def mine_project(project_dir: Path, seed: int = 0,
         raw.pop(fqcn, None)
         owner.pop(fqcn, None)
     if require_entry:
-        for fqcn in [c for c, service in owner.items() if service not in entry]:
+        for fqcn in [c for c, service in owner.items() if service not in entry or is_demo(service)]:
+            raw.pop(fqcn)
+            owner.pop(fqcn)
+        # A module whose classes are imported by two or more other modules is a library (shared model, data
+        # access layer), whatever its name.
+        by_short_all: dict[str, list[str]] = {}
+        for c in raw:
+            by_short_all.setdefault(c.rsplit(".", 1)[-1], []).append(c)
+        users: dict[str, set[str]] = {}
+        for fqcn, d in raw.items():
+            for t in d["type_names"]:
+                target = _resolve(t, d["package"], d["imports"], set(raw), by_short_all)
+                if target and owner[target] != owner[fqcn]:
+                    users.setdefault(owner[target], set()).add(owner[fqcn])
+        libraries = {service for service, others in users.items() if len(others) >= 2}
+        for fqcn in [c for c, service in owner.items() if service in libraries]:
             raw.pop(fqcn)
             owner.pop(fqcn)
     # Classes that carry nothing but a name (marker interfaces, empty exceptions, annotations), and boilerplate
@@ -216,44 +292,74 @@ def split_of(project: str) -> str:
     return "validation" if bucket < VALIDATION_SHARE * 1000 else "train"
 
 
-def build(apps_dir: Path, out_dir: Path, seed: int = 0) -> dict:
-    """Mine every project under ``apps_dir``; write skeletons, pairs.jsonl and stats.json to ``out_dir``."""
-    (out_dir / "summaries").mkdir(parents=True, exist_ok=True)
-    all_stats, n_pairs, used = [], {"train": 0, "validation": 0}, 0
+def mine_clones(apps_dir: Path, out_dir: Path, seed: int = 0) -> list[dict]:
+    """Mine the cloned projects of the MSR 2024 dataset under ``apps_dir`` into ``out_dir/mined/<project>.json``
+    (the format scripts/mine_github.py writes). Returns one row per project that was not used."""
+    (out_dir / "mined").mkdir(parents=True, exist_ok=True)
     expected: dict[str, float] = {}  # project -> number of microservices according to the dataset authors
+    commits: dict[str, str] = {}
     listing = out_dir / "projects.tsv"
     if listing.exists():
         for line in listing.read_text(encoding="utf-8").splitlines():
             cells = line.split("\t")
             if not line.startswith("#") and len(cells) >= 3 and cells[0] != "repo":
+                commits[cells[0].replace("/", "__")] = cells[1]
                 try:
                     expected[cells[0].replace("/", "__")] = float(cells[2])
                 except ValueError:
                     pass
+    unused = []
+    for project_dir in sorted(p for p in apps_dir.iterdir() if p.is_dir()):
+        name = project_dir.name
+        mined = mine_project(project_dir, seed)
+        if mined is None:
+            unused.append({"project": name, "used": False, "source": "msr2024"})
+            continue
+        classes, owner, stats = mined
+        n_ms = expected.get(name)
+        if n_ms and stats["services"] > MAX_MODULE_RATIO * n_ms:
+            unused.append({**stats, "used": False, "dropped": "modules are not microservices",
+                           "n_microservices": n_ms, "source": "msr2024"})
+            continue
+        result = {"repo": name.replace("__", "/", 1), "commit": commits.get(name, ""), "source": "msr2024",
+                  "stats": stats, "owner": owner, "classes": {k: asdict(v) for k, v in classes.items()}}
+        (out_dir / "mined" / f"{name}.json").write_text(json.dumps(result, ensure_ascii=False) + "\n",
+                                                        encoding="utf-8")
+    return unused
+
+
+def build(apps_dir: Path | None, out_dir: Path, seed: int = 0) -> dict:
+    """Write skeletons, pairs.jsonl and stats.json to ``out_dir`` from the mined projects in ``out_dir/mined``.
+    If ``apps_dir`` exists, the cloned projects in it are mined first (``mine_clones``)."""
+    (out_dir / "summaries").mkdir(parents=True, exist_ok=True)
+    unused = mine_clones(apps_dir, out_dir, seed) if apps_dir is not None and apps_dir.is_dir() else []
+    all_stats, n_pairs, used = list(unused), {"train": 0, "validation": 0}, 0
+    sources: dict[str, int] = {}
     with open(out_dir / "pairs.jsonl", "w", encoding="utf-8") as f:
-        for project_dir in sorted(p for p in apps_dir.iterdir() if p.is_dir()):
-            mined = mine_project(project_dir, seed)
-            if mined is None:
-                all_stats.append({"project": project_dir.name, "used": False})
+        for path in sorted((out_dir / "mined").glob("*.json")):
+            mined = json.loads(path.read_text(encoding="utf-8"))
+            name, owner = path.stem, mined["owner"]
+            if name in EXCLUDED_GITHUB:
+                all_stats.append({"project": name, "used": False, "source": mined.get("source", ""),
+                                  "dropped": "excluded by hand: " + EXCLUDED_GITHUB[name]})
                 continue
-            classes, owner, stats = mined
-            n_ms = expected.get(project_dir.name)
-            if n_ms and stats["services"] > MAX_MODULE_RATIO * n_ms:
-                all_stats.append({**stats, "used": False, "dropped": "modules are not microservices",
-                                  "n_microservices": n_ms})
-                continue
-            pairs = make_pairs(project_dir.name, classes, owner, seed)
-            split = split_of(project_dir.name)
+            classes = {k: ClassInfo(**v) for k, v in mined["classes"].items()}
+            pairs = make_pairs(name, classes, owner, seed)
+            split = split_of(name)
             for pair in pairs:
                 f.write(json.dumps({**pair, "split": split}, ensure_ascii=False) + "\n")
-            (out_dir / "summaries" / f"{project_dir.name}.json").write_text(
-                json.dumps({k: asdict(v) for k, v in classes.items()}, ensure_ascii=False) + "\n", encoding="utf-8")
-            stats.update(used=True, split=split, pairs=len(pairs), positives=sum(p["label"] for p in pairs))
-            all_stats.append(stats)
+            (out_dir / "summaries" / f"{name}.json").write_text(
+                json.dumps(mined["classes"], ensure_ascii=False) + "\n", encoding="utf-8")
+            all_stats.append({**mined["stats"], "project": name, "source": mined.get("source", ""),
+                              "commit": mined.get("commit", ""), "licence": mined.get("licence", ""),
+                              "used": True, "split": split, "pairs": len(pairs),
+                              "positives": sum(p["label"] for p in pairs)})
             n_pairs[split] += len(pairs)
+            sources[mined.get("source", "")] = sources.get(mined.get("source", ""), 0) + 1
             used += 1
-    summary = {"projects_seen": len(all_stats), "projects_used": used, "pairs": n_pairs,
-               "positives": sum(s.get("positives", 0) for s in all_stats), "projects": all_stats}
+    summary = {"projects_seen": len(all_stats), "projects_used": used, "projects_by_source": sources,
+               "pairs": n_pairs, "positives": sum(s.get("positives", 0) for s in all_stats),
+               "projects": sorted(all_stats, key=lambda row: row["project"])}
     (out_dir / "stats.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     return summary
 
@@ -289,13 +395,29 @@ def pair_item(pair: dict, summaries: Summaries):
                       service=pair["service"], members=pair["members"], other_services=pair["other_services"])
 
 
-def nli_examples(pairs: list[dict], summaries: Summaries, rank: bool = True) -> list[tuple[str, int]]:
+RANK_WORDINGS = ("name", "sentence", "members")
+
+
+def option_text(service: str, members: list[str], wording: str) -> str:
+    """How a service is described as an option of the choice question. The three wordings are the ones the
+    experiments use: the bare name, a one-sentence placeholder, and the name with the classes it contains."""
+    if wording == "name":
+        return service
+    if wording == "sentence":
+        return f"The {service} microservice."
+    return (f'The microservice "{service}", which contains the classes: ' + ", ".join(members)) if members \
+        else f'The microservice "{service}".'
+
+
+def nli_examples(pairs: list[dict], summaries: Summaries, rank: bool = True,
+                 rank_wording: str = "name") -> list[tuple[str, int]]:
     """(text, label) rows in exactly the form the validator is later asked in, package names hidden.
 
     For every pair, the yes/no question gives two rows (hypothesis "yes" and hypothesis "no"): the one that
     matches the truth is entailment, the other contradiction. With ``rank`` the choice question used for
     repair gives one more row: "the class belongs to <service>" is entailment for the class's own service
-    and contradiction for another one.
+    and contradiction for another one. ``rank_wording`` is how the service is described in that row: one of
+    ``RANK_WORDINGS``, or "mixed" (one of the three per class, so that all options of a class look alike).
     """
     from . import verifiers
     from .verifiers import QUESTION, RANK_QUESTION, RUBRIC, build_rank_state, build_state
@@ -313,8 +435,13 @@ def nli_examples(pairs: list[dict], summaries: Summaries, rank: bool = True) -> 
                 rows.append((NLI_TEMPLATE.format(premise=state.strip(), hypothesis=hypothesis.strip()),
                              ENTAILMENT if answer == truth else CONTRADICTION))
             if rank:
+                wording = rank_wording
+                if wording == "mixed":
+                    digest = hashlib.sha1(f"{pair['project']}:{pair['fqcn']}".encode("utf-8")).digest()
+                    wording = RANK_WORDINGS[digest[0] % len(RANK_WORDINGS)]
                 hypothesis = DECIDE_TEMPLATE.format(instr=RANK_QUESTION.format(cls=item.cls.short),
-                                                    label=item.service, crit=item.service)
+                                                    label=item.service,
+                                                    crit=option_text(item.service, list(item.members), wording))
                 rows.append((NLI_TEMPLATE.format(premise=build_rank_state(item.app, item.cls).strip(),
                                                  hypothesis=hypothesis.strip()),
                              ENTAILMENT if pair["label"] else CONTRADICTION))

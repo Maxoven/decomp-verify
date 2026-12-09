@@ -1,31 +1,139 @@
 {
- "projects_seen": 79,
- "projects_used": 33,
- "pairs": {
-  "train": 7436,
-  "validation": 979
+ "projects_seen": 224,
+ "projects_used": 153,
+ "projects_by_source": {
+  "github-search": 120,
+  "msr2024": 33
  },
- "positives": 2541,
+ "pairs": {
+  "train": 39483,
+  "validation": 8563
+ },
+ "positives": 12934,
  "projects": [
+  {
+   "project": "201206030__novel-cloud",
+   "services": 8,
+   "classes": 78,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "c602974ab59784d4efd1cdacc38ae904e6a5f80a",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 312,
+   "positives": 78
+  },
+  {
+   "project": "Activiti__activiti-cloud",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework; the modules are starters"
+  },
+  {
+   "project": "Alanosy__exam-platform",
+   "services": 19,
+   "classes": 550,
+   "duplicated": 8,
+   "source": "github-search",
+   "commit": "18d157eba37ed813b59f34815ec78b9d61dfb657",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 1600,
+   "positives": 400
+  },
+  {
+   "project": "AndriyKalashnykov__spring-microservices-k8s",
+   "services": 3,
+   "classes": 10,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e4b85cccbf3da5658c18c4594fac1d62b85c87d3",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 30,
+   "positives": 10
+  },
   {
    "project": "Autoscaler__autoscaler",
    "services": 4,
    "classes": 21,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "e40d00ae3db73b60a5ffce2ca10c5b1e61ed3d8d",
+   "licence": "",
    "used": true,
    "split": "validation",
    "pairs": 84,
    "positives": 21
   },
   {
+   "project": "Azure__reddog-solutions",
+   "services": 7,
+   "classes": 36,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e4fcc765c9405643cae4ad947157c89b302e7b02",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 144,
+   "positives": 36
+  },
+  {
+   "project": "Decade-qiu__D-OnlineJudge",
+   "services": 4,
+   "classes": 36,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "519a23071aabd6891a77d832213180a27941a994",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 144,
+   "positives": 36
+  },
+  {
+   "project": "DharshiBalasubramaniyam__Fullstack-E-commerce-web-application",
+   "services": 7,
+   "classes": 58,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "6375cf048e4e1aca0beb7d9cf4f6e9612b5a75fb",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 232,
+   "positives": 58
+  },
+  {
+   "project": "Durancer__JMU-Campus",
+   "services": 6,
+   "classes": 136,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "6770295b4163278dd2a9cfc0825fc3f20231562a",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 544,
+   "positives": 136
+  },
+  {
    "project": "Engineering-Research-and-Development__true-connector-execution_core_container",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "Fatezhang__scaffold-cloud",
    "services": 4,
    "classes": 66,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "d242fdd8fb4bb92e44c345e3399d4a073a650d8a",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 264,
@@ -33,17 +141,61 @@
   },
   {
    "project": "FudanSELab__train-ticket",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "GeoKnow__LinkedGeoData",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "GuoGuang__madao_service",
+   "services": 5,
+   "classes": 131,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a0e669bda8840b9297f8b6a741578674abceaf30",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 524,
+   "positives": 131
+  },
+  {
+   "project": "Harsh181507__patient-management-microservices",
+   "services": 3,
+   "classes": 25,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "1b3f8cb3c932c0145d99e07f7e019532b8147ec1",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 75,
+   "positives": 25
+  },
+  {
+   "project": "HaydiKodlayalim__microservice-app",
+   "services": 2,
+   "classes": 19,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ad941ab38a7c87319007538b9d9394121ba096f2",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 38,
+   "positives": 19
   },
   {
    "project": "HubSpot__Baragon",
    "services": 3,
    "classes": 102,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "ab536840edfbb2a3012313d909348e82aba2c86b",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 306,
@@ -51,13 +203,69 @@
   },
   {
    "project": "Hygieia__ExecDashboard",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "IcedSoul__withme3.0",
+   "services": 7,
+   "classes": 55,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "360cf86091b285b1242ff9f17593fef6a183dc58",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 220,
+   "positives": 55
+  },
+  {
+   "project": "JavatoDev-com__internet-banking-concept-microservices",
+   "services": 4,
+   "classes": 34,
+   "duplicated": 14,
+   "source": "github-search",
+   "commit": "efb42d6a6656ec128552ba3f3f93c5ce96f039ff",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 136,
+   "positives": 34
+  },
+  {
+   "project": "LiuKay__mmall-java",
+   "services": 4,
+   "classes": 35,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "681436fe8768399ad07ebece2993cb996442bc59",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 140,
+   "positives": 35
+  },
+  {
+   "project": "MIYAOW__MI-S",
+   "services": 3,
+   "classes": 61,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "7fd51fb1b8cec00a90d62672f3f98f5b11ccb264",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 183,
+   "positives": 61
   },
   {
    "project": "Microservice-API-Patterns__LakesideMutual",
    "services": 3,
    "classes": 76,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "4dcf22071f6e14f70b44127984baa3b6dcc77f27",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 228,
@@ -65,11 +273,26 @@
   },
   {
    "project": "MrBW__chaos-monkey-spring-boot-demo",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "MrBW__resilient-transport-service",
+   "services": 5,
+   "classes": 25,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a172a7574e38fc233564558beb3dcadbd3ed5756",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 100,
+   "positives": 25
   },
   {
    "project": "MuizMahdi__EHR-Route",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "Netflix__mantis",
@@ -78,55 +301,186 @@
    "duplicated": 0,
    "used": false,
    "dropped": "modules are not microservices",
-   "n_microservices": 6.0
+   "n_microservices": 6.0,
+   "source": "msr2024"
+  },
+  {
+   "project": "OmarElgabry__microservices-spring-boot",
+   "services": 3,
+   "classes": 11,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f479b259e837c85fba36a37975434f6e3234aa2e",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 33,
+   "positives": 11
   },
   {
    "project": "OpenLMIS__openlmis-contract-tests",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "OpenLiberty__liberty-bikes",
    "services": 3,
    "classes": 36,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "c0f296a56780aa184a20f3f51b32879856ecb115",
+   "licence": "",
    "used": true,
    "split": "validation",
    "pairs": 108,
    "positives": 36
   },
   {
+   "project": "PacktPublishing__Spring-Microservices",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: book chapters"
+  },
+  {
    "project": "ProjectEKA__consent-manager",
    "services": 3,
    "classes": 241,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "cfd93de77f7360d533d5ba27a364c35d5bf5533d",
+   "licence": "",
    "used": true,
    "split": "validation",
    "pairs": 723,
    "positives": 241
   },
   {
+   "project": "SAP-archive__cloud-espm-cloud-native",
+   "services": 5,
+   "classes": 48,
+   "duplicated": 5,
+   "source": "github-search",
+   "commit": "572324636c860b3d61f0b6253a70ea4f87fc64ee",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 192,
+   "positives": 48
+  },
+  {
    "project": "SasanLabs__VulnerableApp",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "SiGuiyang__spring-cloud-shop",
+   "services": 2,
+   "classes": 75,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "5d51d31bace7bec96c19574ec09acfbf8ed537be",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 150,
+   "positives": 75
   },
   {
    "project": "SrinivasanTarget__ContractTestingBoilerplate",
    "services": 4,
    "classes": 16,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "7b8fd63af23ef3a8a5f3251198a0708836324e45",
+   "licence": "",
    "used": true,
    "split": "validation",
    "pairs": 64,
    "positives": 16
   },
   {
+   "project": "Tanzu-Solutions-Engineering__pivotal-bank-demo",
+   "services": 7,
+   "classes": 50,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "bff73e0a5463c91c3903d7e3b61eea788deebe41",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 200,
+   "positives": 50
+  },
+  {
+   "project": "WendellAdriel__spring-microservices",
+   "services": 2,
+   "classes": 6,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "53d7b15908fff626abff8bd9f5261f613e16147d",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 12,
+   "positives": 6
+  },
+  {
+   "project": "WillemJiang__seckill",
+   "services": 3,
+   "classes": 23,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e06928a909fd711a671e71dc5d1d624200863af6",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 69,
+   "positives": 23
+  },
+  {
+   "project": "YugabyteDB-Samples__yugastore-java",
+   "services": 5,
+   "classes": 50,
+   "duplicated": 9,
+   "source": "github-search",
+   "commit": "c6402eff481997d85719125c3ae3621aaaad713c",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 200,
+   "positives": 50
+  },
+  {
+   "project": "ZainZhao__HIS",
+   "services": 6,
+   "classes": 121,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "eab8f9f9840c467b838940b345147f15de4ac372",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 484,
+   "positives": 121
+  },
+  {
    "project": "abixen__abixen-platform",
    "services": 3,
    "classes": 164,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "7227b32852b08216a42665f9167dff0ed112c3f8",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 492,
    "positives": 164
+  },
+  {
+   "project": "activej__activej",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
   },
   {
    "project": "adorsys__xs2a",
@@ -135,39 +489,166 @@
    "duplicated": 0,
    "used": false,
    "dropped": "modules are not microservices",
-   "n_microservices": 3.0
+   "n_microservices": 3.0,
+   "source": "msr2024"
+  },
+  {
+   "project": "ahmetcan-7__fullstack-ecommerce-microservices",
+   "services": 8,
+   "classes": 103,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "7eb1a40fa2c5d4c60c1811938460467b2a07733c",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 412,
+   "positives": 103
   },
   {
    "project": "akka__alpakka",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "ali-bouali__microservices-full-code",
+   "services": 5,
+   "classes": 41,
+   "duplicated": 5,
+   "source": "github-search",
+   "commit": "483c632d88207e7eb7a8fe62815afc3f948c37bc",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 164,
+   "positives": 41
+  },
+  {
+   "project": "ali-bouali__springboot-3-micro-service-demo",
+   "services": 2,
+   "classes": 10,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f41500964070cf656e69404ef2d97e5d841676ad",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 20,
+   "positives": 10
   },
   {
    "project": "aliyun__alibabacloud-microservice-demo",
    "services": 8,
    "classes": 56,
    "duplicated": 19,
+   "source": "msr2024",
+   "commit": "bab91ad19c6d28c1cc8776b09737e5ee89d40b09",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 224,
    "positives": 56
   },
   {
+   "project": "amol9372__ecommerce-spring-boot-backend-apis",
+   "services": 5,
+   "classes": 153,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "0b0eadf93fd18e380aa8157972d0e2493060b250",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 612,
+   "positives": 153
+  },
+  {
+   "project": "andochiwa__Online-Education-Backend",
+   "services": 9,
+   "classes": 112,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "2e831abb1a88774737546295c9025c389fe2324f",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 448,
+   "positives": 112
+  },
+  {
    "project": "andreybavt__Hobo-Sapiens",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "anil-jaglan__springboot-microservices-distributed-transaction-2pc",
+   "services": 4,
+   "classes": 29,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "b9e8c6cf1959b31669657c4128c45d13faba206b",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 116,
+   "positives": 29
+  },
+  {
+   "project": "anilallewar__microservices-basics-spring-boot",
+   "services": 5,
+   "classes": 26,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ac0a249156471ad98fa5ba5508fda9deabba6975",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 104,
+   "positives": 26
+  },
+  {
+   "project": "apache__dubbo",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
+  },
+  {
+   "project": "apache__incubator-seata",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework; the modules are its servers"
   },
   {
    "project": "apache__kudu",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "apolloconfig__apollo",
+   "services": 3,
+   "classes": 63,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "d6e9a212b1c37d1af417cc942e6bb768088f2af4",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 189,
+   "positives": 63
   },
   {
    "project": "arcuri82__testing_security_development_enterprise_systems",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "asc-lab__micronaut-microservices-poc",
    "services": 9,
    "classes": 140,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "9871a2e482f6ff8a358b8f3c6caa460374e76c36",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 560,
@@ -178,28 +659,108 @@
    "services": 4,
    "classes": 57,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "0e108706f0d1222fb9a0c8e58220aac61c5869e9",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 228,
    "positives": 57
   },
   {
+   "project": "badass-techie__eShopOnSteroids",
+   "services": 4,
+   "classes": 40,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "0fb01dc94265669757ca112110e50b185fd71da3",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 160,
+   "positives": 40
+  },
+  {
+   "project": "battcn__wemirr-platform",
+   "services": 7,
+   "classes": 846,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "0618bbd51e65bafb293282af497ab9e4a1c64564",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 1600,
+   "positives": 400
+  },
+  {
    "project": "bcgov__jag-file-submission",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "behaviosec__explore-flink",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "cassiomolin__log-aggregation-spring-boot-elastic-stack",
+   "services": 2,
+   "classes": 10,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "970554481873f64ce50d435e01a5d1e35725a034",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 20,
+   "positives": 10
+  },
+  {
+   "project": "cassiomolin__microservices-springboot",
+   "services": 2,
+   "classes": 18,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "d2be4185907d110a4b6f21ea2ff6dc08e86e91da",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 36,
+   "positives": 18
+  },
+  {
+   "project": "chaokunyang__microservices-event-sourcing",
+   "services": 6,
+   "classes": 47,
+   "duplicated": 20,
+   "source": "github-search",
+   "commit": "ab84eb94c98a56a3ca2ad51c7e9fad90bc3e9832",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 188,
+   "positives": 47
+  },
+  {
+   "project": "citrusframework__citrus",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: test framework"
   },
   {
    "project": "confluentinc__examples",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "daggerok__streaming-file-server",
    "services": 3,
    "classes": 27,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "9ae219b9bec05e5b6d53df45de02cc8d1105cbdb",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 81,
@@ -207,55 +768,206 @@
   },
   {
    "project": "datakaveri__iudx-catalogue-server",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "davidgracemann__FlossPay",
+   "services": 2,
+   "classes": 18,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "db7e41e3b28337d97cef285650b6625785067669",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 36,
+   "positives": 18
   },
   {
    "project": "decentralized-identity__universal-registrar",
    "services": 3,
    "classes": 15,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "31c83aaf325e282e6625376ac59032cd389a6c9d",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 45,
    "positives": 15
   },
   {
+   "project": "devicehive__devicehive-java-server",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: the modules found are data-access layers"
+  },
+  {
    "project": "dice-group__Basilisk",
    "services": 2,
    "classes": 72,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "76d779bfa6cca4953688691e49bf8ed5d5764e55",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 144,
    "positives": 72
   },
   {
+   "project": "dromara__lamp-cloud",
+   "services": 3,
+   "classes": 21,
+   "duplicated": 9,
+   "source": "github-search",
+   "commit": "d61184d7d402023fc3ea63b6bdbd7a1bfdb8ce92",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 63,
+   "positives": 21
+  },
+  {
+   "project": "dromara__raincat",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: transaction framework"
+  },
+  {
    "project": "eclipse__kapua",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "egovernments__egov-services",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "eldermoraes__javaee8-cookbook",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: book chapters"
+  },
+  {
+   "project": "enr1c091__microservices-oauth",
+   "services": 2,
+   "classes": 32,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "2daf6b05948012d901e2cb2826d68a4a9042e685",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 64,
+   "positives": 32
   },
   {
    "project": "erdemdmr__microprofile-samples",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "evangelosvlachos96-dotcom__microservices-tracing-kafka-opentelemetry",
+   "services": 2,
+   "classes": 12,
+   "duplicated": 3,
+   "source": "github-search",
+   "commit": "21238b5891e5555b57dbd94c5141eaff4861df27",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 24,
+   "positives": 12
+  },
+  {
+   "project": "fenixsoft__microservice_arch_springcloud",
+   "services": 4,
+   "classes": 36,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "29208692bf0abcce16cd55cfcca364f36fefc11f",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 144,
+   "positives": 36
   },
   {
    "project": "flowant__website",
    "services": 2,
    "classes": 33,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "f323ce881ca49ce0375300b57a253b41d1e0e6b6",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 66,
    "positives": 33
   },
   {
+   "project": "fosin__star-cloud",
+   "services": 5,
+   "classes": 167,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "987168591fc62d9912236e8cdc19105b238d361c",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 668,
+   "positives": 167
+  },
+  {
+   "project": "futurewei-cloud__alcor",
+   "services": 14,
+   "classes": 332,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "21f11b5ce929e31e1b5ed865fd80b6b3f9b8c3ac",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 1328,
+   "positives": 332
+  },
+  {
+   "project": "galleog__piggymetrics-k8s",
+   "services": 4,
+   "classes": 26,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ff2128a8783c2c4f060522afbfd6d5c24fa7a611",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 104,
+   "positives": 26
+  },
+  {
+   "project": "garystafford__virtual-vehicles-demo",
+   "services": 4,
+   "classes": 13,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "31bcba542ffe885806f3d696b1cc4ab7d96271d4",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 52,
+   "positives": 13
+  },
+  {
    "project": "geonetwork__geonetwork-microservices",
    "services": 3,
    "classes": 35,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "ec62042f8a430d1347d7f346c6c47a80ded7f72c",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 105,
@@ -263,91 +975,633 @@
   },
   {
    "project": "geoserver__geoserver-cloud",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "ghkdqhrbals__spring-chatting-server",
+   "services": 4,
+   "classes": 92,
+   "duplicated": 23,
+   "source": "github-search",
+   "commit": "32ba7da0cf94b28dd983d23edf86c0b3bb84e766",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 368,
+   "positives": 92
+  },
+  {
+   "project": "gudaoxuri__dew",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
+  },
+  {
+   "project": "guowenzhuang__IEP",
+   "services": 6,
+   "classes": 222,
+   "duplicated": 22,
+   "source": "github-search",
+   "commit": "94da542bc94614615d124aea48f9685b72d7e3fa",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 888,
+   "positives": 222
+  },
+  {
+   "project": "hantsy__spring-microservice-sample",
+   "services": 3,
+   "classes": 36,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f005113835de3e46eccf51ddc97cabba51310315",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 108,
+   "positives": 36
   },
   {
    "project": "harish71__java-microservice",
    "services": 6,
    "classes": 68,
    "duplicated": 11,
+   "source": "msr2024",
+   "commit": "2880ffb60cf0cd0afd8455cbeb1789a51ffbb62f",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 272,
    "positives": 68
   },
   {
+   "project": "hdimitrieski__e-shop",
+   "services": 10,
+   "classes": 160,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "08222238d7af5637f7fc49a2891aabdeefc9c5dd",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 640,
+   "positives": 160
+  },
+  {
+   "project": "hellosatish__microservice-patterns",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: collection of unrelated examples"
+  },
+  {
+   "project": "hellosmile01__wangsy-january",
+   "services": 5,
+   "classes": 69,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "2a39c8766f598d3589a301b77553bcdbad1acb6f",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 276,
+   "positives": 69
+  },
+  {
+   "project": "henhen6__mdp",
+   "services": 3,
+   "classes": 80,
+   "duplicated": 20,
+   "source": "github-search",
+   "commit": "fb8269e662129d1f990add08eedf9637f37c081a",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 240,
+   "positives": 80
+  },
+  {
+   "project": "hiling__mini-platform",
+   "services": 4,
+   "classes": 49,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "036c5660d251d0a90bdefb25d80fbc9d2200bce4",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 196,
+   "positives": 49
+  },
+  {
    "project": "hmcts__ccpay-payment-app",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "hmcts__tribunals-case-api",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "hnjaman__complete-microservice-application",
+   "services": 3,
+   "classes": 22,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "9c3996dcccbc637a471ff46ce1a37d272919b3b8",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 66,
+   "positives": 22
+  },
+  {
+   "project": "hnjaman__spring-boot-microservices",
+   "services": 4,
+   "classes": 32,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "c34066d11b6a94dbd4acbf345467c70bc95547d3",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 128,
+   "positives": 32
+  },
+  {
+   "project": "hoangtien2k3__ecommerce-microservices",
+   "services": 13,
+   "classes": 155,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "2d687821f8246f426e536641cd0503cb15465275",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 620,
+   "positives": 155
   },
   {
    "project": "hobbit-project__platform",
    "services": 3,
    "classes": 116,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "e8c1d84fd70e2d80e879bf81c1b4c2a7b1e949f6",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 348,
    "positives": 116
   },
   {
+   "project": "holny__SpringCloud_WebRTC_Online_Meeting",
+   "services": 5,
+   "classes": 57,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "111594ca010937aad6b050435f95fdce44da96a0",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 228,
+   "positives": 57
+  },
+  {
    "project": "hyperledger__besu",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "hypertrace__hypertrace-service",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "ibatulanandjp__ecommerce-microservices",
+   "services": 3,
+   "classes": 19,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "b6d46867219ae462cb92774ac0d00099586a406f",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 57,
+   "positives": 19
+  },
+  {
+   "project": "idugalic__micro-ecommerce",
+   "services": 3,
+   "classes": 40,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f4d21b0e4cc249ca6b6c777c54510bdd7c544dee",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 120,
+   "positives": 40
   },
   {
    "project": "ienoobong__mmadu",
    "services": 3,
    "classes": 359,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "655803ee7d64823b4cbcbdd521c2eb8be63ba6c6",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 1077,
    "positives": 359
   },
   {
+   "project": "imrenagi__microservice-skeleton",
+   "services": 2,
+   "classes": 29,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "2a4cba043104cb468bae79e02e30fe1e53c84398",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 58,
+   "positives": 29
+  },
+  {
+   "project": "in28minutes__spring-microservices",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: course material; the modules are separate exercises"
+  },
+  {
    "project": "input-output-hk__cardano-rest",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "itning__smp-server",
+   "services": 7,
+   "classes": 71,
+   "duplicated": 10,
+   "source": "github-search",
+   "commit": "515da18d462ab5d403cdd547126af2d6eb819091",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 284,
+   "positives": 71
   },
   {
    "project": "jaheikki__cucumber-selenide-allure",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "jarvisqi__spring-cloud-microservice",
+   "services": 4,
+   "classes": 15,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "74afb1c7599a1f15e8d0bbbc657a887c051dcb8e",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 60,
+   "positives": 15
+  },
+  {
+   "project": "javahongxi__whatsmars",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: collection of unrelated samples"
+  },
+  {
+   "project": "jingsewu__open-wes",
+   "services": 3,
+   "classes": 177,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "8da71f6732706861c296e68b0c22211a9beffdb4",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 531,
+   "positives": 177
+  },
+  {
+   "project": "jkazama__sample-boot-micro",
+   "services": 3,
+   "classes": 40,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "0e8fb571af8d0ab32d22cfba33ab2eab48836381",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 120,
+   "positives": 40
+  },
+  {
+   "project": "jonashackt__spring-rabbitmq-messaging-microservices",
+   "services": 2,
+   "classes": 7,
+   "duplicated": 3,
+   "source": "github-search",
+   "commit": "722efe04b24e355d5c792fdc5c006652f832c3b7",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 14,
+   "positives": 7
+  },
+  {
+   "project": "jotorren__microservices-transactions-tcc",
+   "services": 3,
+   "classes": 19,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "8e35e840376084987577dc8e73daa28b999b40dc",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 57,
+   "positives": 19
   },
   {
    "project": "kbastani__event-sourcing-microservices-example",
    "services": 2,
    "classes": 14,
    "duplicated": 3,
+   "source": "msr2024",
+   "commit": "f6fedc89a5269ca1d64f5cab74b5a4fdee5e1a52",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 28,
    "positives": 14
   },
   {
+   "project": "kbastani__order-delivery-microservice-example",
+   "services": 2,
+   "classes": 53,
+   "duplicated": 6,
+   "source": "github-search",
+   "commit": "5232fb4b60e3e62b28041746dfea7e2ce60c9c2c",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 106,
+   "positives": 53
+  },
+  {
+   "project": "kbastani__spring-cloud-event-sourcing-example",
+   "services": 6,
+   "classes": 49,
+   "duplicated": 20,
+   "source": "github-search",
+   "commit": "01f435d6750a074c7c7c0ef8d5919da5cf809fc5",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 196,
+   "positives": 49
+  },
+  {
+   "project": "kbastani__spring-cloud-microservice-example",
+   "services": 3,
+   "classes": 16,
+   "duplicated": 6,
+   "source": "github-search",
+   "commit": "212d0faef62615d18f584e304b7e21d385d50c74",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 48,
+   "positives": 16
+  },
+  {
+   "project": "kbhujbal__ShopSphere---E-commerce-Microservice-Platform",
+   "services": 9,
+   "classes": 85,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "635db8b131d886cbee3e1c78f1e4dd4cc3546def",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 340,
+   "positives": 85
+  },
+  {
+   "project": "keets2012__microservice-integration",
+   "services": 3,
+   "classes": 75,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "aec8e495f166793d434770f18b4dc35b36e49ed7",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 225,
+   "positives": 75
+  },
+  {
+   "project": "kimyuuum__simultaneous-viewing-limit-system",
+   "services": 2,
+   "classes": 16,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ce2be6f253633a1c47149e3ede0e73562743d923",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 32,
+   "positives": 16
+  },
+  {
+   "project": "kubAretip__spring-micro-websocket-chat",
+   "services": 5,
+   "classes": 65,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "1280ebf1fb97202a07fa92a9a01ec88fd61cce92",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 260,
+   "positives": 65
+  },
+  {
+   "project": "ldcsaa__hp-soa",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
+  },
+  {
+   "project": "leecho__cola-cloud",
+   "services": 11,
+   "classes": 156,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "fbe5ad931b3328825c8630d9b943d5508990382f",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 624,
+   "positives": 156
+  },
+  {
    "project": "lightstep__opentelemetry-examples",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "lijingyao__microservice_coffeeshop",
+   "services": 3,
+   "classes": 33,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "477c9b9be5ae32c75b8dc989680772262bd9bef0",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 99,
+   "positives": 33
+  },
+  {
+   "project": "liuweigeek__NeptuneBlog-backend",
+   "services": 5,
+   "classes": 75,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "41d402674f27ffec3359766224bf9cc1f01de2b4",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 300,
+   "positives": 75
+  },
+  {
+   "project": "livelessons-spring__building-microservices",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: course material; the modules are separate lessons"
+  },
+  {
+   "project": "lizibin__black-shop",
+   "services": 7,
+   "classes": 70,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "777c952901a1ccf72e035da633a9b99b14e74e9a",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 280,
+   "positives": 70
+  },
+  {
+   "project": "macrozheng__mall-swarm",
+   "services": 5,
+   "classes": 239,
+   "duplicated": 1,
+   "source": "github-search",
+   "commit": "04c442fe318356bae4445a109dde7af297ce1e84",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 956,
+   "positives": 239
+  },
+  {
+   "project": "mahedee__articles",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: code for separate articles"
   },
   {
    "project": "makeitfine-org__mif",
    "services": 7,
    "classes": 88,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "ffdb9d6d2deef009d59ec87cfb8c19a8eff3217a",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 352,
    "positives": 88
   },
   {
+   "project": "mateaix__matecloud",
+   "services": 6,
+   "classes": 177,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "580562917197e9ecabfc1c0a20f2f0eea8265a83",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 708,
+   "positives": 177
+  },
+  {
+   "project": "melofred__FraudDetection-Microservices",
+   "services": 4,
+   "classes": 21,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "4cbf5407beccda22619f87ab94fdb37d434638c4",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 84,
+   "positives": 21
+  },
+  {
+   "project": "metao1__microservice-online-store",
+   "services": 4,
+   "classes": 145,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ef1a9a6182dc69deb6e938ca6f57a21f47a0cc5f",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 580,
+   "positives": 145
+  },
+  {
+   "project": "meysamhadeli__booking-microservices-java-spring-boot",
+   "services": 3,
+   "classes": 115,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ea481c3ee7ebd405cd7e11d1b1a3ab9b73b5b972",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 345,
+   "positives": 115
+  },
+  {
+   "project": "micronaut-projects__micronaut-core",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
+  },
+  {
    "project": "microservices-patterns__ftgo-application",
    "services": 8,
    "classes": 117,
    "duplicated": 12,
+   "source": "msr2024",
+   "commit": "558dfc53b11d30a5f1d995c0c6d58d5106c28189",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 468,
@@ -355,39 +1609,141 @@
   },
   {
    "project": "microsoft__kafka-connect-cosmosdb",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "mikuhuyo__wanxin-p2p",
+   "services": 7,
+   "classes": 98,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "72a63d0cf1128b4ca6e2a5a3cbfbb17768135fdf",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 392,
+   "positives": 98
+  },
+  {
+   "project": "mohamed-taman__Springy-Store-Microservices",
+   "services": 5,
+   "classes": 31,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "bb506d4c50ffd57e2d4df45737ca6fe5c29636b8",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 124,
+   "positives": 31
   },
   {
    "project": "moondev__million-song-library",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "mortalRain__llmall",
+   "services": 10,
+   "classes": 256,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "7997df2909f2a69bba18117a68455387dd289b45",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 1024,
+   "positives": 256
   },
   {
    "project": "mwinteringham__restful-booker-platform",
    "services": 7,
    "classes": 48,
    "duplicated": 7,
+   "source": "msr2024",
+   "commit": "00eb452186bcb4f28435ee40dc2826bc1cf87130",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 192,
    "positives": 48
   },
   {
+   "project": "mxdldev__spring-cloud-flycloud",
+   "services": 5,
+   "classes": 32,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "d5507da91c146661ffdd395d3d15d25ad351a5a2",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 128,
+   "positives": 32
+  },
+  {
+   "project": "nasrmohammad4804__springboot-microservice",
+   "services": 6,
+   "classes": 71,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f96bd37f8b5b2d6c31350cca9addcae7912cf5f6",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 284,
+   "positives": 71
+  },
+  {
+   "project": "newbee-ltd__newbee-mall-cloud",
+   "services": 5,
+   "classes": 106,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "e2f89906e7bb286d89f7f167ddc25bfd30ae9723",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 424,
+   "positives": 106
+  },
+  {
    "project": "ninokop__dubbo-demo",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "nplszfl__OmniTradeERP",
+   "services": 21,
+   "classes": 499,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "9288b7f78da0c0fd326334fce7aec891db7de6e6",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 1600,
+   "positives": 400
   },
   {
    "project": "oiraqi__immunizer",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "oktadev__java-microservices-examples",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "oktadeveloper__jhipster-microservices-example",
    "services": 3,
    "classes": 47,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "4fbd298bdc4cb28ce74a01885c16c5371c7b4af5",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 141,
@@ -395,27 +1751,61 @@
   },
   {
    "project": "ome__omero-ms-zarr",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "onap__clamp",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "overture-stack__score",
    "services": 2,
    "classes": 78,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "c719c657203644290998faa4080182e5ae08f841",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 156,
    "positives": 78
   },
   {
+   "project": "paascloud__paascloud-master",
+   "services": 6,
+   "classes": 342,
+   "duplicated": 10,
+   "source": "github-search",
+   "commit": "781281a9503332ed3cef44ea618349d14230a127",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 1368,
+   "positives": 342
+  },
+  {
+   "project": "pig-mesh__pig",
+   "services": 5,
+   "classes": 168,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "0d57d08ff047ee7ec2c224f6e5702c23851949c7",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 672,
+   "positives": 168
+  },
+  {
    "project": "piomin__sample-spring-microservices",
    "services": 2,
    "classes": 8,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "b3f6ea40869cff403039e70b25f049193b8946a0",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 16,
@@ -426,6 +1816,9 @@
    "services": 3,
    "classes": 11,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "dd2398ef4b8d495dceb25322d54bf33ea6e05aa9",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 33,
@@ -433,7 +1826,8 @@
   },
   {
    "project": "polytechnice-si__4A_ISA_TheCookieFactory",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "pravega__pravega",
@@ -442,17 +1836,99 @@
    "duplicated": 0,
    "used": false,
    "dropped": "modules are not microservices",
-   "n_microservices": 6.0
+   "n_microservices": 6.0,
+   "source": "msr2024"
+  },
+  {
+   "project": "qa-guru__niffler",
+   "services": 5,
+   "classes": 94,
+   "duplicated": 33,
+   "source": "github-search",
+   "commit": "162041b71cf4125e18bcd2645ca595008d7b853e",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 376,
+   "positives": 94
+  },
+  {
+   "project": "quebic-source__microservices-sample-project",
+   "services": 2,
+   "classes": 35,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e23274c6707bb712c7b611337315141bcbef2159",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 70,
+   "positives": 35
+  },
+  {
+   "project": "rajadilipkolli__spring-boot-microservices-series-v2",
+   "services": 5,
+   "classes": 143,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "4b1cc3b750686e4bcb05f063b1e07656786b0c2a",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 572,
+   "positives": 143
+  },
+  {
+   "project": "rcherara__microservice-architecture",
+   "services": 3,
+   "classes": 127,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f8104ac82efaf3edaa71e698681c4595a5d9fa4a",
+   "licence": "Unlicense",
+   "used": true,
+   "split": "train",
+   "pairs": 381,
+   "positives": 127
   },
   {
    "project": "rodrigorodrigues__microservices-design-patterns",
    "services": 6,
    "classes": 57,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "161788787c621479d7e995febc382edbb2919715",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 228,
    "positives": 57
+  },
+  {
+   "project": "rohitghatol__spring-boot-microservices",
+   "services": 3,
+   "classes": 16,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a3c9df9350a07578df281949e6018d01ac37238e",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 48,
+   "positives": 16
+  },
+  {
+   "project": "roncoo__roncoo-education",
+   "services": 4,
+   "classes": 610,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a7e3634cb4fb6f600888f1a4724d4321134aa06a",
+   "licence": "AGPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 1600,
+   "positives": 400
   },
   {
    "project": "savantly-net__sprout-platform",
@@ -461,7 +1937,21 @@
    "duplicated": 0,
    "used": false,
    "dropped": "modules are not microservices",
-   "n_microservices": 3.0
+   "n_microservices": 3.0,
+   "source": "msr2024"
+  },
+  {
+   "project": "semotpan__saga-orchestration",
+   "services": 3,
+   "classes": 29,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "16d4f67f7e3d3786ff957c603b70e3a741104aeb",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 87,
+   "positives": 29
   },
   {
    "project": "sflpro__notifier",
@@ -470,65 +1960,354 @@
    "duplicated": 0,
    "used": false,
    "dropped": "modules are not microservices",
-   "n_microservices": 3.0
+   "n_microservices": 3.0,
+   "source": "msr2024"
+  },
+  {
+   "project": "shuzheng__zheng",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: the modules are layers (dao, rpc, web) of each domain, not services"
+  },
+  {
+   "project": "siam1026__siam-cloud",
+   "services": 9,
+   "classes": 423,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "915a65bd83f32969cf6235e8369a1d871d8a0947",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 1600,
+   "positives": 400
+  },
+  {
+   "project": "sivaprasadreddy__spring-boot-microservices-series",
+   "services": 4,
+   "classes": 22,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "1e0bb7a697dd7bca1333dcc5ee379e896ffee3a1",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 88,
+   "positives": 22
   },
   {
    "project": "skalogs__SkaETL",
    "services": 11,
    "classes": 239,
    "duplicated": 4,
+   "source": "msr2024",
+   "commit": "38514a830a50c8597859f19b1e992c738bca2e67",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 956,
    "positives": 239
   },
   {
-   "project": "stackroute__ibm-wave7-lifeline",
-   "services": 6,
+   "project": "smallnest__rpcx-java",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: library with a demo client and server"
+  },
+  {
+   "project": "spring-avengers__dts",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: transaction framework"
+  },
+  {
+   "project": "spring-cloud__spring-cloud-kubernetes",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: library"
+  },
+  {
+   "project": "spring2go__staffjoy",
+   "services": 8,
+   "classes": 108,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "4abd53705b1c89daa4313e45cb33aa1ffd5f959f",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 432,
+   "positives": 108
+  },
+  {
+   "project": "springframeworkguru__kbe-sb-microservices",
+   "services": 3,
+   "classes": 70,
+   "duplicated": 12,
+   "source": "github-search",
+   "commit": "781cc078fe322ba76b5ac2ee7fe11a06e0e0b49f",
+   "licence": "GPL-3.0",
+   "used": true,
+   "split": "train",
+   "pairs": 210,
+   "positives": 70
+  },
+  {
+   "project": "sqshq__piggymetrics",
+   "services": 4,
    "classes": 48,
    "duplicated": 0,
+   "source": "github-search",
+   "commit": "6bb2cf9ddbca980b664d3edbb6ff775d75369278",
+   "licence": "MIT",
    "used": true,
    "split": "train",
    "pairs": 192,
    "positives": 48
   },
   {
+   "project": "stackroute__ibm-wave7-lifeline",
+   "services": 6,
+   "classes": 48,
+   "duplicated": 0,
+   "source": "msr2024",
+   "commit": "7f24e6f8a3483955e8b2dc48a96bed8d8d33d889",
+   "licence": "",
+   "used": true,
+   "split": "train",
+   "pairs": 192,
+   "positives": 48
+  },
+  {
+   "project": "stalary__microservice-recruit",
+   "services": 8,
+   "classes": 66,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "6a3fdd7d85da40927b4357d2127dc67035e8bb2d",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 264,
+   "positives": 66
+  },
+  {
+   "project": "syfxlin__hoshi-note",
+   "services": 4,
+   "classes": 46,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a41c93add7c37991a7819dd67684ed247c8c1e11",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 184,
+   "positives": 46
+  },
+  {
+   "project": "tanerdiler__spring-boot-microservice-eureka-zuul-docker-gateway-kubernetes",
+   "services": 4,
+   "classes": 15,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "01dab0154a2a5000079227c38dcfc1436d83062f",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 60,
+   "positives": 15
+  },
+  {
    "project": "tgrall__redis-microservices-demo",
    "services": 2,
    "classes": 10,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "17669da36636fc42ab2a99c7f5ec140ac8bda01d",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 20,
    "positives": 10
   },
   {
+   "project": "thegreystone__problematic-microservices",
+   "services": 2,
+   "classes": 8,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "ec4a2193bc85dcd5a217c6691114bff888eddb5f",
+   "licence": "BSD-3-Clause",
+   "used": true,
+   "split": "train",
+   "pairs": 16,
+   "positives": 8
+  },
+  {
+   "project": "thomas-kendall__trivia-microservices",
+   "services": 2,
+   "classes": 11,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "4561a8d2fc45015f585f3059b4cdb040455e7b4c",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 22,
+   "positives": 11
+  },
+  {
+   "project": "thomasletsch__moserp",
+   "services": 5,
+   "classes": 28,
+   "duplicated": 1,
+   "source": "github-search",
+   "commit": "b00b21c12880e7cad53196ab3803462404151ebb",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 112,
+   "positives": 28
+  },
+  {
    "project": "tmtsoftware__csw",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "twelvet-projects__twelvet",
+   "services": 10,
+   "classes": 307,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e0bf80bfdb450e5baeb62a579bd6beb801305678",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 1228,
+   "positives": 307
+  },
+  {
+   "project": "tychozzz__killbug",
+   "services": 8,
+   "classes": 77,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "a79fe956cab9113d9e016cad5ac6941739207811",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 308,
+   "positives": 77
   },
   {
    "project": "ukwa__ukwa-heritrix",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "uuhnaut69__saga-pattern-microservices",
+   "services": 3,
+   "classes": 28,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "41da4970926499a34d8f11fb3863e9e52f9ee0cb",
+   "licence": "MIT",
+   "used": true,
+   "split": "train",
+   "pairs": 84,
+   "positives": 28
   },
   {
    "project": "virtualcell__vcell",
-   "used": false
+   "used": false,
+   "source": "msr2024"
   },
   {
    "project": "vmudigal__microservices-sample",
    "services": 2,
    "classes": 14,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "68d004f6d74c3076c1e9b3374bbc9fdfcf969290",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 28,
    "positives": 14
   },
   {
+   "project": "wangxyzs__OASys",
+   "services": 8,
+   "classes": 69,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "1f5726354c2222d7d48772facc88a3b54666c221",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 276,
+   "positives": 69
+  },
+  {
+   "project": "weiguangli-io__rydr",
+   "services": 12,
+   "classes": 126,
+   "duplicated": 2,
+   "source": "github-search",
+   "commit": "cc62a5cd9836e030f3cc105d5cd1b44faadaca67",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 504,
+   "positives": 126
+  },
+  {
+   "project": "weiraneve__seckillcloud",
+   "services": 4,
+   "classes": 114,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "69670877b3d19d416c3787b2387bcbce81461d26",
+   "licence": "MIT",
+   "used": true,
+   "split": "validation",
+   "pairs": 456,
+   "positives": 114
+  },
+  {
+   "project": "wso2__product-integrator-mi",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: product runtime; the modules are components"
+  },
+  {
+   "project": "wso2__product-microgateway",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: product runtime; the modules are components"
+  },
+  {
+   "project": "wuyichen24__microservices-patterns",
+   "services": 7,
+   "classes": 115,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "f3bb5ea15cac47a601b181144c6aea44f4db7ff5",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 460,
+   "positives": 115
+  },
+  {
    "project": "xebialabs__e-commerce-microservice",
    "services": 3,
    "classes": 62,
    "duplicated": 0,
+   "source": "msr2024",
+   "commit": "f19716df7031cb93c65d9b2455c5b36e866e509d",
+   "licence": "",
    "used": true,
    "split": "train",
    "pairs": 186,
@@ -536,15 +2315,95 @@
   },
   {
    "project": "xeraa__microservice-monitoring",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "xiancloud__xian",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
+  },
+  {
+   "project": "xncssj__7d-mall-microservice",
+   "services": 8,
+   "classes": 247,
+   "duplicated": 1,
+   "source": "github-search",
+   "commit": "d4fa0a9c12ec8cb225b1f7bad9f53cb0fa8f55c2",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 988,
+   "positives": 247
   },
   {
    "project": "yacy__yacy_grid_mcp",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "yanghaiji__javayh-platform",
+   "services": 4,
+   "classes": 33,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "aedf95ec3ffab57c56a8870d05145838cef97805",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "validation",
+   "pairs": 132,
+   "positives": 33
+  },
+  {
+   "project": "yinjihuan__kitty-cloud",
+   "services": 7,
+   "classes": 42,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "639424b9f5c41f5f02ebcf50bcac6c19fea2a05a",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 168,
+   "positives": 42
+  },
+  {
+   "project": "zhengyangyong__scaffold",
+   "services": 2,
+   "classes": 15,
+   "duplicated": 6,
+   "source": "github-search",
+   "commit": "9524657d220e84f395e125e91c015395aa09f013",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 30,
+   "positives": 15
+  },
+  {
+   "project": "zhihuili__flower",
+   "used": false,
+   "source": "github-search",
+   "dropped": "excluded by hand: framework"
   },
   {
    "project": "zmhassan__streaming-online-analytics-demo",
-   "used": false
+   "used": false,
+   "source": "msr2024"
+  },
+  {
+   "project": "zmyzheng__TweetMap",
+   "services": 3,
+   "classes": 37,
+   "duplicated": 0,
+   "source": "github-search",
+   "commit": "e426ba06cec9004ba95a3b3520a179b4ad9f0ec7",
+   "licence": "Apache-2.0",
+   "used": true,
+   "split": "train",
+   "pairs": 111,
+   "positives": 37
   }
  ]
 }

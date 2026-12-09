@@ -1,6 +1,13 @@
 #!/bin/bash
 # LoRA fine-tuning of a validator on the mined pairs (scripts/train_lora.py). The pairs and skeletons are not
-# in git: upload data/train/pairs.jsonl and data/train/summaries/ first.
+# in git: upload the mined project files (data/train/mined/) and run `decomp-verify build-train` first.
+#
+# Second training set (153 projects, 39,483 training pairs; about 4 hours per model):
+#     sbatch --time=06:00:00 slurm/train_lora.sbatch openjev4b-lora-v2 --base AlexWortega/openjev \
+#            --subfolder qwen3.5-4b-nli-v5 --revision a20448012c213128955ca0c693e7c943865cab77 --eval-limit 2000
+#     sbatch --time=06:00:00 slurm/train_lora.sbatch qwen4b-lora-v2 --base Qwen/Qwen3.5-4B \
+#            --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --eval-limit 2000
+# First training set (33 projects), as in the first run: add --rank-wording name --keep-last.
 #
 #     sbatch slurm/train_lora.sbatch openjev4b-lora --base AlexWortega/openjev --subfolder qwen3.5-4b-nli-v5 \
 #            --revision a20448012c213128955ca0c693e7c943865cab77

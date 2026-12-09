@@ -214,3 +214,46 @@ def test_reasoning_rows():
     # the model ended its turn without closing the block
     full, detail = v._finish_row([9], [WORD, PAD, PAD])
     assert full == [9, WORD, NEWLINE, CLOSE, NEWLINE, NEWLINE] and detail["forced_close"]
+
+
+def test_training_set_from_mined_projects(tmp_path):
+    """build() turns mined project files into pairs; the choice rows use one of three option wordings."""
+    from dataclasses import asdict
+
+    from decomp_verify.javasrc import ClassInfo
+    from decomp_verify.traindata import (ENTAILMENT, RANK_WORDINGS, Summaries, build, load_pairs, looks_like_system,
+                                         nli_examples, option_text)
+
+    classes, owner = {}, {}
+    for service, names in {"order-service": ["Order", "OrderLine", "OrderController", "Invoice"],
+                           "user-service": ["User", "UserController", "Profile", "Address"]}.items():
+        for name in names:
+            fqcn = f"shop.{service.split('-')[0]}.{name}"
+            classes[fqcn] = ClassInfo(fqcn=fqcn, kind="class", path=f"{service}/{name}.java", annotations=[],
+                                      extends=[], implements=[], constants=[], fields=["Long id"],
+                                      methods=["getId(): Long"], uses=[], tables=[], doc="")
+            owner[fqcn] = service
+    (tmp_path / "mined").mkdir()
+    (tmp_path / "mined" / "someone__shop.json").write_text(json.dumps(
+        {"repo": "someone/shop", "commit": "abc", "source": "github-search",
+         "stats": {"project": "someone__shop", "services": 2, "classes": 8, "duplicated": 0}, "owner": owner,
+         "classes": {k: asdict(v) for k, v in classes.items()}}), encoding="utf-8")
+    summary = build(None, tmp_path)
+    assert summary["projects_used"] == 1 and summary["projects_by_source"] == {"github-search": 1}
+    pairs = load_pairs(tmp_path / "pairs.jsonl")
+    assert len(pairs) == 16 and sum(p["label"] for p in pairs) == 8  # every class: its own and the other service
+    positive = next(p for p in pairs if p["label"])
+    assert positive["fqcn"].rsplit(".", 1)[-1] not in positive["members"]  # the class itself is not listed
+
+    summaries = Summaries(tmp_path / "summaries")
+    rows = nli_examples(pairs, summaries, rank_wording="mixed")
+    assert len(rows) == 3 * len(pairs)
+    assert sum(label == ENTAILMENT for _, label in rows) == len(pairs) + 8
+    choice_rows = [text for text, _ in rows[2::3]]
+    assert any("which contains the classes:" in t for t in choice_rows)
+    assert any(t.endswith("microservice.") for t in choice_rows)
+    assert {option_text("a", ["B"], w) for w in RANK_WORDINGS} == {
+        "a", "The a microservice.", 'The microservice "a", which contains the classes: B'}
+    assert looks_like_system(["gateway", "orders", "users"], ["orders", "users"])
+    assert looks_like_system(["a", "b"], ["order-service", "user-svc"])
+    assert not looks_like_system(["word-count", "jdbc-demo"], ["word-count", "kafka-beginner"])

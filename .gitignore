@@ -25,3 +25,4 @@ data/train/summaries/
 data/train/pairs.jsonl
 data/train/mined/
 data/train_apps_tmp/
+data/train/mined.tar.gz

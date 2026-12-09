@@ -25,7 +25,7 @@ import torch
 
 from decomp_verify.metrics import decision_metrics
 from decomp_verify.traindata import (DECIDE_TEMPLATE, ENTAILMENT, NLI_TEMPLATE, Summaries, load_pairs,
-                                     nli_examples, pair_item)
+                                     nli_examples, option_text, pair_item)
 
 ID2LABEL = {0: "contradiction", 1: "entailment", 2: "neutral"}
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv",
@@ -51,6 +51,12 @@ def main() -> None:
     ap.add_argument("--max-len", type=int, default=1536)
     ap.add_argument("--limit-pairs", type=int, default=0, help="train on a random subset of pairs (learning curve)")
     ap.add_argument("--no-rank", action="store_true", help="leave out the choice-question rows")
+    ap.add_argument("--rank-wording", default="mixed", choices=["name", "sentence", "members", "mixed"],
+                    help="how a service is described in the choice-question rows (the first run used: name)")
+    ap.add_argument("--eval-choice", type=int, default=400,
+                    help="validation classes for the choice question at every evaluation")
+    ap.add_argument("--keep-last", action="store_true",
+                    help="save the weights of the last step, not of the best evaluation")
     ap.add_argument("--eval-every", type=int, default=400)
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop early")
@@ -81,7 +87,7 @@ def main() -> None:
         train_pairs = random.Random(args.seed).sample(train_pairs, min(args.limit_pairs, len(train_pairs)))
     if args.eval_limit:
         val_pairs = random.Random(args.seed).sample(val_pairs, min(args.eval_limit, len(val_pairs)))
-    rows = nli_examples(train_pairs, summaries, rank=not args.no_rank)
+    rows = nli_examples(train_pairs, summaries, rank=not args.no_rank, rank_wording=args.rank_wording)
 
     kw = {k: v for k, v in (("subfolder", args.subfolder), ("revision", args.revision)) if v}
     tok = AutoTokenizer.from_pretrained(args.base, **kw)
@@ -141,6 +147,12 @@ def main() -> None:
     # ---------------------------------------------------------------------------------------- evaluation
     val_items = [pair_item(p, summaries) for p in val_pairs]
     val_labels = [p["label"] for p in val_pairs]
+    # The choice question on validation classes: the options are the services of the class's own pairs.
+    groups: dict[tuple, list[dict]] = {}
+    for p in val_pairs:
+        groups.setdefault((p["project"], p["fqcn"]), []).append(p)
+    choice_groups = [g for _, g in sorted(groups.items()) if len(g) >= 2 and sum(p["label"] for p in g) == 1]
+    choice_groups = random.Random(args.seed).sample(choice_groups, min(args.eval_choice, len(choice_groups)))
 
     def evaluate() -> dict:
         from decomp_verify import verifiers
@@ -162,8 +174,44 @@ def main() -> None:
             for i in range(0, len(enc), 32):
                 ent += torch.softmax(forward(enc[i:i + 32]), -1)[:, ENTAILMENT].tolist()
         probs = [ent[2 * i + 1] / max(ent[2 * i] + ent[2 * i + 1], 1e-9) for i in range(len(val_items))]
+        result = decision_metrics(val_labels, probs, 0.5)
+        # choice question, two wordings of the options
+        from decomp_verify.verifiers import RANK_QUESTION, build_rank_state
+
+        previous, verifiers.HIDE_PACKAGE = verifiers.HIDE_PACKAGE, True
+        for wording in ("name", "members"):
+            texts = []
+            for group in choice_groups:
+                item = pair_item(group[0], summaries)
+                state = build_rank_state(item.app, item.cls).strip()
+                for p in group:
+                    hyp = DECIDE_TEMPLATE.format(instr=RANK_QUESTION.format(cls=item.cls.short), label=p["service"],
+                                                 crit=option_text(p["service"], p["members"], wording))
+                    texts.append(NLI_TEMPLATE.format(premise=state, hypothesis=hyp))
+            enc = tok(texts, truncation=True, max_length=4096)["input_ids"]
+            ent = []
+            with torch.no_grad():
+                for i in range(0, len(enc), 32):
+                    ent += torch.softmax(forward(enc[i:i + 32]), -1)[:, ENTAILMENT].tolist()
+            hits, at = 0, 0
+            for group in choice_groups:
+                scores = ent[at:at + len(group)]
+                hits += group[max(range(len(group)), key=scores.__getitem__)]["label"]
+                at += len(group)
+            result[f"choice_{wording}"] = hits / max(len(choice_groups), 1)
+        verifiers.HIDE_PACKAGE = previous
+        result["choice_classes"] = len(choice_groups)
+        result["selection"] = (result["auroc"] + result["choice_name"] + result["choice_members"]) / 3
         model.train()
-        return decision_metrics(val_labels, probs, 0.5)
+        return result
+
+    best = {"step": -1, "selection": -1.0, "state": None}
+
+    def consider(step: int, result: dict) -> None:
+        """Remember the trainable weights of the best evaluation so far."""
+        if step > 0 and result["selection"] > best["selection"]:
+            best.update(step=step, selection=result["selection"],
+                        state={n: p.detach().cpu().clone() for n, p in model.named_parameters() if p.requires_grad})
 
     # ------------------------------------------------------------------------------------------ training
     def make_batches(rng: random.Random) -> list[list[int]]:
@@ -216,9 +264,19 @@ def main() -> None:
                      lr=sched.get_last_lr()[0], minutes=(time.time() - start) / 60,
                      peak_gpu_gb=torch.cuda.max_memory_allocated() / 2 ** 30)
             if step % args.eval_every == 0 and step < total:
-                emit(event="eval", step=step, **evaluate())
+                result = evaluate()
+                emit(event="eval", step=step, **result)
+                consider(step, result)
     final = evaluate()
     emit(event="eval", step=step, final=True, **final)
+    consider(step, final)
+    if not args.keep_last and best["state"] is not None and best["step"] != step:
+        with torch.no_grad():
+            for n, p in model.named_parameters():
+                if n in best["state"]:
+                    p.copy_(best["state"][n].to(p.device))
+        final = evaluate()
+        emit(event="eval", step=best["step"], restored_best=True, **final)
 
     # ---------------------------------------------------------------------------------------------- save
     for p in trainable:
@@ -228,7 +286,8 @@ def main() -> None:
     merged.save_pretrained(out)
     tok.save_pretrained(out)
     (out / "train_result.json").write_text(json.dumps(
-        {"args": vars(args), "final_validation": final, "steps": step, "minutes": (time.time() - start) / 60,
+        {"args": vars(args), "final_validation": final, "steps": step, "saved_step": step if args.keep_last else best["step"],
+         "minutes": (time.time() - start) / 60,
          "peak_gpu_gb": torch.cuda.max_memory_allocated() / 2 ** 30}, indent=2) + "\n", encoding="utf-8")
     emit(event="saved", out=str(out), peak_gpu_gb=torch.cuda.max_memory_allocated() / 2 ** 30)
 

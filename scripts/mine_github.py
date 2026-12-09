@@ -21,7 +21,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
-from decomp_verify.traindata import GENERIC_SERVICE_NAMES, SKIP_PATH, is_shared, mine_project
+from decomp_verify.traindata import (COLLECTION_NAME, EXCLUDED_GITHUB, GENERIC_SERVICE_NAMES, SKIP_PATH, is_shared,
+                                      looks_like_system, mine_project)
 
 ROOT = Path(__file__).resolve().parent.parent
 MINED = ROOT / "data" / "train" / "mined"
@@ -60,6 +61,10 @@ def short_names(classes) -> set[str]:
 def mine_one(repo: str, meta: dict) -> dict:
     name = repo.replace("/", "__")
     work = WORK / name
+    if name in EXCLUDED_GITHUB:
+        return {"repo": repo, "status": "excluded by hand: " + EXCLUDED_GITHUB[name]}
+    if COLLECTION_NAME.search(repo.split("/")[1]):
+        return {"repo": repo, "status": "name of a collection"}
     shutil.rmtree(work, ignore_errors=True)
     try:
         git(["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "--single-branch",
@@ -81,7 +86,11 @@ def mine_one(repo: str, meta: dict) -> dict:
         if mined is None:
             return {"repo": repo, "status": "no two services with an entry point"}
         classes, owner, stats = mined
-        result = {"repo": repo, "commit": commit, **meta, "stats": {**stats, "project": name}, "owner": owner,
+        modules = sorted({m.group(1).rsplit("/", 1)[-1] for m in map(MODULE.match, files) if m})
+        if not looks_like_system(modules, sorted(set(owner.values()))):
+            return {"repo": repo, "status": "modules do not look like one system"}
+        result = {"repo": repo, "commit": commit, **meta, "source": "github-search",
+                  "stats": {**stats, "project": name}, "owner": owner,
                   "classes": {k: asdict(v) for k, v in classes.items()}}
         return {"repo": repo, "status": "mined", "result": result}
     except subprocess.TimeoutExpired:
