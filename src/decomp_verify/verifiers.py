@@ -297,19 +297,26 @@ class LogitVerifier:
     numbers can be compared with OpenJev's on calibration. Default model: Qwen3.5-4B, the base model that
     OpenJev 4B was fine-tuned from. Prompts are scored one at a time: Qwen3.5 has recurrent linear-attention
     layers, so padded batches are avoided.
+
+    With ``enable_thinking`` the model first reasons: text is generated greedily until the thinking block is
+    closed, and the probability is read from the logits of the first answer token after it. At most
+    ``max_think_tokens`` are generated; if the block is still open then, it is closed for the model and the
+    answer is read with one more forward pass (counted in ``forced_closes``).
     """
 
     SYSTEM = "You review one step of a monolith-to-microservices migration. Answer exactly as instructed."
 
     def __init__(self, model: str = "Qwen/Qwen3.5-4B", revision: str | None = None, device: str = "cuda",
                  dtype: str = "bfloat16", max_len: int = 8192, enable_thinking: bool = False,
-                 context: str = "description+members"):
+                 max_think_tokens: int = 1024, keep_samples: int = 40, context: str = "description+members"):
         import torch
         import transformers
 
         self.torch = torch
         self.name, self.context, self.max_len, self.device = f"logit:{model}", context, max_len, device
-        self.enable_thinking = enable_thinking
+        self.enable_thinking, self.max_think_tokens = enable_thinking, max_think_tokens
+        if enable_thinking:
+            self.name += ":think"
         self.tok = transformers.AutoTokenizer.from_pretrained(model, revision=revision)
         kwargs = dict(revision=revision, dtype=getattr(torch, dtype))
         try:
@@ -318,9 +325,96 @@ class LogitVerifier:
             self.model = transformers.AutoModelForImageTextToText.from_pretrained(model, **kwargs)
         self.model.to(device).eval()
         self.config = {"model": model, "revision": revision, "device": device, "dtype": dtype,
-                       "max_len": max_len, "enable_thinking": enable_thinking}
+                       "max_len": max_len, "enable_thinking": enable_thinking,
+                       **({"max_think_tokens": max_think_tokens} if enable_thinking else {})}
         self.seconds, self.decisions, self.forward_passes, self.truncated = 0.0, 0, 0, 0
+        self.generated_tokens, self.forced_closes, self.direct_answers = 0, 0, 0
+        self.samples: list[dict] = []  # the first ``keep_samples`` reasoning texts, for reading
+        self.keep_samples = keep_samples
+        self.last: dict = {}  # details of the most recent decision (thinking mode)
         self._ids: dict[str, list[int]] = {}
+        if enable_thinking:
+            self._think_open, self._think_close = (self._special("<think>"), self._special("</think>"))
+            self._whitespace: dict[int, bool] = {}
+
+    def _special(self, text: str) -> int:
+        ids = self.tok.encode(text, add_special_tokens=False)
+        if len(ids) != 1:
+            raise ValueError(f"{text!r} is not a single token of this tokenizer: {ids}")
+        return ids[0]
+
+    def _is_space(self, token_id: int) -> bool:
+        if token_id not in self._whitespace:
+            self._whitespace[token_id] = self.tok.decode([token_id]).strip() == ""
+        return self._whitespace[token_id]
+
+    def _answered(self, new: list[int], prompt_open: bool) -> bool:
+        """True once ``new`` (the generated tokens) ends with the first token of the answer."""
+        if not new:
+            return False
+        last = new[-1]
+        if self._think_close in new:
+            return last != self._think_close and not self._is_space(last)
+        if not prompt_open:  # the model may answer without opening a thinking block
+            first = next((t for t in new if not self._is_space(t)), None)
+            return first is not None and first != self._think_open
+        return False
+
+    def _reasoned_logits(self, ids):
+        """Generate the reasoning, return the logits of the first answer token (thinking mode)."""
+        import transformers
+
+        torch, verifier = self.torch, self
+        ids = ids.to(self.device)
+        n_prompt = ids.shape[1]
+        prompt_open = self._think_open in ids[0, -8:].tolist()
+
+        class Capture(transformers.LogitsProcessor):
+            scores = None
+
+            def __call__(self, input_ids, scores):
+                self.scores = scores
+                return scores
+
+        class Stop(transformers.StoppingCriteria):
+            def __call__(self, input_ids, scores, **kwargs):
+                done = verifier._answered(input_ids[0, n_prompt:].tolist(), prompt_open)
+                return torch.full((input_ids.shape[0],), done, dtype=torch.bool, device=input_ids.device)
+
+        capture = Capture()
+        with torch.inference_mode():
+            out = self.model.generate(
+                input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=False,
+                max_new_tokens=self.max_think_tokens, logits_processor=transformers.LogitsProcessorList([capture]),
+                stopping_criteria=transformers.StoppingCriteriaList([Stop()]),
+                pad_token_id=self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id)
+        new = out[0, n_prompt:].tolist()
+        self.forward_passes += len(new)
+        self.generated_tokens += len(new)
+        forced = not self._answered(new, prompt_open)
+        if forced:  # budget used up, or the model stopped without an answer: close the block and ask again
+            self.forced_closes += 1
+            specials = set(self.tok.all_special_ids) - {self._think_open, self._think_close}
+            kept = [t for t in new if t not in specials]
+            if self._think_close in kept:
+                kept = kept[: kept.index(self._think_close) + 1]
+                tail = self.tok.encode("\n\n", add_special_tokens=False)
+            else:
+                opener = [] if prompt_open or self._think_open in kept else [self._think_open]
+                tail = self.tok.encode("\n</think>\n\n", add_special_tokens=False)
+                kept = opener + kept
+            full = torch.cat([ids, torch.tensor([kept + tail], device=self.device)], dim=1)
+            with torch.inference_mode():
+                logits = self.model(input_ids=full).logits[0, -1].float()
+            self.forward_passes += 1
+        else:
+            logits = capture.scores[0].float()
+            if self._think_close not in new:
+                self.direct_answers += 1
+        self.last = {"new_tokens": len(new), "forced_close": forced}
+        if len(self.samples) < self.keep_samples:
+            self.samples.append({**self.last, "text": self.tok.decode(new)})
+        return logits
 
     def _token_ids(self, word: str) -> list[int]:
         """Single-token spellings of an answer word: 'yes', 'Yes', ' yes', ' Yes'."""
@@ -347,13 +441,19 @@ class LogitVerifier:
             self.truncated += 1
             ids = torch.cat([ids[:, : self.max_len // 2], ids[:, -(self.max_len - self.max_len // 2):]], dim=1)
         start = time.perf_counter()
-        with torch.inference_mode():
-            logits = self.model(input_ids=ids.to(self.device)).logits[0, -1].float()
+        if self.enable_thinking:
+            logits = self._reasoned_logits(ids)
+        else:
+            with torch.inference_mode():
+                logits = self.model(input_ids=ids.to(self.device)).logits[0, -1].float()
+            self.forward_passes += 1
         self.seconds += time.perf_counter() - start
-        self.forward_passes += 1
         self.decisions += 1
         scores = torch.stack([torch.logsumexp(logits[self._token_ids(a)], dim=0) for a in answers])
         probs = torch.softmax(scores, dim=0).tolist()
+        if self.enable_thinking:  # share of the next-token probability that lies on the answer words at all
+            self.last["answer_mass"] = float(torch.exp(torch.logsumexp(scores, dim=0)
+                                                       - torch.logsumexp(logits, dim=0)))
         return dict(zip(answers, probs))
 
     def score(self, items: Sequence[VerifyItem]) -> list[Decision]:
@@ -364,7 +464,8 @@ class LogitVerifier:
                     + f"\nyes: {RUBRIC['yes']}\nno: {RUBRIC['no']}\nAnswer with one word: yes or no.")
             start = time.perf_counter()
             probs = self._answer_probs(user, ("yes", "no"))
-            out.append(Decision(item.cls.fqcn, item.service, probs["yes"], time.perf_counter() - start))
+            out.append(Decision(item.cls.fqcn, item.service, probs["yes"], time.perf_counter() - start,
+                                dict(self.last)))
         return out
 
     def rank(self, app: str, classes: Sequence[ClassInfo], services: Mapping[str, str]) -> list[dict[str, float]]:
@@ -389,8 +490,12 @@ class LogitVerifier:
         return ListDecision(probs["yes"], time.perf_counter() - start)
 
     def usage(self) -> dict:
+        extra = {}
+        if self.enable_thinking:
+            extra = {"generated_tokens": self.generated_tokens, "forced_closes": self.forced_closes,
+                     "direct_answers": self.direct_answers, "samples": self.samples}
         return {"decisions": self.decisions, "forward_passes": self.forward_passes, "seconds": self.seconds,
-                "truncated_inputs": self.truncated, **self.config}
+                "truncated_inputs": self.truncated, **self.config, **extra}
 
 
 class RandomVerifier:

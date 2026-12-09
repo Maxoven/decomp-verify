@@ -1,0 +1,5 @@
+# The untuned base model Qwen3.5-4B with reasoning switched on: it thinks first, then the probability is read
+# from the logits of its first answer token. Used with --verifier logit / --mode logit.
+[logit]
+enable_thinking = true
+max_think_tokens = 1024

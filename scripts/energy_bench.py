@@ -1,6 +1,7 @@
 """Like-for-like energy and speed of the validators, outside the pipeline.
 
     python scripts/energy_bench.py --out <dir> [--n 400] [--repeats 3] [--descriptions <tag>]
+                                   [--validators <name> ...] [--think-n 100]
 
 Each validator is loaded once, warmed up, and then answers the same N yes/no questions ("does this class
 belong in this service?", reference pairs from all ten applications) R times. No proposer, no API calls.
@@ -12,6 +13,9 @@ Configurations:
   openjev-4b, batch 1      one prompt per forward pass, as the base model below
   logit Qwen3.5-4B         the untuned base model read through its answer-token logits (always one at a time)
   openjev-4b, batch 16     OpenJev as it is normally run
+  logit Qwen3.5-4B, think  the base model with reasoning switched on (configs/qwen4b_think.toml); it answers
+                           only the first --think-n questions, because one decision takes seconds
+  ft:<config>              a fine-tuned validator given by its config file, batch 1 (e.g. ft:configs/ft_qwen4b.toml)
 """
 import argparse
 import gc
@@ -68,6 +72,9 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--descriptions", default="deepseek-flash-v1")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--validators", nargs="+",
+                        default=["openjev-4b-bs1", "logit-qwen3.5-4b-bs1", "openjev-4b-bs16"])
+    parser.add_argument("--think-n", type=int, default=100, help="questions answered by a reasoning validator")
     args = parser.parse_args()
 
     import torch
@@ -90,11 +97,18 @@ def main() -> None:
     def build(name: str):
         if name.startswith("openjev"):
             return OpenJevVerifier(context="members", **{**cfg["openjev"], "batch_size": int(name.split("bs")[1])})
+        if name.startswith("ft:"):
+            return OpenJevVerifier(context="members", **{**load_config(name[3:])["openjev"], "batch_size": 1})
+        if name.endswith("think"):
+            return LogitVerifier(context="members", **load_config("configs/qwen4b_think.toml")["logit"])
         return LogitVerifier(context="members", **cfg["logit"])
 
-    for name in ("openjev-4b-bs1", "logit-qwen3.5-4b-bs1", "openjev-4b-bs16"):
+    all_items = items
+    for name in args.validators:
         verifier = build(name)
-        verifier.score(warmup)
+        thinking = name.endswith("think")
+        items = all_items[: args.think_n] if thinking else all_items
+        verifier.score(warmup[:4] if thinking else warmup)
         torch.cuda.synchronize()
         time.sleep(3)
         t0 = time.time()
@@ -102,6 +116,7 @@ def main() -> None:
         idle = meter.window(t0, time.time())
         for repeat in range(args.repeats):
             passes_before = verifier.forward_passes
+            tokens_before = getattr(verifier, "generated_tokens", 0)
             torch.cuda.synchronize()
             t0 = time.time()
             decisions = verifier.score(items)
@@ -111,6 +126,7 @@ def main() -> None:
             seconds = t1 - t0
             row = {"validator": name, "repeat": repeat, "decisions": len(decisions),
                    "forward_passes": verifier.forward_passes - passes_before, "seconds": seconds,
+                   "generated_tokens": getattr(verifier, "generated_tokens", 0) - tokens_before,
                    "idle_watts": idle["mean_watts"], **power,
                    "joules_above_idle": power["joules"] - idle["mean_watts"] * seconds,
                    "joules_per_decision": power["joules"] / len(decisions),
@@ -125,16 +141,17 @@ def main() -> None:
     meter.stop()
 
     (out_dir / "energy_bench.json").write_text(json.dumps(
-        {"n": len(items), "repeats": args.repeats, "descriptions": args.descriptions, "mean_state_chars":
+        {"n": len(all_items), "think_n": args.think_n, "repeats": args.repeats, "descriptions": args.descriptions, "mean_state_chars":
          sum(chars) / len(chars), "gpu": torch.cuda.get_device_name(0), "rows": rows}, indent=2) + "\n",
         encoding="utf-8")
-    print("\nvalidator                 s/dec   J/dec  J/dec above idle  mean W  peak W  passes/dec")
+    print("\nvalidator                 s/dec   J/dec  J/dec above idle  mean W  peak W  passes/dec  tokens/dec")
     for name in dict.fromkeys(r["validator"] for r in rows):
         rs = [r for r in rows if r["validator"] == name]
         mean = lambda key: sum(r[key] for r in rs) / len(rs)  # noqa: E731
         print(f"{name:24s} {mean('seconds_per_decision'):6.3f} {mean('joules_per_decision'):7.1f} "
               f"{mean('joules_above_idle_per_decision'):17.1f} {mean('mean_watts'):7.0f} {mean('peak_watts'):7.0f} "
-              f"{mean('forward_passes') / mean('decisions'):8.1f}")
+              f"{mean('forward_passes') / mean('decisions'):8.1f} "
+              f"{mean('generated_tokens') / mean('decisions'):8.1f}")
 
 
 if __name__ == "__main__":

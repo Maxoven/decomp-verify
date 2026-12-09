@@ -193,3 +193,25 @@ def test_injected_errors_are_found_and_fixed_by_an_oracle(tmp_path):
     assert len(result["injected"]) == round(0.3 * len(ref.scored_classes))
     assert result["metrics_initial"]["assignment_accuracy"] < 0.7
     assert result["metrics_final"]["assignment_accuracy"] == 1.0
+
+
+def test_reasoning_stop_rule():
+    """The reasoning mode of LogitVerifier stops at the first answer token after the thinking block."""
+    from decomp_verify.verifiers import LogitVerifier
+
+    OPEN, CLOSE, NEWLINE, WORD, YES = 1, 2, 3, 4, 5
+    v = object.__new__(LogitVerifier)
+    v._think_open, v._think_close = OPEN, CLOSE
+    v._whitespace = {NEWLINE: True, WORD: False, YES: False, OPEN: False, CLOSE: False}
+    # the template opened the block: reasoning, close, blank line, answer
+    assert not v._answered([], True)
+    assert not v._answered([WORD, WORD], True)
+    assert not v._answered([WORD, CLOSE], True)
+    assert not v._answered([WORD, CLOSE, NEWLINE], True)
+    assert v._answered([WORD, CLOSE, NEWLINE, YES], True)
+    # the model opens the block itself
+    assert not v._answered([OPEN, NEWLINE, WORD], False)
+    assert v._answered([OPEN, WORD, CLOSE, NEWLINE, YES], False)
+    # the model answers without reasoning
+    assert not v._answered([NEWLINE], False)
+    assert v._answered([NEWLINE, YES], False)
