@@ -259,6 +259,49 @@ nothing (end accuracy at 10 %: 0.927 / 0.928 / 0.922; at 30 %: 0.847 / 0.845 / 0
 per application set, in `runs/ft_inject/roihu_table.txt`; the runs without a validator and with the random
 one are in `runs/ft_inject/`.
 
+### 6. The generative baseline with reasoning switched on
+
+Qwen3.5-4B can write a reasoning block before it answers (`enable_thinking` in its chat template). In the
+experiments above it was switched off. `configs/qwen4b_think.toml` switches it on: the model first writes up
+to 1,024 reasoning tokens (greedy decoding, 32 questions in one batch), the block is closed, and the answer
+is read from the logits of the answer tokens as before (`LogitVerifier` in `src/decomp_verify/verifiers.py`).
+Runs of 9.12.2026: `slurm/think_compare.sbatch`, `slurm/energy.sbatch`.
+
+Energy and time per decision, same 400 yes/no questions as in section 4 (job 3802730, one GH200):
+
+| Qwen3.5-4B, answer from logits | s / decision | J / decision | J above idle | Reasoning tokens |
+|---|---|---|---|---|
+| no reasoning, one at a time | 0.31 | 60 | 12 | 0 |
+| reasoning, batches of 32 (192 questions) | 2.02 | 628 | 305 | 902 |
+| reasoning, one at a time (24 questions) | 45.6 | 8,239 | 988 | 881 |
+
+Quality against the reference decompositions (skeleton only, package hidden). The reasoning run answered a
+random sample of at most 250 pairs per application (1,898 pairs) and all 1,091 choice tasks; every validator
+is scored on those same questions (`scripts/compare_pilot.py`):
+
+| Validator | AUROC | Accuracy | F1 | ECE | Choice top-1 |
+|---|---|---|---|---|---|
+| Qwen3.5-4B, no reasoning | 0.918 | 0.872 | 0.708 | 0.049 | 0.905 |
+| Qwen3.5-4B, reasoning | 0.922 | 0.879 | 0.712 | 0.110 | 0.933 |
+| OpenJev 4B as is | 0.941 | 0.888 | 0.791 | 0.052 | 0.896 |
+
+Injected errors, reference services, all ten applications, seed 0 (1,091 placements per rate):
+
+| Injected | Validator | Fixed | Correct ones broken | Accuracy start -> end | Rejections: precision / recall | s / decision |
+|---|---|---|---|---|---|---|
+| 10 % | Qwen3.5-4B, no reasoning | 81 of 133 | 91 | 0.878 -> 0.869 | 0.351 / 0.842 | 0.24 |
+| 10 % | Qwen3.5-4B, reasoning | 87 of 133 | 105 | 0.878 -> 0.862 | 0.347 / 0.865 | 2.82 |
+| 10 % | OpenJev 4B as is | 77 of 133 | 16 | 0.878 -> 0.934 | 0.667 / 0.692 | 0.08 |
+| 30 % | Qwen3.5-4B, no reasoning | 239 of 350 | 79 | 0.679 -> 0.826 | 0.610 / 0.943 | 0.22 |
+| 30 % | Qwen3.5-4B, reasoning | 269 of 350 | 93 | 0.679 -> 0.841 | 0.643 / 0.966 | 2.32 |
+| 30 % | OpenJev 4B as is | 206 of 350 | 10 | 0.679 -> 0.859 | 0.886 / 0.734 | 0.08 |
+
+Reasoning costs about ten times the energy and seven to twelve times the time of the same model without it,
+and changes the quality little: the choice question improves (0.905 -> 0.933), the yes/no ranking stays the
+same, the calibration gets worse (the probabilities move to 0 and 1), and the model still rejects too many
+correct placements. In 42 % of the yes/no questions the reasoning did not finish within 1,024 tokens and was
+cut off before the answer.
+
 ### How quality is measured
 
 - **Final decomposition against the reference:** MoJoFM, c2c coverage, share of classes in the right service.
